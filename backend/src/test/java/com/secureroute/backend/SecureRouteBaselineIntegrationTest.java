@@ -1,16 +1,17 @@
 package com.secureroute.backend;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.secureroute.backend.domain.Role;
 import com.secureroute.backend.domain.User;
 import com.secureroute.backend.repository.DeliveryRepository;
 import com.secureroute.backend.repository.OrderRepository;
+import com.secureroute.backend.repository.RevokedTokenRepository;
 import com.secureroute.backend.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -32,6 +33,7 @@ class SecureRouteBaselineIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
+    @Autowired private RevokedTokenRepository revokedTokenRepository;
     @Autowired private UserRepository userRepository;
     @Autowired private OrderRepository orderRepository;
     @Autowired private DeliveryRepository deliveryRepository;
@@ -45,6 +47,7 @@ class SecureRouteBaselineIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        revokedTokenRepository.deleteAll();
         deliveryRepository.deleteAll();
         orderRepository.deleteAll();
         userRepository.deleteAll();

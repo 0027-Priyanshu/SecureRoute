@@ -9,8 +9,8 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 recyclerview = "1.4.0"
 swiperefreshlayout = "1.2.0"
-retrofit = "2.11.0"
-okhttp = "4.12.0"
+retrofit = "3.0.0"
+okhttp = "5.5.1"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }

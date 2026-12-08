@@ -34,31 +34,40 @@ public class OrderController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','ADMIN')")
-    public List<OrderResponse> listOrders() {
-        return orderService.listOrders();
+    public List<OrderResponse> listOrders(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return orderService.listOrders(principal, page, size);
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','ADMIN')")
-    public OrderResponse getOrder(@PathVariable UUID id) {
-        return orderService.getOrder(id);
+    public OrderResponse getOrder(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        return orderService.getOrder(id, principal);
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','ADMIN')")
     public OrderResponse updateOrder(
             @PathVariable UUID id,
-            @Valid @RequestBody UpdateOrderRequest request
+            @Valid @RequestBody UpdateOrderRequest request,
+            @AuthenticationPrincipal UserPrincipal principal
     ) {
-        return orderService.updateOrder(id, request);
+        return orderService.updateOrder(id, request, principal);
     }
 
     @PostMapping("/{id}/cancel")
     @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','ADMIN')")
     public OrderResponse cancelOrder(
             @PathVariable UUID id,
-            @RequestBody(required = false) CancelOrderRequest request
+            @Valid @RequestBody(required = false) CancelOrderRequest request,
+            @AuthenticationPrincipal UserPrincipal principal
     ) {
-        return orderService.cancelOrder(id, request);
+        return orderService.cancelOrder(id, request, principal);
     }
 }

@@ -5,6 +5,7 @@ spring:
     password: ${SECUREROUTE_TEST_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
+    open-in-view: false
     show-sql: false
   flyway:
     enabled: true
@@ -16,3 +17,9 @@ secureroute:
     expiration-ms: 3600000
   seed:
     enabled: false
+  security:
+    allowed-cors-origins:
+      - http://localhost:3000
+    login-rate-limit-per-minute: 5
+    register-rate-limit-per-minute: 20
+    enforce-strong-secrets: true

@@ -16,26 +16,7 @@ public final class ApiClient {
     private ApiClient() {}
 
     public static ApiService create(TokenManager tokenManager) {
-        HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
-
-        OkHttpClient client = new OkHttpClient.Builder()
-                .connectTimeout(15, TimeUnit.SECONDS)
-                .readTimeout(20, TimeUnit.SECONDS)
-                .addInterceptor(chain -> {
-                    Request original = chain.request();
-                    String token = tokenManager.getToken();
-                    if (token == null || token.isEmpty()) {
-                        return chain.proceed(original);
-                    }
-                    Request authorized = original.newBuilder()
-                            .header("Authorization", "Bearer " + token)
-                            .build();
-                    return chain.proceed(authorized);
-                })
-                .addInterceptor(logging)
-                .build();
-
+        OkHttpClient client = buildOkHttpClient(tokenManager, BuildConfig.DEBUG);
         Retrofit retrofit = new Retrofit.Builder()
                 .baseUrl(BuildConfig.API_BASE_URL)
                 .client(client)
@@ -43,5 +24,32 @@ public final class ApiClient {
                 .build();
 
         return retrofit.create(ApiService.class);
+    }
+
+    public static OkHttpClient buildOkHttpClient(TokenManager tokenManager, boolean debugBuild) {
+        OkHttpClient.Builder builder = new OkHttpClient.Builder()
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(20, TimeUnit.SECONDS)
+                .addInterceptor(chain -> {
+                    Request original = chain.request();
+                    String token = tokenManager != null ? tokenManager.getToken() : null;
+                    if (token == null || token.isEmpty()) {
+                        return chain.proceed(original);
+                    }
+                    Request authorized = original.newBuilder()
+                            .header("Authorization", "Bearer " + token)
+                            .build();
+                    return chain.proceed(authorized);
+                });
+
+        if (debugBuild) {
+            HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+            logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
+            logging.redactHeader("Authorization");
+            logging.redactHeader("Cookie");
+            builder.addInterceptor(logging);
+        }
+
+        return builder.build();
     }
 }

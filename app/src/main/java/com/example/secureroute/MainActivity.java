@@ -84,13 +84,29 @@ public class MainActivity extends AppCompatActivity {
 
         refreshButton.setOnClickListener(v -> loadRoleDashboard(role));
         swipeRefresh.setOnRefreshListener(() -> loadRoleDashboard(role));
-        logoutButton.setOnClickListener(v -> {
-            tokenManager.clear();
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-        });
+        logoutButton.setOnClickListener(v -> performLogout());
 
         loadRoleDashboard(role);
+    }
+
+    private void performLogout() {
+        apiService.logout().enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                finishLogout();
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                finishLogout();
+            }
+        });
+    }
+
+    private void finishLogout() {
+        tokenManager.clear();
+        startActivity(new Intent(this, LoginActivity.class));
+        finish();
     }
 
     private void configureRoleActions(String role) {

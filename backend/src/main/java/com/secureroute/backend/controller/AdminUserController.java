@@ -23,8 +23,11 @@ public class AdminUserController {
     }
 
     @GetMapping
-    public List<UserResponse> listUsers() {
-        return userAdminService.listUsers();
+    public List<UserResponse> listUsers(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return userAdminService.listUsers(page, size);
     }
 
     @PostMapping

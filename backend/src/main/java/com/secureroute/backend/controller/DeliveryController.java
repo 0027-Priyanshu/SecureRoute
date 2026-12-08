@@ -34,14 +34,21 @@ public class DeliveryController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('DISPATCHER','DELIVERY_AGENT','ADMIN')")
-    public List<DeliveryResponse> listDeliveries() {
-        return deliveryService.listDeliveries();
+    public List<DeliveryResponse> listDeliveries(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return deliveryService.listDeliveries(principal, page, size);
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','DELIVERY_AGENT','ADMIN')")
-    public DeliveryResponse getDelivery(@PathVariable UUID id) {
-        return deliveryService.getDelivery(id);
+    public DeliveryResponse getDelivery(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        return deliveryService.getDelivery(id, principal);
     }
 
     @PostMapping("/{id}/assign")
@@ -65,29 +72,32 @@ public class DeliveryController {
     }
 
     @PatchMapping("/{id}/status")
-    @PreAuthorize("hasAnyRole('DELIVERY_AGENT','DISPATCHER','ADMIN')")
+    @PreAuthorize("hasAnyRole('DELIVERY_AGENT','ADMIN')")
     public DeliveryResponse updateStatus(
             @PathVariable UUID id,
-            @Valid @RequestBody UpdateDeliveryStatusRequest request
+            @Valid @RequestBody UpdateDeliveryStatusRequest request,
+            @AuthenticationPrincipal UserPrincipal principal
     ) {
-        return deliveryService.updateStatus(id, request);
+        return deliveryService.updateStatus(id, request, principal);
     }
 
     @PostMapping("/{id}/complete")
     @PreAuthorize("hasAnyRole('DELIVERY_AGENT','ADMIN')")
     public DeliveryResponse completeDelivery(
             @PathVariable UUID id,
-            @Valid @RequestBody CompleteDeliveryRequest request
+            @Valid @RequestBody CompleteDeliveryRequest request,
+            @AuthenticationPrincipal UserPrincipal principal
     ) {
-        return deliveryService.completeDelivery(id, request);
+        return deliveryService.completeDelivery(id, request, principal);
     }
 
     @PostMapping("/{id}/fail")
     @PreAuthorize("hasAnyRole('DELIVERY_AGENT','ADMIN')")
     public DeliveryResponse failDelivery(
             @PathVariable UUID id,
-            @Valid @RequestBody FailDeliveryRequest request
+            @Valid @RequestBody FailDeliveryRequest request,
+            @AuthenticationPrincipal UserPrincipal principal
     ) {
-        return deliveryService.failDelivery(id, request);
+        return deliveryService.failDelivery(id, request, principal);
     }
 }

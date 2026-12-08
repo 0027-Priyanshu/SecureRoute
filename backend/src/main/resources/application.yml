@@ -1,8 +1,9 @@
 server:
   port: 8080
   error:
-    include-message: always
-    include-binding-errors: always
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
 
 spring:
   application:
@@ -13,12 +14,10 @@ spring:
     password: ${SECUREROUTE_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: validate
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
+    show-sql: false
   flyway:
     enabled: true
     locations: classpath:db/migration
@@ -26,15 +25,22 @@ spring:
 secureroute:
   jwt:
     secret: ${JWT_SECRET:secureroute-local-dev-jwt-secret-key-2026-change-me}
-    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
   seed:
     enabled: ${SECUREROUTE_SEED_ENABLED:true}
+  security:
+    allowed-cors-origins:
+      - http://localhost:3000
+      - http://10.0.2.2:8080
+    login-rate-limit-per-minute: ${LOGIN_RATE_LIMIT:5}
+    register-rate-limit-per-minute: ${REGISTER_RATE_LIMIT:10}
+    enforce-strong-secrets: false
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health
   endpoint:
     health:
-      show-details: always
+      show-details: never

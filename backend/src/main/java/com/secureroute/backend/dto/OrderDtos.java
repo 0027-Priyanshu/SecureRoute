@@ -1,9 +1,11 @@
 package com.secureroute.backend.dto;
 
 import com.secureroute.backend.domain.OrderStatus;
+import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -14,27 +16,27 @@ public final class OrderDtos {
     private OrderDtos() {}
 
     public record CreateOrderRequest(
-            @NotBlank String pickupAddress,
-            @NotBlank String deliveryAddress,
-            @NotBlank String recipientName,
-            @NotBlank String recipientPhone,
-            @NotBlank String packageDescription,
-            @NotNull @DecimalMin("0.1") BigDecimal weightKg,
-            String notes
+            @NotBlank @Size(max = 500) String pickupAddress,
+            @NotBlank @Size(max = 500) String deliveryAddress,
+            @NotBlank @Size(max = 150) String recipientName,
+            @NotBlank @Size(max = 40) String recipientPhone,
+            @NotBlank @Size(max = 500) String packageDescription,
+            @NotNull @DecimalMin("0.1") @DecimalMax("5000.0") BigDecimal weightKg,
+            @Size(max = 1000) String notes
     ) {}
 
     public record UpdateOrderRequest(
-            @NotBlank String pickupAddress,
-            @NotBlank String deliveryAddress,
-            @NotBlank String recipientName,
-            @NotBlank String recipientPhone,
-            @NotBlank String packageDescription,
-            @NotNull @DecimalMin("0.1") BigDecimal weightKg,
-            String notes
+            @NotBlank @Size(max = 500) String pickupAddress,
+            @NotBlank @Size(max = 500) String deliveryAddress,
+            @NotBlank @Size(max = 150) String recipientName,
+            @NotBlank @Size(max = 40) String recipientPhone,
+            @NotBlank @Size(max = 500) String packageDescription,
+            @NotNull @DecimalMin("0.1") @DecimalMax("5000.0") BigDecimal weightKg,
+            @Size(max = 1000) String notes
     ) {}
 
     public record CancelOrderRequest(
-            String reason
+            @Size(max = 500) String reason
     ) {}
 
     public record OrderResponse(

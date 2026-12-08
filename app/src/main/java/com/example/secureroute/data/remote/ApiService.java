@@ -22,6 +22,9 @@ public interface ApiService {
     @POST("api/auth/register")
     Call<AuthResponse> register(@Body RegisterRequest request);
 
+    @POST("api/auth/logout")
+    Call<Void> logout();
+
     @GET("api/auth/me")
     Call<UserDto> me();
 

@@ -1,0 +1,4415 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "/Users/priyanshu/AndroidStudioProjects/SecureRoute/app/gradle.lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "androidx.activity:activity",
+            "version": "1.13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.activity/activity@1.13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.activity:activity-ktx",
+            "version": "1.13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.activity/activity-ktx@1.13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.annotation:annotation",
+            "version": "1.10.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.annotation/annotation@1.10.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.annotation:annotation",
+            "version": "1.9.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.annotation/annotation@1.9.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.annotation:annotation-experimental",
+            "version": "1.4.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.annotation/annotation-experimental@1.4.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.annotation:annotation-jvm",
+            "version": "1.10.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.annotation/annotation-jvm@1.10.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.annotation:annotation-jvm",
+            "version": "1.9.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.annotation/annotation-jvm@1.9.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.appcompat:appcompat",
+            "version": "1.8.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.appcompat/appcompat@1.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.appcompat:appcompat-resources",
+            "version": "1.8.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.appcompat/appcompat-resources@1.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.arch.core:core-common",
+            "version": "2.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.arch.core/core-common@2.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.arch.core:core-runtime",
+            "version": "2.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.arch.core/core-runtime@2.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.arch.core:core-runtime",
+            "version": "2.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.arch.core/core-runtime@2.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.cardview:cardview",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.cardview/cardview@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.collection:collection",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.collection/collection@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.collection:collection",
+            "version": "1.4.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.collection/collection@1.4.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.collection:collection-jvm",
+            "version": "1.4.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.collection/collection-jvm@1.4.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.compose.runtime:runtime-annotation",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.compose.runtime/runtime-annotation@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.compose.runtime:runtime-annotation-android",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.compose.runtime/runtime-annotation-android@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.concurrent:concurrent-futures",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.concurrent:concurrent-futures",
+            "version": "1.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.concurrent/concurrent-futures@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.concurrent:concurrent-futures-ktx",
+            "version": "1.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.constraintlayout:constraintlayout",
+            "version": "2.2.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.constraintlayout/constraintlayout@2.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.constraintlayout:constraintlayout-core",
+            "version": "1.1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.constraintlayout/constraintlayout-core@1.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.coordinatorlayout:coordinatorlayout",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.coordinatorlayout/coordinatorlayout@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.core:core",
+            "version": "1.18.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.core/core@1.18.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.core:core-ktx",
+            "version": "1.18.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.core/core-ktx@1.18.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.core:core-viewtree",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.core/core-viewtree@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.cursoradapter:cursoradapter",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.cursoradapter/cursoradapter@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.customview:customview",
+            "version": "1.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.customview/customview@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.customview:customview-poolingcontainer",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.customview/customview-poolingcontainer@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.drawerlayout:drawerlayout",
+            "version": "1.1.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.drawerlayout/drawerlayout@1.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.dynamicanimation:dynamicanimation",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.dynamicanimation/dynamicanimation@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.emoji2:emoji2",
+            "version": "1.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.emoji2/emoji2@1.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.emoji2:emoji2-views-helper",
+            "version": "1.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.emoji2/emoji2-views-helper@1.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.fragment:fragment",
+            "version": "1.5.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.fragment/fragment@1.5.4"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.graphics:graphics-shapes",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.graphics/graphics-shapes@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.graphics:graphics-shapes-android",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.graphics/graphics-shapes-android@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.graphics:graphics-shapes-desktop",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.graphics/graphics-shapes-desktop@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.interpolator:interpolator",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.interpolator/interpolator@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-common",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-common@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-livedata",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-livedata-core",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-process",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-process@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-runtime",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-runtime-ktx",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-viewmodel",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+            "version": "2.6.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.6.2"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.loader:loader",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.loader/loader@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.navigationevent:navigationevent",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.navigationevent/navigationevent@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.navigationevent:navigationevent-android",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.navigationevent/navigationevent-android@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.profileinstaller:profileinstaller",
+            "version": "1.4.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.recyclerview:recyclerview",
+            "version": "1.4.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.recyclerview/recyclerview@1.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.resourceinspection:resourceinspection-annotation",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.resourceinspection/resourceinspection-annotation@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.savedstate:savedstate",
+            "version": "1.2.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.savedstate/savedstate@1.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.savedstate:savedstate-ktx",
+            "version": "1.2.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.savedstate/savedstate-ktx@1.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.startup:startup-runtime",
+            "version": "1.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.startup/startup-runtime@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.swiperefreshlayout:swiperefreshlayout",
+            "version": "1.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.swiperefreshlayout/swiperefreshlayout@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test.espresso:espresso-core",
+            "version": "3.7.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test.espresso/espresso-core@3.7.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test.espresso:espresso-idling-resource",
+            "version": "3.7.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test.espresso/espresso-idling-resource@3.7.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test.ext:junit",
+            "version": "1.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test.ext/junit@1.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test.services:storage",
+            "version": "1.6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test.services/storage@1.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test:core",
+            "version": "1.7.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test/core@1.7.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test:monitor",
+            "version": "1.8.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test/monitor@1.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.test:runner",
+            "version": "1.7.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.test/runner@1.7.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.tracing:tracing",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.tracing/tracing@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.tracing:tracing",
+            "version": "1.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.tracing/tracing@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.transition:transition",
+            "version": "1.5.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.transition/transition@1.5.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.vectordrawable:vectordrawable",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.vectordrawable:vectordrawable-animated",
+            "version": "1.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.vectordrawable/vectordrawable-animated@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.versionedparcelable:versionedparcelable",
+            "version": "1.1.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.viewpager2:viewpager2",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.viewpager2/viewpager2@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.viewpager2:viewpager2",
+            "version": "1.1.0-beta02",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.viewpager2/viewpager2@1.1.0-beta02"
+          }
+        },
+        {
+          "package": {
+            "name": "androidx.viewpager:viewpager",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/androidx.viewpager/viewpager@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.analytics-library:protos",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.analytics-library/protos@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.analytics-library:shared",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.analytics-library/shared@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.analytics-library:tracker",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.analytics-library/tracker@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.androidtest:android-test-engine",
+            "version": "1.0.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.androidtest/android-test-engine@1.0.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.androidtest:android-test-engine-result-listener",
+            "version": "1.0.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.androidtest/android-test-engine-result-listener@1.0.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.androidtest:test-result-event-proto",
+            "version": "1.0.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.androidtest/test-result-event-proto@1.0.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.androidtest:test-result-proto",
+            "version": "1.0.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.androidtest/test-result-proto@1.0.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.build:aapt2-proto",
+            "version": "9.5.3-16666295",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.build/aapt2-proto@9.5.3-16666295"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.build:builder-model",
+            "version": "9.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.build/builder-model@9.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.build:manifest-merger",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.build/manifest-merger@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.external.com-intellij:intellij-core",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.external.com-intellij/intellij-core@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.external.com-intellij:kotlin-compiler",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.external.com-intellij/kotlin-compiler@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.external.org-jetbrains:uast",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.external.org-jetbrains/uast@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.layoutlib:layoutlib-api",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.layoutlib/layoutlib-api@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.lint:lint",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.lint/lint@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.lint:lint-api",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.lint/lint-api@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.lint:lint-checks",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.lint/lint-checks@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.lint:lint-gradle",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.lint/lint-gradle@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.lint:lint-model",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.lint/lint-model@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.lint:lint-typedef-remover",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.lint/lint-typedef-remover@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools.utp:gradle-work-action",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools.utp/gradle-work-action@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:annotations",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/annotations@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:common",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/common@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:dvlib",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/dvlib@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:play-sdk-proto",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/play-sdk-proto@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:repository",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/repository@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:sdk-common",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/sdk-common@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.android.tools:sdklib",
+            "version": "32.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.android.tools/sdklib@32.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.android.material:material",
+            "version": "1.14.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.android.material/material@1.14.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.code.findbugs:jsr305",
+            "version": "3.0.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.code.gson:gson",
+            "version": "2.11.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.code.gson/gson@2.11.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.code.gson:gson",
+            "version": "2.13.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.code.gson/gson@2.13.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.errorprone:error_prone_annotations",
+            "version": "2.36.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.36.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.errorprone:error_prone_annotations",
+            "version": "2.38.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.38.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.guava:failureaccess",
+            "version": "1.0.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.guava:guava",
+            "version": "33.4.0-jre",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava/guava@33.4.0-jre"
+          },
+          "groups": [
+            {
+              "ids": [
+                "GHSA-xxph-c9ww-hj94"
+              ],
+              "aliases": [
+                "CVE-2026-102554",
+                "GHSA-xxph-c9ww-hj94"
+              ],
+              "max_severity": "8.2"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "last_known_affected_version_range": "\u003c= 33.7.1-jre",
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/10/GHSA-xxph-c9ww-hj94/GHSA-xxph-c9ww-hj94.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "com.google.guava:guava",
+                    "purl": "pkg:maven/com.google.guava/guava"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "4.0"
+                        },
+                        {
+                          "fixed": "33.7.2-android"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "10.0",
+                    "10.0-rc1",
+                    "10.0-rc2",
+                    "10.0-rc3",
+                    "10.0.1",
+                    "11.0",
+                    "11.0-rc1",
+                    "11.0.1",
+                    "11.0.2",
+                    "12.0",
+                    "12.0-rc1",
+                    "12.0-rc2",
+                    "12.0.1",
+                    "13.0",
+                    "13.0-rc1",
+                    "13.0-rc2",
+                    "13.0.1",
+                    "14.0",
+                    "14.0-rc1",
+                    "14.0-rc2",
+                    "14.0-rc3",
+                    "14.0.1",
+                    "15.0",
+                    "15.0-rc1",
+                    "16.0",
+                    "16.0-rc1",
+                    "16.0.1",
+                    "17.0",
+                    "17.0-rc1",
+                    "17.0-rc2",
+                    "18.0",
+                    "18.0-rc1",
+                    "18.0-rc2",
+                    "19.0",
+                    "19.0-rc1",
+                    "19.0-rc2",
+                    "19.0-rc3",
+                    "20.0",
+                    "20.0-rc1",
+                    "21.0",
+                    "21.0-rc1",
+                    "21.0-rc2",
+                    "22.0",
+                    "22.0-android",
+                    "22.0-rc1",
+                    "22.0-rc1-android",
+                    "23.0",
+                    "23.0-android",
+                    "23.0-rc1",
+                    "23.0-rc1-android",
+                    "23.1-android",
+                    "23.1-jre",
+                    "23.2-android",
+                    "23.2-jre",
+                    "23.3-android",
+                    "23.3-jre",
+                    "23.4-android",
+                    "23.4-jre",
+                    "23.5-android",
+                    "23.5-jre",
+                    "23.6-android",
+                    "23.6-jre",
+                    "23.6.1-android",
+                    "23.6.1-jre",
+                    "24.0-android",
+                    "24.0-jre",
+                    "24.1-android",
+                    "24.1-jre",
+                    "24.1.1-android",
+                    "24.1.1-jre",
+                    "25.0-android",
+                    "25.0-jre",
+                    "25.1-android",
+                    "25.1-jre",
+                    "26.0-android",
+                    "26.0-jre",
+                    "27.0-android",
+                    "27.0-jre",
+                    "27.0.1-android",
+                    "27.0.1-jre",
+                    "27.1-android",
+                    "27.1-jre",
+                    "28.0-android",
+                    "28.0-jre",
+                    "28.1-android",
+                    "28.1-jre",
+                    "28.2-android",
+                    "28.2-jre",
+                    "29.0-android",
+                    "29.0-jre",
+                    "30.0-android",
+                    "30.0-jre",
+                    "30.1-android",
+                    "30.1-jre",
+                    "30.1.1-android",
+                    "30.1.1-jre",
+                    "31.0-android",
+                    "31.0-jre",
+                    "31.0.1-android",
+                    "31.0.1-jre",
+                    "31.1-android",
+                    "31.1-jre",
+                    "32.0.0-android",
+                    "32.0.0-jre",
+                    "32.0.1-android",
+                    "32.0.1-jre",
+                    "32.1.0-android",
+                    "32.1.0-jre",
+                    "32.1.1-android",
+                    "32.1.1-jre",
+                    "32.1.2-android",
+                    "32.1.2-jre",
+                    "32.1.3-android",
+                    "32.1.3-jre",
+                    "33.0.0-android",
+                    "33.0.0-jre",
+                    "33.1.0-android",
+                    "33.1.0-jre",
+                    "33.2.0-android",
+                    "33.2.0-jre",
+                    "33.2.1-android",
+                    "33.2.1-jre",
+                    "33.3.0-android",
+                    "33.3.0-jre",
+                    "33.3.1-android",
+                    "33.3.1-jre",
+                    "33.4.0-android",
+                    "33.4.0-jre",
+                    "33.4.1-android",
+                    "33.4.1-jre",
+                    "33.4.2-android",
+                    "33.4.2-jre",
+                    "33.4.3-android",
+                    "33.4.3-jre",
+                    "33.4.4-android",
+                    "33.4.4-jre",
+                    "33.4.5-android",
+                    "33.4.5-jre",
+                    "33.4.6-android",
+                    "33.4.6-jre",
+                    "33.4.7-android",
+                    "33.4.7-jre",
+                    "33.4.8-android",
+                    "33.4.8-jre",
+                    "33.5.0-android",
+                    "33.5.0-jre",
+                    "33.6.0-android",
+                    "33.6.0-jre",
+                    "33.7.0-android",
+                    "33.7.0-jre",
+                    "33.7.1-android",
+                    "33.7.1-jre"
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2026-102554"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-400",
+                  "CWE-502",
+                  "CWE-770"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2026-10-27T14:27:53Z",
+                "nvd_published_at": "2026-10-09T16:17:20Z",
+                "severity": "HIGH"
+              },
+              "details": "# CompactHashMap/CompactHashSet/MapMakerInternalMap native deserialization triggers uncontrolled memory allocation\n\n## Summary\n\n`CompactHashMap`, `CompactHashSet`, and `MapMakerInternalMap` implement `readObject(ObjectInputStream)` by reading an attacker-controlled `elementCount` or `initialCapacity` from the stream. On the very first insertion during or after deserialization (for the `CompactHash*` collections, inside `allocArrays()`) or immediately during deserialization (for `MapMakerInternalMap`), the implementation eagerly allocates arrays sized to that full, unvalidated value (up to `CompactHashing.MAX_SIZE` = 2^30-1, ~1.07 billion, for example) before the rest of the stream's actual content has been consumed. A 72-byte malicious serialized stream containing a single tiny element can force a multi-gigabyte allocation and crash a JVM with `OutOfMemoryError`, dynamically confirmed against the current release.\n\n## Details\n\n`CompactHashMap.readObject()` (`guava/src/com/google/common/collect/CompactHashMap.java`):\n\n```java\nprivate void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {\n  stream.defaultReadObject();\n  int elementCount = stream.readInt();\n  if (elementCount \u003c 0) {\n    throw new InvalidObjectException(\"Invalid size: \" + elementCount);\n  }\n  init(elementCount);\n  for (int i = 0; i \u003c elementCount; i++) {\n    K key = (K) stream.readObject();\n    V value = (V) stream.readObject();\n    put(key, value);\n  }\n}\n```\n\n`elementCount` is only checked for being non-negative; there is no upper bound and no relationship enforced between the declared count and how much data actually follows in the stream. `init(elementCount)` (line 251) just stores the value (clamped to `[1, CompactHashing.MAX_SIZE]`, i.e. up to 2^30-1):\n\n```java\nvoid init(int expectedSize) {\n  Preconditions.checkArgument(expectedSize \u003e= 0, \"Expected size must be \u003e= 0\");\n  this.metadata = Ints.constrainToRange(expectedSize, 1, CompactHashing.MAX_SIZE);\n}\n```\n\nThe real allocation is deferred to `allocArrays()`, which fires lazily on the *first* `put()` call — i.e. after only one key/value pair has actually been read off the wire:\n\n```java\nint allocArrays() {\n  ...\n  int expectedSize = metadata;\n  int buckets = CompactHashing.tableSize(expectedSize);\n  this.table = CompactHashing.createTable(buckets);\n  setHashTableMask(buckets - 1);\n  this.entries = new int[expectedSize];\n  this.keys = new Object[expectedSize];\n  this.values = new Object[expectedSize];\n  return expectedSize;\n}\n```\n\nWith `expectedSize` near `CompactHashing.MAX_SIZE` (2^30-1), this single call allocates a hash `table` plus three `expectedSize`-length arrays — multiple gigabytes — triggered by a stream that has, at that point, only supplied one small real element. `CompactHashSet.readObject()`/`allocArrays()` have the identical shape. `CompactLinkedHashMap`/`CompactLinkedHashSet` extend these classes and inherit the same unguarded path.\n\nThe problem with `MapMakerInternalMap` is similar, with [a size read from the serialized data and stored in a `MapMaker` instance](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L2848-L2851) for [later user during deserialization](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L2897), when [the `MapMaker` is passed back to `MapMakerInternalMap`](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMaker.java#L287) and [segments are allocated](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L173-L200) by [calling `newSegment`](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L1143), whose implementations ([example](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L443)) create `Segment` instances ([example](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L2019)) that [allocate arrays of the requested capacity](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L1234) through [the `newTable`](https://github.com/google/guava/blob/1278ad9c2257f48dc82fb7b7c625ab563605aa24/guava/src/com/google/common/collect/MapMakerInternalMap.java#L1262) helper.\n\nThis is the same amplification shape as the already-fixed **CVE-2018-10237** (`AtomicDoubleArray`/`CompoundOrdering`: attacker declares a large size, library eagerly allocates before validating against actual stream content). That fix rewrote `AtomicDoubleArray.readObject()` to grow an `ImmutableLongArray.Builder` incrementally per element actually read, rather than pre-allocating from the declared size — Guava's own `HashBiMap.readObject()` documents the same defensive principle explicitly in a comment: `init(16); // resist hostile attempts to allocate gratuitous heap`. `CompactHashMap`/`CompactHashSet` do not follow either of these two patterns already present elsewhere in the same codebase.\n\n**Reachability**: All classes are top-level, `implements ... Serializable`, and require no special classpath setup beyond Guava being present (near-ubiquitous on JVM backends). A native Java deserialization attacker names the class directly in a hand-crafted stream — no particular Guava factory method needs to have been used by the victim application, exactly as with the precedent CVE.\n\n## PoC\n\nFull source and run instructions in the attached `poc-guava-compacthash-dos.zip` (Maven project, `guava:33.7.1-jre` — the current latest release — as the only dependency). The PoC:\n\n1. Uses reflection only to legitimately obtain a `CompactHashSet` instance (it is package-private; a real attacker does not need this step, since they craft the serialized bytes directly rather than calling Guava's own serialization code).\n2. Serializes one set with 1 element and one with 2 elements, diffs the two byte streams to locate the exact offset of the `elementCount` field (byte-precise, not guessed).\n3. Patches that one 4-byte field in the 1-element stream from `1` to `0x3FFFFFFF` (`CompactHashing.MAX_SIZE`), leaving the rest of the 72-byte stream (one real `\"A\"` element) untouched.\n4. Feeds the resulting 72-byte malicious stream into a plain `new ObjectInputStream(...).readObject()` call against the real, unmodified `guava-33.7.1-jre.jar`.\n\nActual run output:\n\n```\n### -Xmx8g (generous heap) ###\nLocated size field at offset 63, value=1 (expected 1)\nMalicious stream size: 72 bytes\nDeclared elementCount: 1073741823 (~1.07 billion)\nReal payload: 1 tiny string element (\"A\")\n=== RESULT ===\nException: java.lang.OutOfMemoryError: Java heap space\nTime to allocate+fail: 4013 ms\nHeap used before: 3 MB\nHeap used after (at failure point): 4103 MB\nJVM max heap (-Xmx): 8192 MB\n\n### -Xmx128m (ordinary service-sized heap) ###\nLocated size field at offset 63, value=1 (expected 1)\nMalicious stream size: 72 bytes\nDeclared elementCount: 1073741823 (~1.07 billion)\nReal payload: 1 tiny string element (\"A\")\n=== RESULT ===\nException: java.lang.OutOfMemoryError: Java heap space\nTime to allocate+fail: 24 ms\nHeap used before: 4 MB\nHeap used after (at failure point): 2 MB\nJVM max heap (-Xmx): 128 MB\n```\n\nA 72-byte input forces ~4.1 GB of real allocation before failing on an 8 GB heap, and crashes a 128 MB heap in 24 ms — over 50,000x amplification between input size and forced allocation.\n\nTo reproduce: `mvn -q compile dependency:build-classpath -Dmdep.outputFile=cp.txt \u0026\u0026 java -Xmx128m -cp \"target/classes:$(cat cp.txt)\" poc.Poc`\n\n## Impact\n\nUncontrolled resource consumption (CWE-770 / CWE-400) via native Java deserialization: any application that runs `ObjectInputStream.readObject()` on data reachable by an attacker, and has Guava on its classpath (true for a large fraction of the JVM ecosystem), can be crashed with a single ~72-byte payload, regardless of what type the application itself expected to deserialize.\n\n## Severity\n\nCVSS 3.1: `AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H` — identical vector to CVE-2018-10237, the precedent this is a sibling of. Recomputed with the full formula: exploitability = 8.22×0.85×0.44×0.85×0.85 = 2.221; ISS = 1-(1×1×0.44) = 0.56; impact = 6.42×0.56 = 3.595; base = roundup(5.816) = **5.9 (Medium)**.\n\n## Affected\n\n`com.google.guava:guava`, all editions (`-jre`/`-android`) — confirmed on the current latest release, 33.7.1-jre. `CompactHashMap`/`CompactHashSet`/`CompactLinkedHashMap`/`CompactLinkedHashSet` have had this same `readObject`/`allocArrays` shape for a long time (probably since they were added in Guava 23.6), and similarly for `MapMakerInternalMap` (which was introduced in Guava 4.0); not tested against older individual releases.\n\n## Suggested fix\n\nApply the same defense already used elsewhere in this codebase: either clamp the initial `init()` capacity to a small constant regardless of the declared `elementCount` (as `HashBiMap.readObject()` already does — `init(16); // resist hostile attempts to allocate gratuitous heap`) and grow incrementally as elements are actually read, or grow the backing arrays incrementally per iteration of the deserialization loop (as the fixed `AtomicDoubleArray.readObject()` does via `ImmutableLongArray.Builder`) instead of eagerly sizing to the full attacker-declared count on first insert.",
+              "id": "GHSA-xxph-c9ww-hj94",
+              "modified": "2026-12-01T16:30:34.141113764Z",
+              "published": "2026-10-27T14:27:53Z",
+              "references": [
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/google/guava/security/advisories/GHSA-xxph-c9ww-hj94"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102554"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/google/guava/commit/b931fe9d6d5cf00bc55714ad3308d086f71850fe"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/google/guava"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/google/guava/releases/tag/v33.7.2"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "type": "CVSS_V3"
+                },
+                {
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "com.google.guava:listenablefuture",
+            "version": "1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava/listenablefuture@1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.guava:listenablefuture",
+            "version": "9999.0-empty-to-avoid-conflict-with-guava",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.j2objc:j2objc-annotations",
+            "version": "3.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.jimfs:jimfs",
+            "version": "1.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.jimfs/jimfs@1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.protobuf:protobuf-java",
+            "version": "3.25.5",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.protobuf/protobuf-java@3.25.5"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okhttp3:logging-interceptor",
+            "version": "5.5.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okhttp3/logging-interceptor@5.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okhttp3:okhttp",
+            "version": "5.5.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okhttp3/okhttp@5.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okhttp3:okhttp-android",
+            "version": "5.5.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okhttp3/okhttp-android@5.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okio:okio",
+            "version": "3.18.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okio/okio@3.18.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.okio:okio-jvm",
+            "version": "3.18.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.okio/okio-jvm@3.18.1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.retrofit2:converter-gson",
+            "version": "3.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.retrofit2/converter-gson@3.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.squareup.retrofit2:retrofit",
+            "version": "3.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.squareup.retrofit2/retrofit@3.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.sun.istack:istack-commons-runtime",
+            "version": "3.0.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.sun.xml.fastinfoset:FastInfoset",
+            "version": "1.2.16",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.sun.xml.fastinfoset/fastinfoset@1.2.16"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-codec:commons-codec",
+            "version": "1.17.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-codec/commons-codec@1.17.1"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-io:commons-io",
+            "version": "2.16.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-io/commons-io@2.16.1"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-logging:commons-logging",
+            "version": "1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-logging/commons-logging@1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.activation:jakarta.activation-api",
+            "version": "1.2.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.activation/jakarta.activation-api@1.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.xml.bind:jakarta.xml.bind-api",
+            "version": "2.3.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "javax.inject:javax.inject",
+            "version": "1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/javax.inject/javax.inject@1"
+          }
+        },
+        {
+          "package": {
+            "name": "junit:junit",
+            "version": "4.13.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/junit/junit@4.13.2"
+          }
+        },
+        {
+          "package": {
+            "name": "net.java.dev.jna:jna",
+            "version": "5.6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.java.dev.jna/jna@5.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "net.java.dev.jna:jna-platform",
+            "version": "5.6.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.java.dev.jna/jna-platform@5.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "net.sf.kxml:kxml2",
+            "version": "2.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.sf.kxml/kxml2@2.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.commons:commons-compress",
+            "version": "1.27.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.commons/commons-compress@1.27.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.commons:commons-lang3",
+            "version": "3.16.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.commons/commons-lang3@3.16.0"
+          },
+          "groups": [
+            {
+              "ids": [
+                "GHSA-j288-q9x7-2f5v"
+              ],
+              "aliases": [
+                "CVE-2025-48924",
+                "GHSA-j288-q9x7-2f5v"
+              ],
+              "max_severity": "6.5"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/07/GHSA-j288-q9x7-2f5v/GHSA-j288-q9x7-2f5v.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.commons:commons-lang3",
+                    "purl": "pkg:maven/org.apache.commons/commons-lang3"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "3.0"
+                        },
+                        {
+                          "fixed": "3.18.0"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "3.0",
+                    "3.0.1",
+                    "3.1",
+                    "3.10",
+                    "3.11",
+                    "3.12.0",
+                    "3.13.0",
+                    "3.14.0",
+                    "3.15.0",
+                    "3.16.0",
+                    "3.17.0",
+                    "3.2",
+                    "3.2.1",
+                    "3.3",
+                    "3.3.1",
+                    "3.3.2",
+                    "3.4",
+                    "3.5",
+                    "3.6",
+                    "3.7",
+                    "3.8",
+                    "3.8.1",
+                    "3.9"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/07/GHSA-j288-q9x7-2f5v/GHSA-j288-q9x7-2f5v.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "commons-lang:commons-lang",
+                    "purl": "pkg:maven/commons-lang/commons-lang"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "2.0"
+                        },
+                        {
+                          "last_affected": "2.6"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.0",
+                    "2.1",
+                    "2.2",
+                    "2.3",
+                    "2.4",
+                    "2.5",
+                    "2.6"
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2025-48924"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-674"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2025-07-12T00:48:03Z",
+                "nvd_published_at": "2025-07-11T15:15:24Z",
+                "severity": "MODERATE"
+              },
+              "details": "Uncontrolled Recursion vulnerability in Apache Commons Lang.\n\nThis issue affects Apache Commons Lang: Starting with commons-lang:commons-lang 2.0 to 2.6, and, from org.apache.commons:commons-lang3 3.0 before 3.18.0.\n\nThe methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs. Because an Error is usually not handled by applications and libraries, a StackOverflowError could cause an application to stop.\n\nUsers are recommended to upgrade to version 3.18.0, which fixes the issue.",
+              "id": "GHSA-j288-q9x7-2f5v",
+              "modified": "2026-09-10T03:50:26.176912270Z",
+              "published": "2025-07-11T15:31:37Z",
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48924"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/apache/commons-lang/commit/b424803abdb2bec818e4fbcb251ce031c22aca53"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/commons-lang"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread/bgv0lpswokgol11tloxnjfzdl7yrc1g1"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2025/08/msg00000.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2025/08/msg00026.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2025/09/msg00032.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.debian.org/debian-lts-announce/2025/09/msg00036.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "http://www.openwall.com/lists/oss-security/2025/07/11/1"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Apache Commons Lang is vulnerable to Uncontrolled Recursion when processing long inputs"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "org.apache.groovy:groovy",
+            "version": "4.0.29",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.groovy/groovy@4.0.29"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.groovy:groovy-bom",
+            "version": "4.0.29",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.groovy/groovy-bom@4.0.29"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.httpcomponents:httpclient",
+            "version": "4.5.6",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.6"
+          },
+          "groups": [
+            {
+              "ids": [
+                "GHSA-7r82-7xv7-xcpj"
+              ],
+              "aliases": [
+                "CVE-2020-13956",
+                "GHSA-7r82-7xv7-xcpj"
+              ],
+              "max_severity": "5.3"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/06/GHSA-7r82-7xv7-xcpj/GHSA-7r82-7xv7-xcpj.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.httpcomponents:httpclient",
+                    "purl": "pkg:maven/org.apache.httpcomponents/httpclient"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "4.5.13"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "4.0",
+                    "4.0-alpha1",
+                    "4.0-alpha2",
+                    "4.0-alpha3",
+                    "4.0-alpha4",
+                    "4.0-beta1",
+                    "4.0-beta2",
+                    "4.0.1",
+                    "4.0.2",
+                    "4.0.3",
+                    "4.1",
+                    "4.1-alpha1",
+                    "4.1-alpha2",
+                    "4.1-beta1",
+                    "4.1.1",
+                    "4.1.2",
+                    "4.1.3",
+                    "4.2",
+                    "4.2-alpha1",
+                    "4.2-beta1",
+                    "4.2.1",
+                    "4.2.2",
+                    "4.2.3",
+                    "4.2.4",
+                    "4.2.5",
+                    "4.2.6",
+                    "4.3",
+                    "4.3-alpha1",
+                    "4.3-beta1",
+                    "4.3-beta2",
+                    "4.3.1",
+                    "4.3.2",
+                    "4.3.3",
+                    "4.3.4",
+                    "4.3.5",
+                    "4.3.6",
+                    "4.4",
+                    "4.4-alpha1",
+                    "4.4-beta1",
+                    "4.4.1",
+                    "4.5",
+                    "4.5.1",
+                    "4.5.10",
+                    "4.5.11",
+                    "4.5.12",
+                    "4.5.2",
+                    "4.5.3",
+                    "4.5.4",
+                    "4.5.5",
+                    "4.5.6",
+                    "4.5.7",
+                    "4.5.8",
+                    "4.5.9"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/06/GHSA-7r82-7xv7-xcpj/GHSA-7r82-7xv7-xcpj.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.apache.httpcomponents:httpclient",
+                    "purl": "pkg:maven/org.apache.httpcomponents/httpclient"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "5.0.0"
+                        },
+                        {
+                          "fixed": "5.0.3"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2020-13956"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-79"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2021-04-12T22:25:52Z",
+                "nvd_published_at": "2020-12-02T17:15:00Z",
+                "severity": "MODERATE"
+              },
+              "details": "Apache HttpClient versions prior to version 4.5.13 and 5.0.3 can misinterpret malformed authority component in request URIs passed to the library as java.net.URI object and pick the wrong target host for request execution.",
+              "id": "GHSA-7r82-7xv7-xcpj",
+              "modified": "2026-09-10T03:49:05.835118505Z",
+              "published": "2021-06-03T23:40:23Z",
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-13956"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/re504acd4d63b8df2a7353658f45c9a3137e5f80e41cf7de50058b2c1@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rd5ab56beb2ac6879f6ab427bc4e5f7691aed8362d17b713f61779858@%3Cissues.hive.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rd0e44e8ef71eeaaa3cf3d1b8b41eb25894372e2995ec908ce7624d26@%3Ccommits.pulsar.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rcd9ad5dda60c82ab0d0c9bd3e9cb1dc740804451fc20c7f451ef5cc4@%3Cgitbox.hive.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rcced7ed3237c29cd19c1e9bf465d0038b8b2e967b99fc283db7ca553@%3Cdev.ranger.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rc990e2462ec32b09523deafb2c73606208599e196fa2d7f50bdbc587@%3Cissues.maven.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rc5c6ccb86d2afe46bbd4b71573f0448dc1f87bbcd5a0d8c7f8f904b2@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rc505fee574fe8d18f9b0c655a4d120b0ae21bb6a73b96003e1d9be35@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rc3739e0ad4bcf1888c6925233bfc37dd71156bbc8416604833095c42@%3Cdev.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rc0863892ccfd9fd0d0ae10091f24ee769fb39b8957fe4ebabfc11f17@%3Cdev.jackrabbit.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rb725052404fabffbe093c83b2c46f3f87e12c3193a82379afbc529f8@%3Csolr-user.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rb4ba262d6f08ab9cf8b1ebbcd9b00b0368ffe90dad7ad7918b4b56fc@%3Cdev.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rb33212dab7beccaf1ffef9b88610047c644f644c7a0ebdc44d77e381@%3Ccommits.turbine.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rae14ae25ff4a60251e3ba2629c082c5ba3851dfd4d21218b99b56652@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rad6222134183046f3928f733bf680919e0c390739bfbfe6c90049673@%3Cissues.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/ra8bc6b61c5df301a6fe5a716315528ecd17ccb8a7f907e24a47a1a5e@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rea3dbf633dde5008d38bf6600a3738b9216e733e03f9ff7becf79625@%3Cissues.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/ree942561f4620313c75982a4e5f3b74fe6f7062b073210779648eec2@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/reef569c2419705754a3acf42b5f19b2a158153cef0e448158bc54917@%3Cdev.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rf03228972e56cb4a03e6d9558188c2938078cf3ceb23a3fead87c9ca@%3Cissues.bookkeeper.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rf43d17ed0d1fb4fb79036b582810ef60b18b1ef3add0d5dea825af1e@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rf4db88c22e1be9eb60c7dc623d0528642c045fb196a24774ac2fa3a3@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rf7ca60f78f05b772cc07d27e31bcd112f9910a05caf9095e38ee150f@%3Cdev.ranger.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rfb35f6db9ba1f1e061b63769a4eff5abadcc254ebfefc280e5a0dcf1@%3Ccommits.creadur.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rfbedcb586a1e7dfce87ee03c720e583fc2ceeafa05f35c542cecc624@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/rfc00884c7b7ca878297bffe45fcb742c362b00b26ba37070706d44c3@%3Cissues.hive.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://security.netapp.com/advisory/ntap-20220210-0002"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com//security-alerts/cpujul2021.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuApr2021.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r4850b3fbaea02fde2886e461005e4af8d37c80a48b3ce2a6edca0e30@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r3f740e4c38bba1face49078aa5cbeeb558c27be601cc9712ad2dcd1e@%3Ccommits.creadur.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r3cecd59fba74404cbf4eb430135e1080897fb376f111406a78bed13a@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r34efec51cb817397ccf9f86e25a75676d435ba5f83ee7b2eabdad707@%3Ccommits.creadur.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r34178ab6ef106bc940665fd3f4ba5026fac3603b3fa2aefafa0b619d@%3Cdev.ranger.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r2dc7930b43eadc78220d269b79e13ecd387e4bee52db67b2f47d4303@%3Cgitbox.hive.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r2a03dc210231d7e852ef73015f71792ac0fcaca6cccc024c522ef17d@%3Ccommits.creadur.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r2835543ef0f91adcc47da72389b816e36936f584c7be584d2314fac3@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r132e4c6a560cfc519caa1aaee63bdd4036327610eadbd89f76dd5457@%3Cdev.creadur.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r12cb62751b35bdcda0ae2a08b67877d665a1f4d41eee0fa7367169e0@%3Cdev.ranger.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r0bebe6f9808ac7bdf572873b4fa96a29c6398c90dab29f131f3ebffe@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r0a75b8f0f72f3e18442dc56d33f3827b905f2fe5b7ba48997436f5d1@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r06cf3ca5c8ceb94b39cd24a73d4e96153b485a7dac88444dd876accb@%3Cissues.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r043a75acdeb52b15dd5e9524cdadef4202e6a5228644206acf9363f9@%3Cdev.hive.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r03bbc318c81be21f5c8a9b85e34f2ecc741aa804a8e43b0ef2c37749@%3Cissues.maven.apache.org%3E"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/apache/httpcomponents-client"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/ra539f20ef0fb0c27ee39945b5f56bf162e5c13d1c60f7344dab8de3b@%3Cissues.maven.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r9e52a6c72c8365000ecd035e48cc9fee5a677a150350d4420c46443d@%3Cdev.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r8aa1e5c343b89aec5b69961471950e862f15246cb6392910161c389b@%3Cissues.maven.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r87ddc09295c27f25471269ad0a79433a91224045988b88f0413a97ec@%3Cissues.bookkeeper.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r70c429923100c5a4fae8e5bc71c8a2d39af3de4888f50a0ac3755e6f@%3Ccommits.creadur.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r6eb2dae157dbc9af1f30d1f64e9c60d4ebef618f3dce4a0e32d6ea4d@%3Ccommits.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r6dab7da30f8bf075f79ee189e33b45a197502e2676481bb8787fc0d7%40%3Cdev.hc.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r6d672b46622842e565e00f6ef6bef83eb55d8792aac2bee75bff9a2a@%3Cissues.lucene.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r6a3cda38d050ebe13c1bc9a28d0a8ec38945095d07eca49046bcb89f@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r69a94e2f302d1b778bdfefe90fcb4b8c50b226438c3c8c1d0de85a19@%3Cdev.ranger.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r63296c45d5d84447babaf39bd1487329d8a80d8d563e67a4b6f3d8a7@%3Cdev.ranger.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r5fec9c1d67f928179adf484b01e7becd7c0a6fdfe3a08f92ea743b90@%3Cissues.hive.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r5de3d3808e7b5028df966e45115e006456c4e8931dc1e29036f17927@%3Cissues.solr.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r5b55f65c123a7481104d663a915ec45a0d103e6aaa03f42ed1c07a89@%3Cdev.jackrabbit.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r55b2a1d1e9b1ec9db792b93da8f0f99a4fd5a5310b02673359d9b4d1@%3Cdev.drill.apache.org%3E"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://lists.apache.org/thread.html/r549ac8c159bf0c568c19670bedeb8d7c0074beded951d34b1c1d0d05@%3Cdev.drill.apache.org%3E"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Cross-site scripting in Apache HttpClient"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "org.apache.httpcomponents:httpcore",
+            "version": "4.4.16",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.httpcomponents:httpmime",
+            "version": "4.5.6",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.httpcomponents/httpmime@4.5.6"
+          }
+        },
+        {
+          "package": {
+            "name": "org.bouncycastle:bcpkix-jdk18on",
+            "version": "1.80.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.80.2"
+          },
+          "groups": [
+            {
+              "ids": [
+                "GHSA-wg6q-6289-32hp"
+              ],
+              "aliases": [
+                "CVE-2026-5588",
+                "GHSA-wg6q-6289-32hp"
+              ],
+              "max_severity": "6.3"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-jdk18on",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.71",
+                    "1.71.1",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.80.2",
+                    "1.81",
+                    "1.81.1",
+                    "1.82",
+                    "1.83"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-jdk15to18",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk15to18"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.63",
+                    "1.64",
+                    "1.65",
+                    "1.66",
+                    "1.67",
+                    "1.68",
+                    "1.69",
+                    "1.70",
+                    "1.71",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.81",
+                    "1.82",
+                    "1.83"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-jdk15on",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk15on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.49",
+                    "1.50",
+                    "1.51",
+                    "1.52",
+                    "1.53",
+                    "1.54",
+                    "1.55",
+                    "1.56",
+                    "1.57",
+                    "1.58",
+                    "1.59",
+                    "1.60",
+                    "1.61",
+                    "1.62",
+                    "1.63",
+                    "1.64",
+                    "1.65",
+                    "1.66",
+                    "1.67",
+                    "1.68",
+                    "1.69",
+                    "1.70"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-jdk14",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk14"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.49",
+                    "1.50",
+                    "1.51",
+                    "1.53",
+                    "1.54",
+                    "1.55",
+                    "1.56",
+                    "1.57",
+                    "1.58",
+                    "1.59",
+                    "1.60",
+                    "1.61",
+                    "1.62",
+                    "1.63",
+                    "1.64",
+                    "1.65",
+                    "1.67",
+                    "1.68",
+                    "1.69",
+                    "1.70",
+                    "1.71",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.81",
+                    "1.82",
+                    "1.83"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-debug-jdk18on",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-debug-jdk18on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.81",
+                    "1.82",
+                    "1.83"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-debug-jdk15to18",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-debug-jdk15to18"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.81",
+                    "1.82",
+                    "1.83"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/04/GHSA-wg6q-6289-32hp/GHSA-wg6q-6289-32hp.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcpkix-debug-jdk14",
+                    "purl": "pkg:maven/org.bouncycastle/bcpkix-debug-jdk14"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.49"
+                        },
+                        {
+                          "fixed": "1.84"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.81",
+                    "1.82",
+                    "1.83"
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2026-5588"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-327"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2026-04-16T21:32:20Z",
+                "nvd_published_at": "2026-04-15T10:16:49Z",
+                "severity": "MODERATE"
+              },
+              "details": ": Use of a Broken or Risky Cryptographic Algorithm vulnerability in Legion of the Bouncy Castle Inc. BC-JAVA bcpkix on all (pkix modules).\n\n\nPKIX draft CompositeVerifier accepts empty signature sequence as valid.\n\n\nThis issue affects BC-JAVA: from 1.49 before 1.84.",
+              "id": "GHSA-wg6q-6289-32hp",
+              "modified": "2026-09-10T03:50:45.075900186Z",
+              "published": "2026-04-15T18:31:54Z",
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5588"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/commit/656bae0dbd9b1521f840521ff786e78749fe3057"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/bcgit/bc-java"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/wiki/CVE%E2%80%902026%E2%80%905588"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "severity": [
+                {
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/U:Green",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Bouncy Castle Crypto Package For Java: Use of a Broken or Risky Cryptographic Algorithm vulnerability in bcpkix modules"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "org.bouncycastle:bcprov-jdk18on",
+            "version": "1.80.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80.2"
+          },
+          "groups": [
+            {
+              "ids": [
+                "GHSA-9pwp-9qqc-pr26"
+              ],
+              "aliases": [
+                "CVE-2026-8763",
+                "GHSA-9pwp-9qqc-pr26"
+              ],
+              "max_severity": "9.3"
+            },
+            {
+              "ids": [
+                "GHSA-qp49-qgx5-5m26"
+              ],
+              "aliases": [
+                "CVE-2026-13506",
+                "GHSA-qp49-qgx5-5m26"
+              ],
+              "max_severity": "8.7"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-9pwp-9qqc-pr26/GHSA-9pwp-9qqc-pr26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bc-fips",
+                    "purl": "pkg:maven/org.bouncycastle/bc-fips"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.0.2.7"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.0.0",
+                    "1.0.1",
+                    "1.0.2",
+                    "1.0.2.1",
+                    "1.0.2.3",
+                    "1.0.2.4",
+                    "1.0.2.5",
+                    "1.0.2.6"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-9pwp-9qqc-pr26/GHSA-9pwp-9qqc-pr26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bc-fips",
+                    "purl": "pkg:maven/org.bouncycastle/bc-fips"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "2.0.0"
+                        },
+                        {
+                          "fixed": "2.0.2"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.0.0",
+                    "2.0.1"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-9pwp-9qqc-pr26/GHSA-9pwp-9qqc-pr26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bc-fips",
+                    "purl": "pkg:maven/org.bouncycastle/bc-fips"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "2.1.0"
+                        },
+                        {
+                          "fixed": "2.1.3"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.1.0",
+                    "2.1.1",
+                    "2.1.2"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-9pwp-9qqc-pr26/GHSA-9pwp-9qqc-pr26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcprov-jdk18on",
+                    "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.85"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.71",
+                    "1.71.1",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.80.2",
+                    "1.81",
+                    "1.81.1",
+                    "1.82",
+                    "1.83",
+                    "1.84"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-9pwp-9qqc-pr26/GHSA-9pwp-9qqc-pr26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcprov-lts8on",
+                    "purl": "pkg:maven/org.bouncycastle/bcprov-lts8on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "2.73.12"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.73.0",
+                    "2.73.1",
+                    "2.73.10",
+                    "2.73.11",
+                    "2.73.2",
+                    "2.73.3",
+                    "2.73.4",
+                    "2.73.5",
+                    "2.73.6",
+                    "2.73.7",
+                    "2.73.8",
+                    "2.73.9"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-9pwp-9qqc-pr26/GHSA-9pwp-9qqc-pr26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcprov-jdk15to18",
+                    "purl": "pkg:maven/org.bouncycastle/bcprov-jdk15to18"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.85"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.63",
+                    "1.64",
+                    "1.65",
+                    "1.66",
+                    "1.67",
+                    "1.68",
+                    "1.69",
+                    "1.70",
+                    "1.71",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.81",
+                    "1.82",
+                    "1.83",
+                    "1.84"
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2026-8763"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-295"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2026-09-18T17:35:38Z",
+                "nvd_published_at": "2026-08-03T01:16:45Z",
+                "severity": "CRITICAL"
+              },
+              "details": "In Bouncy Castle for Java before 1.85, Name Constraints bypass via trailing dot in rfc822Name and URI. This issue also affects Bouncy Castle for Java LTS before 2.73.12, and Bouncy Castle for Java FIPS (BC-FJA) before bc-fips 1.0.2.7 (1.0.X series), 2.0.2 (2.0.X series) and 2.1.3 (2.1.X series).",
+              "id": "GHSA-9pwp-9qqc-pr26",
+              "modified": "2026-09-18T17:45:06.105254943Z",
+              "published": "2026-08-03T03:31:56Z",
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8763"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/commit/2c28b253a44681fbbc562561eab6ad383d2ae558"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/bcgit/bc-java"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/releases/tag/r1rv85v2"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/wiki/CVE%E2%80%902026%E2%80%908763"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/wiki/CVE-2026-8763"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                  "type": "CVSS_V3"
+                },
+                {
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/U:Amber",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Bouncy Castle: Name Constraints bypass via trailing dot in rfc822Name and URI"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-qp49-qgx5-5m26/GHSA-qp49-qgx5-5m26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcprov-jdk18on",
+                    "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.85"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.71",
+                    "1.71.1",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.80.2",
+                    "1.81",
+                    "1.81.1",
+                    "1.82",
+                    "1.83",
+                    "1.84"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-qp49-qgx5-5m26/GHSA-qp49-qgx5-5m26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bc-fips",
+                    "purl": "pkg:maven/org.bouncycastle/bc-fips"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.0.2.7"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.0.0",
+                    "1.0.1",
+                    "1.0.2",
+                    "1.0.2.1",
+                    "1.0.2.3",
+                    "1.0.2.4",
+                    "1.0.2.5",
+                    "1.0.2.6"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-qp49-qgx5-5m26/GHSA-qp49-qgx5-5m26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bc-fips",
+                    "purl": "pkg:maven/org.bouncycastle/bc-fips"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "2.0.0"
+                        },
+                        {
+                          "fixed": "2.0.2"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.0.0",
+                    "2.0.1"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-qp49-qgx5-5m26/GHSA-qp49-qgx5-5m26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bc-fips",
+                    "purl": "pkg:maven/org.bouncycastle/bc-fips"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "2.1.0"
+                        },
+                        {
+                          "fixed": "2.1.3"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.1.0",
+                    "2.1.1",
+                    "2.1.2"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-qp49-qgx5-5m26/GHSA-qp49-qgx5-5m26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcprov-lts8on",
+                    "purl": "pkg:maven/org.bouncycastle/bcprov-lts8on"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "2.73.12"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "2.73.0",
+                    "2.73.1",
+                    "2.73.10",
+                    "2.73.11",
+                    "2.73.2",
+                    "2.73.3",
+                    "2.73.4",
+                    "2.73.5",
+                    "2.73.6",
+                    "2.73.7",
+                    "2.73.8",
+                    "2.73.9"
+                  ]
+                },
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/08/GHSA-qp49-qgx5-5m26/GHSA-qp49-qgx5-5m26.json"
+                  },
+                  "package": {
+                    "ecosystem": "Maven",
+                    "name": "org.bouncycastle:bcprov-jdk15to18",
+                    "purl": "pkg:maven/org.bouncycastle/bcprov-jdk15to18"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.85"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ],
+                  "versions": [
+                    "1.63",
+                    "1.64",
+                    "1.65",
+                    "1.66",
+                    "1.67",
+                    "1.68",
+                    "1.69",
+                    "1.70",
+                    "1.71",
+                    "1.72",
+                    "1.73",
+                    "1.74",
+                    "1.75",
+                    "1.76",
+                    "1.77",
+                    "1.78",
+                    "1.78.1",
+                    "1.79",
+                    "1.80",
+                    "1.81",
+                    "1.82",
+                    "1.83",
+                    "1.84"
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2026-13506"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-674"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2026-09-18T17:37:51Z",
+                "nvd_published_at": "2026-08-03T04:16:39Z",
+                "severity": "HIGH"
+              },
+              "details": "In Bouncy Castle for Java before 1.85, Lazy ASN.1 sequence forcing resets nesting-depth guard. This issue also affects Bouncy Castle for Java LTS before 2.73.12, and Bouncy Castle for Java FIPS (BC-FJA) before bc-fips 1.0.2.7 (1.0.X series), 2.0.2 (2.0.X series) and 2.1.3 (2.1.X series).",
+              "id": "GHSA-qp49-qgx5-5m26",
+              "modified": "2026-09-18T17:45:06.096277818Z",
+              "published": "2026-08-03T06:31:44Z",
+              "references": [
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13506"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/commit/77454da9b3dcaaa2991412d1c3c1a6e1a338ff84"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/bcgit/bc-java"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bcgit/bc-java/wiki/CVE-2026-13506"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "type": "CVSS_V3"
+                },
+                {
+                  "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/U:Amber",
+                  "type": "CVSS_V4"
+                }
+              ],
+              "summary": "Bouncy Castle: Lazy ASN.1 sequence forcing resets nesting-depth guard"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "org.bouncycastle:bcutil-jdk18on",
+            "version": "1.80.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.80.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.checkerframework:checker-qual",
+            "version": "3.43.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.checkerframework/checker-qual@3.43.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.glassfish.jaxb:jaxb-runtime",
+            "version": "2.3.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.glassfish.jaxb:txw2",
+            "version": "2.3.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.glassfish.jaxb/txw2@2.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hamcrest:hamcrest-core",
+            "version": "1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hamcrest/hamcrest-core@1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hamcrest:hamcrest-library",
+            "version": "1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hamcrest/hamcrest-library@1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-bom",
+            "version": "1.8.22",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-bom@1.8.22"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-build-tools-api",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-api@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-build-tools-impl",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-impl@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-compiler-embeddable",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-embeddable@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-compiler-runner",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-runner@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-daemon-client",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-client@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-daemon-embeddable",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-embeddable@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-reflect",
+            "version": "1.6.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-reflect@1.6.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-reflect",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-reflect@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-script-runtime",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-script-runtime@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-scripting-common",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-common@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-compiler-embeddable@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-compiler-impl-embeddable@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-scripting-jvm",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-scripting-jvm@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib",
+            "version": "2.2.21",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk7@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+            "version": "2.2.10",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.2.10"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+            "version": "1.8.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+            "version": "1.9.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains:annotations",
+            "version": "13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains/annotations@13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jetbrains:annotations",
+            "version": "23.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jetbrains/annotations@23.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jspecify:jspecify",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jspecify/jspecify@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.platform:junit-platform-commons",
+            "version": "1.13.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.platform/junit-platform-commons@1.13.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.platform:junit-platform-engine",
+            "version": "1.13.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.platform/junit-platform-engine@1.13.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.platform:junit-platform-launcher",
+            "version": "1.13.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.platform/junit-platform-launcher@1.13.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit:junit-bom",
+            "version": "5.13.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit/junit-bom@5.13.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jvnet.staxex:stax-ex",
+            "version": "1.8.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jvnet.staxex/stax-ex@1.8.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.opentest4j:opentest4j",
+            "version": "1.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.opentest4j/opentest4j@1.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.ow2.asm:asm",
+            "version": "9.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.ow2.asm/asm@9.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.ow2.asm:asm-analysis",
+            "version": "9.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.ow2.asm/asm-analysis@9.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.ow2.asm:asm-commons",
+            "version": "9.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.ow2.asm/asm-commons@9.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.ow2.asm:asm-tree",
+            "version": "9.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.ow2.asm/asm-tree@9.9"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "/Users/priyanshu/AndroidStudioProjects/SecureRoute/backend/gradle.lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "biz.aqute.bnd:biz.aQute.bnd:biz.aQute.bnd.annotation",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/biz.aqute.bnd/biz.aqute.bnd.annotation@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "ch.qos.logback:logback-classic",
+            "version": "1.6.6",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/ch.qos.logback/logback-classic@1.6.6"
+          }
+        },
+        {
+          "package": {
+            "name": "ch.qos.logback:logback-core",
+            "version": "1.6.6",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/ch.qos.logback/logback-core@1.6.6"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.core:jackson-annotations",
+            "version": "2.21",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.core:jackson-core",
+            "version": "2.21.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson.core:jackson-databind",
+            "version": "2.21.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml.jackson:jackson-bom",
+            "version": "2.21.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.21.8"
+          }
+        },
+        {
+          "package": {
+            "name": "com.fasterxml:classmate",
+            "version": "1.8.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.fasterxml/classmate@1.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.google.errorprone:error_prone_annotations",
+            "version": "2.38.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.38.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.jayway.jsonpath:json-path",
+            "version": "3.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.jayway.jsonpath/json-path@3.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "com.sun.istack:istack-commons-runtime",
+            "version": "4.1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@4.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "com.vaadin.external.google:android-json",
+            "version": "0.0.20131108.vaadin1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.vaadin.external.google/android-json@0.0.20131108.vaadin1"
+          }
+        },
+        {
+          "package": {
+            "name": "com.zaxxer:HikariCP",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/com.zaxxer/hikaricp@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "commons-logging:commons-logging",
+            "version": "1.4.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/commons-logging/commons-logging@1.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.jsonwebtoken:jjwt-api",
+            "version": "0.13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.jsonwebtoken/jjwt-api@0.13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.jsonwebtoken:jjwt-impl",
+            "version": "0.13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.jsonwebtoken/jjwt-impl@0.13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.jsonwebtoken:jjwt-jackson",
+            "version": "0.13.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.jsonwebtoken/jjwt-jackson@0.13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-commons",
+            "version": "1.18.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer/micrometer-commons@1.18.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-core",
+            "version": "1.18.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer/micrometer-core@1.18.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-jakarta9",
+            "version": "1.18.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer/micrometer-jakarta9@1.18.0"
+          }
+        },
+        {
+          "package": {
+            "name": "io.micrometer:micrometer-observation",
+            "version": "1.18.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/io.micrometer/micrometer-observation@1.18.0"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.activation:jakarta.activation-api",
+            "version": "2.1.4",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.4"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.annotation:jakarta.annotation-api",
+            "version": "3.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.inject:jakarta.inject-api",
+            "version": "2.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.persistence:jakarta.persistence-api",
+            "version": "3.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.persistence/jakarta.persistence-api@3.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.transaction:jakarta.transaction-api",
+            "version": "2.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.validation:jakarta.validation-api",
+            "version": "3.1.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.validation/jakarta.validation-api@3.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "jakarta.xml.bind:jakarta.xml.bind-api",
+            "version": "4.0.5",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5"
+          }
+        },
+        {
+          "package": {
+            "name": "net.bytebuddy:byte-buddy",
+            "version": "1.18.17",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.bytebuddy/byte-buddy@1.18.17"
+          }
+        },
+        {
+          "package": {
+            "name": "net.bytebuddy:byte-buddy-agent",
+            "version": "1.18.17",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.bytebuddy/byte-buddy-agent@1.18.17"
+          }
+        },
+        {
+          "package": {
+            "name": "net.minidev:accessors-smart",
+            "version": "2.6.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.minidev/accessors-smart@2.6.1"
+          }
+        },
+        {
+          "package": {
+            "name": "net.minidev:json-smart",
+            "version": "2.6.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/net.minidev/json-smart@2.6.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.antlr:antlr4-runtime",
+            "version": "4.13.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.antlr/antlr4-runtime@4.13.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.logging.log4j:log4j-api",
+            "version": "2.26.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.26.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.logging.log4j:log4j-to-slf4j",
+            "version": "2.26.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.26.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat.embed:tomcat-embed-core",
+            "version": "11.0.27",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat.embed:tomcat-embed-el",
+            "version": "11.0.27",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.27"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apache.tomcat.embed:tomcat-embed-websocket",
+            "version": "11.0.27",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27"
+          }
+        },
+        {
+          "package": {
+            "name": "org.apiguardian:apiguardian-api",
+            "version": "1.1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.apiguardian/apiguardian-api@1.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.aspectj:aspectjweaver",
+            "version": "1.9.27",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.aspectj/aspectjweaver@1.9.27"
+          }
+        },
+        {
+          "package": {
+            "name": "org.assertj:assertj-core",
+            "version": "3.27.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.assertj/assertj-core@3.27.7"
+          }
+        },
+        {
+          "package": {
+            "name": "org.awaitility:awaitility",
+            "version": "4.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.awaitility/awaitility@4.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.checkerframework:checker-qual",
+            "version": "3.55.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.checkerframework/checker-qual@3.55.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.eclipse.angus:angus-activation",
+            "version": "2.0.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.eclipse.angus/angus-activation@2.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.flywaydb:flyway-core",
+            "version": "12.11.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.flywaydb/flyway-core@12.11.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.flywaydb:flyway-database-postgresql",
+            "version": "12.11.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.flywaydb/flyway-database-postgresql@12.11.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.glassfish.jaxb:jaxb-core",
+            "version": "4.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.glassfish.jaxb:jaxb-runtime",
+            "version": "4.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.glassfish.jaxb:txw2",
+            "version": "4.0.9",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.glassfish.jaxb/txw2@4.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hamcrest:hamcrest",
+            "version": "3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hamcrest/hamcrest@3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hdrhistogram:HdrHistogram",
+            "version": "2.2.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hdrhistogram/hdrhistogram@2.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hibernate.models:hibernate-models",
+            "version": "1.1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hibernate.models/hibernate-models@1.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hibernate.orm:hibernate-core",
+            "version": "7.4.15.Final",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hibernate.orm/hibernate-core@7.4.15.Final"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hibernate.orm:hibernate-platform",
+            "version": "7.4.15.Final",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hibernate.orm/hibernate-platform@7.4.15.Final"
+          }
+        },
+        {
+          "package": {
+            "name": "org.hibernate.validator:hibernate-validator",
+            "version": "9.1.6.Final",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.hibernate.validator/hibernate-validator@9.1.6.Final"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jboss.logging:jboss-logging",
+            "version": "3.6.3.Final",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final"
+          }
+        },
+        {
+          "package": {
+            "name": "org.jspecify:jspecify",
+            "version": "1.0.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.jspecify/jspecify@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.jupiter:junit-jupiter",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.jupiter/junit-jupiter@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.jupiter:junit-jupiter-api",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.jupiter:junit-jupiter-engine",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.jupiter:junit-jupiter-params",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.platform:junit-platform-commons",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.platform/junit-platform-commons@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.platform:junit-platform-engine",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.platform/junit-platform-engine@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit.platform:junit-platform-launcher",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit.platform/junit-platform-launcher@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.junit:junit-bom",
+            "version": "6.1.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.junit/junit-bom@6.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.mockito:mockito-core",
+            "version": "5.24.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.mockito/mockito-core@5.24.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.mockito:mockito-junit-jupiter",
+            "version": "5.24.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.mockito/mockito-junit-jupiter@5.24.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.objenesis:objenesis",
+            "version": "3.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.objenesis/objenesis@3.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.opentest4j:opentest4j",
+            "version": "1.3.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.opentest4j/opentest4j@1.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.osgi:org.osgi.annotation.bundle",
+            "version": "2.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.osgi/org.osgi.annotation.bundle@2.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.osgi:org.osgi.annotation.versioning",
+            "version": "1.1.2",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.osgi/org.osgi.annotation.versioning@1.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "org.osgi:org.osgi.resource",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.osgi/org.osgi.resource@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.osgi:org.osgi.service.serviceloader",
+            "version": "1.0.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.osgi/org.osgi.service.serviceloader@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.ow2.asm:asm",
+            "version": "9.11.1",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.ow2.asm/asm@9.11.1"
+          }
+        },
+        {
+          "package": {
+            "name": "org.postgresql:postgresql",
+            "version": "42.7.14",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.postgresql/postgresql@42.7.14"
+          }
+        },
+        {
+          "package": {
+            "name": "org.skyscreamer:jsonassert",
+            "version": "1.5.3",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.skyscreamer/jsonassert@1.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "org.slf4j:jul-to-slf4j",
+            "version": "2.0.20",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.20"
+          }
+        },
+        {
+          "package": {
+            "name": "org.slf4j:slf4j-api",
+            "version": "2.0.20",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.20"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-actuator",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-autoconfigure",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-data-commons",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-data-commons@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-data-jpa",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-data-jpa@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-flyway",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-flyway@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-health",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-health@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-hibernate",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-hibernate@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-http-converter",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-jackson",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-jackson@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-jdbc",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-jdbc@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-jpa",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-jpa@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-micrometer-metrics",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-micrometer-metrics@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-micrometer-observation",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-micrometer-observation@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-persistence",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-persistence@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-resttestclient",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-resttestclient@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-security",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-security@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-servlet",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-servlet@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-sql",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-sql@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-actuator",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-data-jpa",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-flyway",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-flyway@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-jackson",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-jackson@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-jackson-test",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-jackson-test@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-jdbc",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-jdbc@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-logging",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-micrometer-metrics",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-micrometer-metrics@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-security",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-security@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-test",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-test@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-tomcat",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-tomcat-runtime",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-validation",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-validation@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-web",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-webmvc",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-starter-webmvc-test",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc-test@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-test",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-test@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-test-autoconfigure",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-test-autoconfigure@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-tomcat",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-transaction",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-transaction@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-validation",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-validation@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-web-server",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-web-server@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-webmvc",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-webmvc@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.boot:spring-boot-webmvc-test",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.boot/spring-boot-webmvc-test@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.data:spring-data-commons",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.data/spring-data-commons@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.data:spring-data-jpa",
+            "version": "4.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.data/spring-data-jpa@4.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-config",
+            "version": "7.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security/spring-security-config@7.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-core",
+            "version": "7.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security/spring-security-core@7.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-crypto",
+            "version": "7.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security/spring-security-crypto@7.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-test",
+            "version": "7.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security/spring-security-test@7.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework.security:spring-security-web",
+            "version": "7.2.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework.security/spring-security-web@7.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-aop",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-aop@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-aspects",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-aspects@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-beans",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-beans@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-context",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-context@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-core",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-core@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-expression",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-expression@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-jdbc",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-jdbc@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-orm",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-orm@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-test",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-test@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-tx",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-tx@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-web",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-web@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.springframework:spring-webmvc",
+            "version": "7.1.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.springframework/spring-webmvc@7.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.xmlunit:xmlunit-core",
+            "version": "2.14.0",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.xmlunit/xmlunit-core@2.14.0"
+          }
+        },
+        {
+          "package": {
+            "name": "org.yaml:snakeyaml",
+            "version": "2.7",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/org.yaml/snakeyaml@2.7"
+          }
+        },
+        {
+          "package": {
+            "name": "tools.jackson.core:jackson-core",
+            "version": "3.1.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/tools.jackson.core/jackson-core@3.1.8"
+          }
+        },
+        {
+          "package": {
+            "name": "tools.jackson.core:jackson-databind",
+            "version": "3.1.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8"
+          }
+        },
+        {
+          "package": {
+            "name": "tools.jackson:jackson-bom",
+            "version": "3.1.8",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/tools.jackson/jackson-bom@3.1.8"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}

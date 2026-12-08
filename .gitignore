@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+backend/build/
+backend/.gradle/

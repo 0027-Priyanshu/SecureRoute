@@ -1,0 +1,62 @@
+package com.example.secureroute;
+
+import com.example.secureroute.data.local.TokenManager;
+import com.example.secureroute.data.remote.ApiClient;
+
+import org.junit.Test;
+
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+
+import okhttp3.Interceptor;
+import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+public class SecurityClientHardeningTest {
+
+    @Test
+    public void aesGcmTokenEncryptionRoundTripAndTamperRejection() throws Exception {
+        KeyGenerator gen = KeyGenerator.getInstance("AES");
+        gen.init(256);
+        SecretKey key = gen.generateKey();
+
+        String jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjdXN0b21lckBzZWN1cmVyb3V0ZS5sb2NhbCJ9.sig";
+        String encrypted = TokenManager.encryptWithKey(key, jwt);
+
+        assertTrue(encrypted.startsWith("ENC1:"));
+        assertNotEquals(jwt, encrypted);
+        assertFalse(encrypted.contains(jwt));
+        assertEquals(jwt, TokenManager.decryptWithKey(key, encrypted));
+
+        // Unencrypted legacy values and tampered ciphertext must be rejected
+        assertNull(TokenManager.decryptWithKey(key, jwt));
+        String tampered = encrypted.substring(0, encrypted.length() - 2) + "ff";
+        assertNull(TokenManager.decryptWithKey(key, tampered));
+    }
+
+    @Test
+    public void okHttpClientDisablesLoggingInReleaseAndUsesBasicInDebug() {
+        OkHttpClient releaseClient = ApiClient.buildOkHttpClient(null, false);
+        for (Interceptor interceptor : releaseClient.interceptors()) {
+            assertFalse(
+                    "Release OkHttpClient must not attach HttpLoggingInterceptor",
+                    interceptor instanceof HttpLoggingInterceptor
+            );
+        }
+
+        OkHttpClient debugClient = ApiClient.buildOkHttpClient(null, true);
+        HttpLoggingInterceptor logging = null;
+        for (Interceptor interceptor : debugClient.interceptors()) {
+            if (interceptor instanceof HttpLoggingInterceptor) {
+                logging = (HttpLoggingInterceptor) interceptor;
+            }
+        }
+        assertEquals(HttpLoggingInterceptor.Level.BASIC, logging != null ? logging.getLevel() : null);
+    }
+}
