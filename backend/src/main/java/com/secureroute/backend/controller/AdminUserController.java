@@ -1,0 +1,51 @@
+package com.secureroute.backend.controller;
+
+import com.secureroute.backend.dto.AdminDtos.*;
+import com.secureroute.backend.dto.AuthDtos.UserResponse;
+import com.secureroute.backend.service.UserAdminService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/admin/users")
+@PreAuthorize("hasRole('ADMIN')")
+public class AdminUserController {
+
+    private final UserAdminService userAdminService;
+
+    public AdminUserController(UserAdminService userAdminService) {
+        this.userAdminService = userAdminService;
+    }
+
+    @GetMapping
+    public List<UserResponse> listUsers() {
+        return userAdminService.listUsers();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse createUser(@Valid @RequestBody CreateUserRequest request) {
+        return userAdminService.createUser(request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public UserResponse updateStatus(
+            @PathVariable UUID id,
+            @Valid @RequestBody UpdateUserStatusRequest request
+    ) {
+        return userAdminService.updateUserStatus(id, request);
+    }
+
+    @PatchMapping("/{id}/role")
+    public UserResponse updateRole(
+            @PathVariable UUID id,
+            @Valid @RequestBody UpdateUserRoleRequest request
+    ) {
+        return userAdminService.updateUserRole(id, request);
+    }
+}

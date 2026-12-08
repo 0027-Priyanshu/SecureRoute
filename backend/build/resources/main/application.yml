@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: secureroute-backend
+  datasource:
+    url: ${SECUREROUTE_DB_URL:jdbc:postgresql://127.0.0.1:5433/secureroute}
+    username: ${SECUREROUTE_DB_USERNAME:priyanshu}
+    password: ${SECUREROUTE_DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+secureroute:
+  jwt:
+    secret: ${JWT_SECRET:secureroute-local-dev-jwt-secret-key-2026-change-me}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  seed:
+    enabled: ${SECUREROUTE_SEED_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

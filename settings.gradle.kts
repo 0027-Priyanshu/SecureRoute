@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "SecureRoute"
 include(":app")
+include(":backend")
  

@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="sr_primary">#FF0F5257</color>
+    <color name="sr_secondary">#FF1B7A78</color>
+    <color name="sr_background">#FFF6F7F4</color>
+    <color name="sr_surface">#FFFFFFFF</color>
+    <color name="sr_text_muted">#FF5F6B6D</color>
+    <color name="sr_danger">#FFB3261E</color>
 </resources>

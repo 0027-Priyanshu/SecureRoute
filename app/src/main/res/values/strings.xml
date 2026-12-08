@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">SecureRoute</string>
+    <string name="login_subtitle">Last-Mile Logistics &amp; Delivery Platform</string>
+    <string name="email_hint">Email address</string>
+    <string name="password_hint">Password</string>
+    <string name="full_name_hint">Full name</string>
+    <string name="sign_in">Sign In</string>
+    <string name="register">Create Account</string>
+    <string name="logout">Sign Out</string>
 </resources>

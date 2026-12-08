@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${SECUREROUTE_TEST_DB_URL:jdbc:postgresql://127.0.0.1:5433/secureroute_test}
+    username: ${SECUREROUTE_TEST_DB_USERNAME:priyanshu}
+    password: ${SECUREROUTE_TEST_DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: false
+  flyway:
+    enabled: true
+    clean-disabled: false
+
+secureroute:
+  jwt:
+    secret: test-jwt-secret-key-for-secureroute-integration-tests-32bytes
+    expiration-ms: 3600000
+  seed:
+    enabled: false

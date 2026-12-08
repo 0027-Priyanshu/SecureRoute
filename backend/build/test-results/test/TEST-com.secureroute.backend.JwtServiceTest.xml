@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.secureroute.backend.JwtServiceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T13:41:49.107Z" hostname="Priyanshus-MacBook-Air.local" time="0.133">
+  <properties/>
+  <testcase name="generateAndParseTokenRoundTrip()" classname="com.secureroute.backend.JwtServiceTest" time="0.128"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
