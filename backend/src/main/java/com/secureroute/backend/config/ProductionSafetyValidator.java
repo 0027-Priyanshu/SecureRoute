@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Locale;
 
 @Component
 public class ProductionSafetyValidator {
@@ -34,11 +35,32 @@ public class ProductionSafetyValidator {
         }
         boolean isProd = Arrays.asList(environment.getActiveProfiles()).contains("prod");
         if (isProd || hardeningProperties.enforceStrongSecrets()) {
-            if (secret.startsWith(KNOWN_DEV_SECRET_PREFIX) || secret.contains("change-me")) {
-                throw new IllegalStateException("Default development JWT secret cannot be used in production");
+            String lower = secret.toLowerCase(Locale.ROOT);
+            if (secret.startsWith(KNOWN_DEV_SECRET_PREFIX)
+                    || lower.contains("change-me")
+                    || lower.contains("replace-with")) {
+                throw new IllegalStateException("Default or placeholder JWT secret cannot be used in hardened environments");
+            }
+            if (secret.chars().distinct().count() < 12) {
+                throw new IllegalStateException("JWT secret lacks minimum character entropy for hardened environments");
             }
             if (Boolean.parseBoolean(environment.getProperty("secureroute.seed.enabled", "false"))) {
                 throw new IllegalStateException("DevDataSeeder must be disabled in production");
+            }
+            if (hardeningProperties.allowedCorsOrigins() != null
+                    && hardeningProperties.allowedCorsOrigins().contains("*")) {
+                throw new IllegalStateException("Wildcard CORS origin '*' is prohibited in hardened environments");
+            }
+        }
+        if (isProd) {
+            String dbUrl = environment.getProperty("spring.datasource.url", "");
+            String dbUser = environment.getProperty("spring.datasource.username", "");
+            String dbPassword = environment.getProperty("spring.datasource.password", "");
+            if (dbUrl.isBlank() || dbUser.isBlank() || dbPassword.isBlank()) {
+                throw new IllegalStateException("Production database URL, username, and non-empty password are required");
+            }
+            if (Boolean.parseBoolean(environment.getProperty("spring.jpa.show-sql", "false"))) {
+                throw new IllegalStateException("spring.jpa.show-sql must be false in production");
             }
         }
     }

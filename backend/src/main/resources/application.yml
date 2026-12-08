@@ -1,18 +1,30 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
+  shutdown: graceful
   error:
     include-message: never
     include-binding-errors: never
     include-stacktrace: never
+  tomcat:
+    connection-timeout: 10s
+    max-http-form-post-size: 1MB
+    max-swallow-size: 2MB
 
 spring:
   application:
     name: secureroute-backend
+  profiles:
+    default: dev
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
   datasource:
-    url: ${SECUREROUTE_DB_URL:jdbc:postgresql://127.0.0.1:5433/secureroute}
-    username: ${SECUREROUTE_DB_USERNAME:priyanshu}
-    password: ${SECUREROUTE_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+      minimum-idle: ${DB_POOL_MIN:2}
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1200000
   jpa:
     open-in-view: false
     hibernate:
@@ -23,18 +35,12 @@ spring:
     locations: classpath:db/migration
 
 secureroute:
-  jwt:
-    secret: ${JWT_SECRET:secureroute-local-dev-jwt-secret-key-2026-change-me}
-    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
   seed:
-    enabled: ${SECUREROUTE_SEED_ENABLED:true}
+    enabled: false
   security:
-    allowed-cors-origins:
-      - http://localhost:3000
-      - http://10.0.2.2:8080
+    enforce-strong-secrets: false
     login-rate-limit-per-minute: ${LOGIN_RATE_LIMIT:5}
     register-rate-limit-per-minute: ${REGISTER_RATE_LIMIT:10}
-    enforce-strong-secrets: false
 
 management:
   endpoints:
@@ -44,3 +50,5 @@ management:
   endpoint:
     health:
       show-details: never
+      probes:
+        enabled: true

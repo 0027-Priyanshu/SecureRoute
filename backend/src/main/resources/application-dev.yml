@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${SECUREROUTE_DB_URL:jdbc:postgresql://127.0.0.1:5433/secureroute}
+    username: ${SECUREROUTE_DB_USERNAME:priyanshu}
+    password: ${SECUREROUTE_DB_PASSWORD:}
+
+secureroute:
+  jwt:
+    secret: ${JWT_SECRET:secureroute-local-dev-jwt-secret-key-2026-change-me}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  seed:
+    enabled: ${SECUREROUTE_SEED_ENABLED:true}
+  security:
+    allowed-cors-origins:
+      - http://localhost:3000
+      - http://10.0.2.2:8080
+    enforce-strong-secrets: false

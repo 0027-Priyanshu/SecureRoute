@@ -15,3 +15,14 @@
 local.properties
 backend/build/
 backend/.gradle/
+app/build/
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+backups/
+*.dump
