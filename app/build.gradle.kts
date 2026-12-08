@@ -1,6 +1,37 @@
+import org.gradle.api.GradleException
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+val releaseApiUrlRaw = providers.gradleProperty("securerouteApiUrl")
+    .orElse(providers.environmentVariable("SECUREROUTE_API_URL"))
+    .orElse("https://api.secureroute.example/")
+    .get()
+    .trim()
+
+val releaseApiUrl = if (releaseApiUrlRaw.endsWith("/")) releaseApiUrlRaw else "$releaseApiUrlRaw/"
+
+if (!releaseApiUrl.startsWith("https://")) {
+    throw GradleException("Release API_BASE_URL must use HTTPS (got: $releaseApiUrl)")
+}
+
+val debugApiUrlRaw = providers.gradleProperty("securerouteDebugApiUrl")
+    .orElse(providers.environmentVariable("SECUREROUTE_DEBUG_API_URL"))
+    .orElse("http://10.0.2.2:8080/")
+    .get()
+    .trim()
+
+val debugApiUrl = if (debugApiUrlRaw.endsWith("/")) debugApiUrlRaw else "$debugApiUrlRaw/"
+
+val keystorePath = providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull
+val keystorePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
+val keyAliasEnv = providers.environmentVariable("ANDROID_KEY_ALIAS").orNull
+val keyPasswordEnv = providers.environmentVariable("ANDROID_KEY_PASSWORD").orNull
+val hasReleaseSigning = !keystorePath.isNullOrBlank() &&
+    !keystorePassword.isNullOrBlank() &&
+    !keyAliasEnv.isNullOrBlank() &&
+    !keyPasswordEnv.isNullOrBlank()
 
 android {
     namespace = "com.example.secureroute"
@@ -22,12 +53,26 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storePassword = keystorePassword
+                keyAlias = keyAliasEnv
+                keyPassword = keyPasswordEnv
+            }
+        }
+    }
+
     buildTypes {
         debug {
-            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/\"")
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiUrl\"")
         }
         release {
-            buildConfigField("String", "API_BASE_URL", "\"https://api.secureroute.example/\"")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

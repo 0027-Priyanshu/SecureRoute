@@ -15,6 +15,7 @@ import okhttp3.logging.HttpLoggingInterceptor;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -58,5 +59,15 @@ public class SecurityClientHardeningTest {
             }
         }
         assertEquals(HttpLoggingInterceptor.Level.BASIC, logging != null ? logging.getLevel() : null);
+    }
+
+    @Test
+    public void buildConfigApiBaseUrlIsWellFormedWithTrailingSlash() {
+        assertNotNull(BuildConfig.API_BASE_URL);
+        assertTrue(BuildConfig.API_BASE_URL.endsWith("/"));
+        assertTrue(
+                BuildConfig.API_BASE_URL.startsWith("http://")
+                        || BuildConfig.API_BASE_URL.startsWith("https://")
+        );
     }
 }
