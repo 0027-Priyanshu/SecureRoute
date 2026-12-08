@@ -144,6 +144,8 @@ public class MainActivity extends AppCompatActivity {
                             ));
                         }
                         adapter.submitList(cards);
+                    } else if (response.code() == 401) {
+                        finishLogout();
                     } else {
                         showToast("Failed to load orders: " + response.code());
                     }

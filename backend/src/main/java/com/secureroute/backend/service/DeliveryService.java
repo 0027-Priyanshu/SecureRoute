@@ -185,17 +185,18 @@ public class DeliveryService {
         enforceDeliveryAgentOrAdminAccess(delivery, principal);
 
         DeliveryStatus target = request.status();
-        if (target == DeliveryStatus.DELIVERED || target == DeliveryStatus.FAILED) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Use /complete or /fail endpoints for terminal status");
-        }
         validateTransition(delivery.getStatus(), target);
+        if (target != DeliveryStatus.PICKED_UP && target != DeliveryStatus.IN_TRANSIT) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Status endpoint supports only PICKED_UP or IN_TRANSIT; use /complete, /fail, or order /cancel"
+            );
+        }
 
         Map<String, Object> prevDelivery = snapshot(delivery);
         delivery.setStatus(target);
-        if (target == DeliveryStatus.PICKED_UP || target == DeliveryStatus.IN_TRANSIT) {
-            delivery.getOrder().setStatus(OrderStatus.IN_DELIVERY);
-            orderRepository.save(delivery.getOrder());
-        }
+        delivery.getOrder().setStatus(OrderStatus.IN_DELIVERY);
+        orderRepository.save(delivery.getOrder());
         delivery = deliveryRepository.save(delivery);
 
         auditService.recordAuthenticated(

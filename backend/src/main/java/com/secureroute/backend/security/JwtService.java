@@ -17,7 +17,7 @@ import java.util.UUID;
 @Service
 public class JwtService {
 
-    private static final Set<String> ALLOWED_ALGS = Set.of("HS256", "HS384", "HS512");
+    private static final Set<String> ALLOWED_ALGS = Set.of("HS256");
 
     private final JwtProperties properties;
     private final SecretKey signingKey;

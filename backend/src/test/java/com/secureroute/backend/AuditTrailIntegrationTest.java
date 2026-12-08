@@ -129,6 +129,14 @@ class AuditTrailIntegrationTest {
         Map<?, ?> next = (Map<?, ?>) updateEvent.newValue();
         assertEquals("Before Note", prev.get("notes"));
         assertEquals("After Note", next.get("notes"));
+        assertEquals("10 Warehouse Rd", prev.get("pickupAddress"));
+        assertEquals("New Pickup", next.get("pickupAddress"));
+        assertEquals("42 Market St", prev.get("deliveryAddress"));
+        assertEquals("New Delivery", next.get("deliveryAddress"));
+        assertEquals("Priya", prev.get("recipientName"));
+        assertEquals("Updated Name", next.get("recipientName"));
+        assertEquals("Supplies", prev.get("packageDescription"));
+        assertEquals("Updated Item", next.get("packageDescription"));
         assertTrue(auditService.verifyChain().valid());
     }
 
@@ -415,6 +423,82 @@ class AuditTrailIntegrationTest {
                 Integer.class
         );
         assertEquals(0, leakedRows);
+    }
+
+    @Test
+    void test14_verifyChainDetectsAlteredDeletedInsertedAndReorderedAuditRows() throws Exception {
+        String custToken = login(customer.getEmail(), "AuditPass1!");
+        UUID o1 = createOrderViaApi(custToken, "Chain 1", "1.0");
+        UUID o2 = createOrderViaApi(custToken, "Chain 2", "2.0");
+        createOrderViaApi(custToken, "Chain 3", "3.0");
+        assertTrue(auditService.verifyChain().valid());
+
+        List<Long> seqs = jdbcTemplate.queryForList(
+                "SELECT sequence_number FROM audit_events ORDER BY sequence_number ASC",
+                Long.class
+        );
+        assertTrue(seqs.size() >= 3);
+        Long middleSeq = seqs.get(seqs.size() - 2);
+        Long lastSeq = seqs.get(seqs.size() - 1);
+
+        // 1. Altered row detection (hash mismatch)
+        transactionTemplate.executeWithoutResult(status -> {
+            status.setRollbackOnly();
+            jdbcTemplate.execute("ALTER TABLE audit_events DISABLE TRIGGER trg_audit_events_immutable");
+            jdbcTemplate.update("UPDATE audit_events SET action = 'FORGED_ACTION' WHERE sequence_number = ?", middleSeq);
+            AuditVerificationResponse res = auditService.verifyChain();
+            assertFalse(res.valid());
+            assertEquals(middleSeq, res.brokenAtSequence());
+            assertEquals("Hash mismatch detected", res.message());
+        });
+
+        // 2. Deleted middle row detection (broken prev_hash linkage)
+        transactionTemplate.executeWithoutResult(status -> {
+            status.setRollbackOnly();
+            jdbcTemplate.execute("ALTER TABLE audit_events DISABLE TRIGGER trg_audit_events_immutable");
+            jdbcTemplate.update("DELETE FROM audit_events WHERE sequence_number = ?", middleSeq);
+            AuditVerificationResponse res = auditService.verifyChain();
+            assertFalse(res.valid());
+            assertEquals(lastSeq, res.brokenAtSequence());
+            assertEquals("Broken prev_hash linkage", res.message());
+        });
+
+        // 3. Reordered sequence numbers detection
+        transactionTemplate.executeWithoutResult(status -> {
+            status.setRollbackOnly();
+            jdbcTemplate.execute("ALTER TABLE audit_events DISABLE TRIGGER trg_audit_events_immutable");
+            jdbcTemplate.update("UPDATE audit_events SET sequence_number = 999998 WHERE sequence_number = ?", middleSeq);
+            jdbcTemplate.update("UPDATE audit_events SET sequence_number = ? WHERE sequence_number = ?", middleSeq, lastSeq);
+            jdbcTemplate.update("UPDATE audit_events SET sequence_number = ? WHERE sequence_number = 999998", lastSeq);
+            AuditVerificationResponse res = auditService.verifyChain();
+            assertFalse(res.valid());
+        });
+
+        // 4. Forged/inserted out-of-chain row detection
+        transactionTemplate.executeWithoutResult(status -> {
+            status.setRollbackOnly();
+            jdbcTemplate.update("""
+                    INSERT INTO audit_events (
+                        event_id, actor_id, actor_role, event_timestamp,
+                        entity_type, entity_id, action,
+                        previous_value, new_value, correlation_id,
+                        prev_hash, event_hash
+                    ) VALUES (
+                        ?, ?, 'ADMIN', NOW(),
+                        'ORDER', ?, 'FORGED_INSERT',
+                        NULL, '{}'::jsonb, 'forged',
+                        'deadbeef', 'badhash'
+                    )
+                    """, UUID.randomUUID(), admin.getId(), o1.toString());
+            AuditVerificationResponse res = auditService.verifyChain();
+            assertFalse(res.valid());
+        });
+
+        // After all rolled-back tamper checks, the real chain & trigger remain intact
+        assertTrue(auditService.verifyChain().valid());
+        assertThrows(DataAccessException.class, () ->
+                jdbcTemplate.update("UPDATE audit_events SET action = 'STILL_LOCKED' WHERE sequence_number = ?", lastSeq));
+        assertNotNull(o2);
     }
 
     private User createUser(String email, String fullName, String rawPassword, Role role) {

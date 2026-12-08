@@ -44,6 +44,7 @@ class SecurityRegressionTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
+    @Autowired private com.secureroute.backend.audit.AuditService auditService;
     @Autowired private RevokedTokenRepository revokedTokenRepository;
     @Autowired private DeliveryRepository deliveryRepository;
     @Autowired private OrderRepository orderRepository;
@@ -411,6 +412,191 @@ class SecurityRegressionTest {
                 org.springframework.orm.ObjectOptimisticLockingFailureException.class,
                 () -> orderRepository.saveAndFlush(copy2)
         );
+    }
+
+    @Test
+    void roleDemotionTakesEffectImmediatelyOnExistingJwt() throws Exception {
+        User secondAdmin = createUser("admin2@sec.local", "Second Admin", "StrongPass1!", Role.ADMIN);
+        String demotedToken = login(secondAdmin.getEmail(), "StrongPass1!");
+        String primaryAdminToken = login(admin.getEmail(), "StrongPass1!");
+
+        // Before demotion, token works on admin endpoints
+        mockMvc.perform(get("/api/admin/users").header("Authorization", "Bearer " + demotedToken))
+                .andExpect(status().isOk());
+
+        // Primary admin demotes secondAdmin to CUSTOMER
+        mockMvc.perform(patch("/api/admin/users/" + secondAdmin.getId() + "/role")
+                        .header("Authorization", "Bearer " + primaryAdminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("role", "CUSTOMER"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.role").value("CUSTOMER"));
+
+        // Existing JWT issued before demotion is immediately blocked from admin & audit endpoints
+        mockMvc.perform(get("/api/admin/users").header("Authorization", "Bearer " + demotedToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/admin/audit-events").header("Authorization", "Bearer " + demotedToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void jwtMissingJtiAndNonHs256AlgorithmAreRejected() throws Exception {
+        String missingJti = Jwts.builder()
+                .subject(customer1.getEmail())
+                .claim("uid", customer1.getId().toString())
+                .claim("role", Role.CUSTOMER.name())
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 60_000))
+                .signWith(Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8)), Jwts.SIG.HS256)
+                .compact();
+
+        mockMvc.perform(get("/api/orders").header("Authorization", "Bearer " + missingJti))
+                .andExpect(status().isUnauthorized());
+
+        String hs384Token = Jwts.builder()
+                .id(UUID.randomUUID().toString())
+                .subject(customer1.getEmail())
+                .claim("uid", customer1.getId().toString())
+                .claim("role", Role.CUSTOMER.name())
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 60_000))
+                .signWith(Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8)), Jwts.SIG.HS384)
+                .compact();
+
+        mockMvc.perform(get("/api/orders").header("Authorization", "Bearer " + hs384Token))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void oversizedProofOfDeliveryAndFailureReasonAreRejectedWith400() throws Exception {
+        Order order = createOrder(customer1, "SR-LEN-01");
+        Delivery delivery = createAssignedDelivery(order, agent1, DeliveryStatus.IN_TRANSIT);
+        String agentToken = login(agent1.getEmail(), "StrongPass1!");
+        String oversized = "x".repeat(501);
+
+        mockMvc.perform(post("/api/deliveries/" + delivery.getId() + "/complete")
+                        .header("Authorization", "Bearer " + agentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("proofOfDelivery", oversized))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Validation failed"));
+
+        mockMvc.perform(post("/api/deliveries/" + delivery.getId() + "/fail")
+                        .header("Authorization", "Bearer " + agentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("failureReason", oversized))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Validation failed"));
+    }
+
+    @Test
+    void concurrentRateLimitRequestsEnforceExactThreshold() throws Exception {
+        createUser("concurrent-rl@sec.local", "Concurrent RL", "StrongPass1!", Role.CUSTOMER);
+        int threads = 10;
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        java.util.concurrent.CountDownLatch gate = new java.util.concurrent.CountDownLatch(1);
+        java.util.List<java.util.concurrent.Future<Integer>> results = new java.util.ArrayList<>();
+        String payload = objectMapper.writeValueAsString(Map.of(
+                "email", "concurrent-rl@sec.local",
+                "password", "WrongPass99!"
+        ));
+        for (int i = 0; i < threads; i++) {
+            results.add(pool.submit(() -> {
+                gate.await();
+                return mockMvc.perform(post("/api/auth/login")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(payload))
+                        .andReturn().getResponse().getStatus();
+            }));
+        }
+        gate.countDown();
+        int unauthorizedCount = 0;
+        int rateLimitedCount = 0;
+        for (java.util.concurrent.Future<Integer> f : results) {
+            int code = f.get();
+            if (code == 401) unauthorizedCount++;
+            if (code == 429) rateLimitedCount++;
+        }
+        pool.shutdown();
+        org.junit.jupiter.api.Assertions.assertEquals(5, unauthorizedCount);
+        org.junit.jupiter.api.Assertions.assertEquals(5, rateLimitedCount);
+    }
+
+    @Test
+    void simultaneousDeliveryCompletionAndOrderUpdatesPreserveConsistentAudit() throws Exception {
+        Order order = createOrder(customer1, "SR-CONC-01");
+        Delivery delivery = createAssignedDelivery(order, agent1, DeliveryStatus.IN_TRANSIT);
+        String agentToken = login(agent1.getEmail(), "StrongPass1!");
+        String custToken = login(customer1.getEmail(), "StrongPass1!");
+
+        // Simultaneous delivery completion attempts: strictly 1 succeeds (200), others get 409 Conflict
+        int workers = 4;
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(workers);
+        java.util.concurrent.CountDownLatch gate = new java.util.concurrent.CountDownLatch(1);
+        java.util.List<java.util.concurrent.Future<Integer>> completionCodes = new java.util.ArrayList<>();
+        for (int i = 0; i < workers; i++) {
+            final int idx = i;
+            completionCodes.add(pool.submit(() -> {
+                gate.await();
+                return mockMvc.perform(post("/api/deliveries/" + delivery.getId() + "/complete")
+                                .header("Authorization", "Bearer " + agentToken)
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(Map.of("proofOfDelivery", "Signed-" + idx))))
+                        .andReturn().getResponse().getStatus();
+            }));
+        }
+        gate.countDown();
+        int okCompletions = 0;
+        int conflictCompletions = 0;
+        for (java.util.concurrent.Future<Integer> f : completionCodes) {
+            int code = f.get();
+            if (code == 200) okCompletions++;
+            else if (code == 409) conflictCompletions++;
+            else org.junit.jupiter.api.Assertions.fail("Unexpected status: " + code);
+        }
+        org.junit.jupiter.api.Assertions.assertEquals(1, okCompletions);
+        org.junit.jupiter.api.Assertions.assertEquals(workers - 1, conflictCompletions);
+
+        long completedAuditCount = auditService.queryEvents("DELIVERY", delivery.getId().toString(), null, null, null, 0, 20)
+                .events().stream().filter(e -> "DELIVERY_COMPLETED".equals(e.action())).count();
+        org.junit.jupiter.api.Assertions.assertEquals(1L, completedAuditCount);
+
+        // Simultaneous order updates on fresh CREATED order: each returns 200 or 409, audit count equals 200 count
+        Order editable = createOrder(customer1, "SR-CONC-02");
+        java.util.concurrent.CountDownLatch orderGate = new java.util.concurrent.CountDownLatch(1);
+        java.util.List<java.util.concurrent.Future<Integer>> orderCodes = new java.util.ArrayList<>();
+        for (int i = 0; i < workers; i++) {
+            final int idx = i;
+            orderCodes.add(pool.submit(() -> {
+                orderGate.await();
+                return mockMvc.perform(put("/api/orders/" + editable.getId())
+                                .header("Authorization", "Bearer " + custToken)
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(Map.of(
+                                        "pickupAddress", "Pickup " + idx,
+                                        "deliveryAddress", "Delivery " + idx,
+                                        "recipientName", "Recipient " + idx,
+                                        "recipientPhone", "9999999999",
+                                        "packageDescription", "Parcel",
+                                        "weightKg", 2.0,
+                                        "notes", "Update-" + idx
+                                ))))
+                        .andReturn().getResponse().getStatus();
+            }));
+        }
+        orderGate.countDown();
+        int okOrders = 0;
+        for (java.util.concurrent.Future<Integer> f : orderCodes) {
+            int code = f.get();
+            if (code == 200) okOrders++;
+            else org.junit.jupiter.api.Assertions.assertEquals(409, code);
+        }
+        pool.shutdown();
+
+        long orderAuditCount = auditService.queryEvents("ORDER", editable.getId().toString(), null, null, null, 0, 20)
+                .events().stream().filter(e -> "ORDER_UPDATED".equals(e.action())).count();
+        org.junit.jupiter.api.Assertions.assertEquals(okOrders, orderAuditCount);
+        org.junit.jupiter.api.Assertions.assertTrue(auditService.verifyChain().valid());
     }
 
     private User createUser(String email, String fullName, String rawPassword, Role role) {

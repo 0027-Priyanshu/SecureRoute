@@ -3,6 +3,7 @@ package com.secureroute.backend.dto;
 import com.secureroute.backend.domain.DeliveryStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -24,11 +25,11 @@ public final class DeliveryDtos {
     ) {}
 
     public record CompleteDeliveryRequest(
-            @NotBlank String proofOfDelivery
+            @NotBlank @Size(max = 500) String proofOfDelivery
     ) {}
 
     public record FailDeliveryRequest(
-            @NotBlank String failureReason
+            @NotBlank @Size(max = 500) String failureReason
     ) {}
 
     public record DeliveryResponse(

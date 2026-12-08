@@ -174,6 +174,11 @@ public class OrderService {
         map.put("id", order.getId().toString());
         map.put("trackingCode", order.getTrackingCode());
         map.put("customerId", order.getCustomer().getId().toString());
+        map.put("pickupAddress", order.getPickupAddress());
+        map.put("deliveryAddress", order.getDeliveryAddress());
+        map.put("recipientName", order.getRecipientName());
+        map.put("recipientPhone", order.getRecipientPhone());
+        map.put("packageDescription", order.getPackageDescription());
         map.put("status", order.getStatus().name());
         map.put("weightKg", order.getWeightKg());
         map.put("notes", order.getNotes());

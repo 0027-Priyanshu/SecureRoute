@@ -30,12 +30,12 @@
    - `com.squareup.okhttp3:okhttp` & `logging-interceptor`: `4.12.0 -> 5.5.1`
 
 ## Remaining Vulnerabilities (Accepted / Non-Shipping Scope)
-Verification of `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` confirms that the 5 flagged packages in `app/gradle.lockfile` are **not** packaged in the SecureRoute release APK (`releaseRuntimeClasspath` contains only `retrofit:3.0.0`, `okhttp:5.5.1`, and `com.google.guava:listenablefuture:1.0`). They are pulled transitively by Android Gradle Plugin `9.5.3` instrumented test tooling (`debugAndroidTestRuntimeClasspath`):
+Inspection of `app/gradle.lockfile` (lines 114, 140, 143, 146, 147) and `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` confirms that all 5 remaining flagged packages belong **exclusively to the `androidLintTool` Gradle configuration** (static build-time Android Lint tooling from AGP `9.5.3`) and are **not** present in `releaseRuntimeClasspath` or packaged into the APK:
 
-| Package | Version | Vulnerability ID | Severity | Scope & Disposition |
-| :--- | :--- | :--- | :--- | :--- |
-| `org.bouncycastle:bcprov-jdk18on` | `1.80.2` | `GHSA-9pwp-9qqc-pr26`, `GHSA-qp49-qgx5-5m26` | Critical / High | AGP/test tooling only (`debugAndroidTestRuntimeClasspath`); not shipped in APK. Track AGP minor updates in Phase 3. |
-| `org.bouncycastle:bcpkix-jdk18on` | `1.80.2` | `GHSA-wg6q-6289-32hp` | Medium | AGP/test tooling only; not shipped in APK. |
-| `com.google.guava:guava` | `33.4.0-jre` | `GHSA-xxph-c9ww-hj94` | High | `debugAndroidTestRuntimeClasspath` only; release APK uses `listenablefuture:1.0`. |
-| `org.apache.commons:commons-lang3` | `3.16.0` | `GHSA-j288-q9x7-2f5v` | Medium | Test/tooling classpath only; not shipped in APK. |
-| `org.apache.httpcomponents:httpclient` | `4.5.6` | `GHSA-7r82-7xv7-xcpj` | Medium | Test/tooling classpath only; not shipped in APK. |
+| Package | Version | Lockfile Configuration | Vulnerability ID | Severity | Scope & Disposition |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `org.bouncycastle:bcprov-jdk18on` | `1.80.2` | `androidLintTool` | `GHSA-9pwp-9qqc-pr26`, `GHSA-qp49-qgx5-5m26` | Critical / High | Build-time Android Lint tooling only; not shipped in APK. Track AGP updates in Phase 3. |
+| `org.bouncycastle:bcpkix-jdk18on` | `1.80.2` | `androidLintTool` | `GHSA-wg6q-6289-32hp` | Medium | Build-time Android Lint tooling only; not shipped in APK. |
+| `com.google.guava:guava` | `33.4.0-jre` | `androidLintTool` | `GHSA-xxph-c9ww-hj94` | High | Build-time Android Lint tooling only; release APK uses `listenablefuture:1.0`. |
+| `org.apache.commons:commons-lang3` | `3.16.0` | `androidLintTool` | `GHSA-j288-q9x7-2f5v` | Medium | Build-time Android Lint tooling only; not shipped in APK. |
+| `org.apache.httpcomponents:httpclient` | `4.5.6` | `androidLintTool` | `GHSA-7r82-7xv7-xcpj` | Medium | Build-time Android Lint tooling only; not shipped in APK. |

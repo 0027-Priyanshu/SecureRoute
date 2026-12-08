@@ -48,7 +48,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             Claims claims = jwtService.parseClaims(token);
             String jti = claims.getId();
-            if (jti != null && revokedTokenRepository.existsByJti(jti)) {
+            if (jti == null || jti.isBlank() || revokedTokenRepository.existsByJti(jti)) {
                 SecurityContextHolder.clearContext();
                 filterChain.doFilter(request, response);
                 return;
