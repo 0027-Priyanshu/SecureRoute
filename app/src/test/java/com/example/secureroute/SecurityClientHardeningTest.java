@@ -70,4 +70,11 @@ public class SecurityClientHardeningTest {
                         || BuildConfig.API_BASE_URL.startsWith("https://")
         );
     }
+
+    @Test
+    public void sessionExpiredStatusTriggersLogoutOnlyOn401() {
+        assertTrue(MainActivity.isSessionExpiredStatus(401));
+        assertFalse(MainActivity.isSessionExpiredStatus(403));
+        assertFalse(MainActivity.isSessionExpiredStatus(500));
+    }
 }

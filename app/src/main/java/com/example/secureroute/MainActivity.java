@@ -176,7 +176,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                         adapter.submitList(cards);
                     } else {
-                        showToast("Failed to load users: " + response.code());
+                        handleHttpError(response.code(), "Failed to load users: ");
                     }
                 }
 
@@ -217,7 +217,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                         adapter.submitList(cards);
                     } else {
-                        showToast("Failed to load deliveries: " + response.code());
+                        handleHttpError(response.code(), "Failed to load deliveries: ");
                     }
                 }
 
@@ -282,7 +282,7 @@ public class MainActivity extends AppCompatActivity {
                                 showToast("Order created");
                                 loadRoleDashboard("CUSTOMER");
                             } else {
-                                showToast("Create failed: " + response.code());
+                                handleHttpError(response.code(), "Create failed: ");
                             }
                         }
 
@@ -311,7 +311,7 @@ public class MainActivity extends AppCompatActivity {
                             showToast("Delivery created");
                             loadRoleDashboard("DISPATCHER");
                         } else {
-                            showToast("Failed: " + response.code());
+                            handleHttpError(response.code(), "Failed: ");
                         }
                     }
 
@@ -333,7 +333,7 @@ public class MainActivity extends AppCompatActivity {
                             showToast("Order cancelled");
                             loadRoleDashboard(tokenManager.getRole());
                         } else {
-                            showToast("Cancel failed: " + response.code());
+                            handleHttpError(response.code(), "Cancel failed: ");
                         }
                     }
 
@@ -353,7 +353,7 @@ public class MainActivity extends AppCompatActivity {
                             showToast("Marked IN_TRANSIT");
                             loadRoleDashboard(tokenManager.getRole());
                         } else {
-                            showToast("Update failed: " + response.code());
+                            handleHttpError(response.code(), "Update failed: ");
                         }
                     }
 
@@ -373,7 +373,7 @@ public class MainActivity extends AppCompatActivity {
                             showToast("Delivery completed");
                             loadRoleDashboard(tokenManager.getRole());
                         } else {
-                            showToast("Complete failed: " + response.code());
+                            handleHttpError(response.code(), "Complete failed: ");
                         }
                     }
 
@@ -382,6 +382,18 @@ public class MainActivity extends AppCompatActivity {
                         showToast("Error: " + t.getMessage());
                     }
                 });
+    }
+
+    private void handleHttpError(int statusCode, String prefix) {
+        if (isSessionExpiredStatus(statusCode)) {
+            finishLogout();
+        } else {
+            showToast(prefix + statusCode);
+        }
+    }
+
+    public static boolean isSessionExpiredStatus(int statusCode) {
+        return statusCode == 401;
     }
 
     private void showToast(String message) {

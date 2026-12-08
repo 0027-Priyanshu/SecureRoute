@@ -1,0 +1,125 @@
+# SecureRoute
+
+**SecureRoute** is a security-hardened last-mile logistics and delivery management platform built with a **Java 21 + Spring Boot 4.2.0** backend, **PostgreSQL 16** with **Flyway** migrations and a cryptographic **SHA-256 hash-chained audit ledger**, and a native **Android (Java 11)** client.
+
+---
+
+## 1. Architecture Overview
+
+```text
++-----------------------------------+        HTTPS / JWT Bearer         +------------------------------------------+
+|   Android Client (:app, Java 11)  | --------------------------------> |  Spring Boot API (:backend, Java 21)     |
+| - LoginActivity & MainActivity    |                                   |  - SecurityConfig & JwtAuthenticationFilter|
+| - AndroidKeyStore AES-256-GCM     |                                   |  - Auth / Order / Delivery / Admin APIs  |
+| - Retrofit 3.0.0 + OkHttp 5.5.1   |                                   |  - AuditService (SHA-256 + Advisory Lock)|
++-----------------------------------+                                   +------------------------------------------+
+                                                                                           |
+                                                                                           v
+                                                                        +------------------------------------------+
+                                                                        |  PostgreSQL 16 (Flyway V1 & V2)          |
+                                                                        |  - users, orders, deliveries             |
+                                                                        |  - revoked_tokens, audit_events (trigger)|
+                                                                        |  - Runtime role: secureroute_app         |
+                                                                        +------------------------------------------+
+```
+
+### User Roles
+- `CUSTOMER`: Registers, creates delivery orders, views owned orders/deliveries, cancels eligible orders.
+- `DISPATCHER`: Views dispatch queue, creates deliveries, assigns and reassigns delivery agents.
+- `DELIVERY_AGENT`: Views assigned deliveries, transitions `ASSIGNED -> IN_TRANSIT -> DELIVERED | FAILED`.
+- `ADMIN`: Manages user accounts/roles/active flags, queries and cryptographically verifies `/api/admin/audit-events`.
+
+---
+
+## 2. Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend (`:backend`)** | Java 21, Spring Boot `4.2.0`, Spring Security, JJWT `0.13.0`, Spring Data JPA, Flyway, Spring Boot Actuator |
+| **Database** | PostgreSQL 16 (`JSONB`, `pg_advisory_xact_lock`, `BEFORE UPDATE OR DELETE` immutability trigger) |
+| **Android (`:app`)** | Java 11, Material 3, AndroidX, Retrofit `3.0.0`, OkHttp `5.5.1`, `AndroidKeyStore` AES-256-GCM |
+| **Build & Security** | Gradle `9.6.0` (dependency locking enabled on both modules), `osv-scanner` `2.7.1`, GitHub Actions, Docker (`eclipse-temurin:21`), Railway |
+
+---
+
+## 3. Prerequisites
+
+- **JDK 21** (for `:backend` and AGP 9 builds)
+- **PostgreSQL 16** (local dev/test configured for `127.0.0.1:5433` by default; override via env vars)
+- **Android SDK** (`compileSdk 37`, `minSdk 24`) for `:app`
+- **OSV-Scanner `2.7.1`** (optional locally, for dependency vulnerability scans)
+
+---
+
+## 4. Local Setup & Running
+
+### A. Database Setup (PostgreSQL 16)
+Create the local development and test databases (default port `5433` in `application-dev.yml` and `application-test.yml`):
+
+```bash
+createdb -h 127.0.0.1 -p 5433 secureroute
+createdb -h 127.0.0.1 -p 5433 secureroute_test
+```
+
+*(Override `SECUREROUTE_DB_URL`, `SECUREROUTE_DB_USERNAME`, `SECUREROUTE_DB_PASSWORD`, or `SECUREROUTE_TEST_DB_*` if your PostgreSQL runs on port `5432` or requires credentials.)*
+
+### B. Backend Startup (`dev` Profile)
+```bash
+./gradlew :backend:bootRun
+```
+- Runs on `http://127.0.0.1:8080`.
+- Applies Flyway `V1__initial_schema.sql` and `V2__audit_and_hardening.sql`.
+- `DevDataSeeder` (enabled only in `dev`) seeds sample accounts (`admin@secureroute.local`, `dispatcher@secureroute.local`, `agent1@secureroute.local`, `agent2@secureroute.local`, `customer@secureroute.local`).
+
+### C. Android Startup
+1. Open the project in Android Studio or build via Gradle:
+   ```bash
+   ./gradlew :app:assembleDebug
+   ```
+2. Launch on an Android emulator (`API 24+`). Debug builds automatically target `http://10.0.2.2:8080/` via `app/src/debug/res/xml/network_security_config.xml`.
+
+---
+
+## 5. Verification & Test Commands
+
+```bash
+# Backend unit + SpringBootTest + PostgreSQL 16 + Flyway integration tests
+./gradlew :backend:test --rerun-tasks
+
+# Backend production JAR
+./gradlew :backend:bootJar
+
+# Android unit tests, lint, debug APK, and release APK
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+
+# Dependency vulnerability scan (backend + non-AGP-lint Android dependencies)
+osv-scanner scan source -L backend/gradle.lockfile --format table
+grep -v '=androidLintTool$' app/gradle.lockfile > /tmp/app-runtime-gradle.lockfile
+osv-scanner scan source -L gradle.lockfile:/tmp/app-runtime-gradle.lockfile --format table
+```
+
+---
+
+## 6. Key Security & Reliability Controls
+
+- **Authorization & BOLA Prevention:** Strict caller ownership and assignment checks in `OrderService` and `DeliveryService`, scoped list queries, and server-side RBAC on `/api/admin/**`.
+- **Authentication Hardening:** `BCryptPasswordEncoder(12)`, 10+ char password policy, sliding-window rate limiting (`429`), `HS256`-pinned JWTs with `jti` DB revocation (`POST /api/auth/logout`), and immediate deactivated/demoted-user rejection.
+- **Tamper-Evident Audit Trail:** Synchronous `Propagation.MANDATORY` PostgreSQL JSONB `audit_events` serialized via `pg_advisory_xact_lock`, SHA-256 hash-chained, protected by `trg_audit_events_immutable` and least-privilege `secureroute_app` role (`SELECT, INSERT` only), and verifiable via `GET /api/admin/audit-events/verify`.
+- **Concurrency & State Machine:** JPA `@Version` optimistic locking (`409 Conflict`) and explicit delivery transition matrix.
+- **Android Client Hardening:** `AndroidKeyStore` AES-256-GCM encrypted `TokenManager`, zero HTTP logging in release, `android:allowBackup="false"`, and HTTPS-only release `network_security_config.xml` + build-time HTTPS URL check.
+- **Production Operations:** Fail-fast `ProductionSafetyValidator`, ECS structured JSON logging (`HttpAccessLogFilter` + `CorrelationIdFilter`), `pg_dump`/`pg_restore` verification scripts, and pinned-SHA GitHub Actions CI/CD.
+
+---
+
+## 7. Current Deployment Status
+
+- **Local Verification:** **PASS** (backend tests, Android tests/builds, OSV scans, least-privilege DB role, `prod`-profile `bootJar` execution, and backup/restore round trip all verified locally).
+- **Live Cloud Deployment & Remote CI:** **`BLOCKED` / Pending External Setup** — No GitHub remote, Railway account/`RAILWAY_TOKEN`, public HTTPS domain, or Android release signing keystore is provisioned in this local workspace. See [DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md).
+
+---
+
+## 8. Documentation Index
+
+- **Phase 1 & 2 Security:** [PHASE_1_REVIEW.md](docs/PHASE_1_REVIEW.md) | [SECURITY_FINDINGS.md](security/SECURITY_FINDINGS.md) | [SECURITY_REMEDIATION.md](security/SECURITY_REMEDIATION.md) | [OWASP_ASSESSMENT.md](security/OWASP_ASSESSMENT.md) | [AUDIT_LOG_DESIGN.md](docs/AUDIT_LOG_DESIGN.md) | [PHASE_2_FINAL_VERIFICATION.md](docs/PHASE_2_FINAL_VERIFICATION.md)
+- **Phase 3 Productionisation:** [PRODUCTION_ARCHITECTURE.md](docs/PRODUCTION_ARCHITECTURE.md) | [CI_CD_DESIGN.md](docs/CI_CD_DESIGN.md) | [ENVIRONMENT_AND_SECRETS.md](docs/ENVIRONMENT_AND_SECRETS.md) | [PRODUCTION_DATABASE.md](docs/PRODUCTION_DATABASE.md) | [BACKEND_DEPLOYMENT.md](docs/BACKEND_DEPLOYMENT.md) | [ANDROID_RELEASE_CONFIGURATION.md](docs/ANDROID_RELEASE_CONFIGURATION.md) | [MONITORING_AND_LOGGING.md](docs/MONITORING_AND_LOGGING.md) | [BACKUP_AND_RECOVERY.md](docs/BACKUP_AND_RECOVERY.md) | [ROLLBACK_PLAN.md](docs/ROLLBACK_PLAN.md)
+- **Phase 4 Final Delivery:** [FINAL_REPOSITORY_AUDIT.md](docs/FINAL_REPOSITORY_AUDIT.md) | [FINAL_VERIFICATION_REPORT.md](docs/FINAL_VERIFICATION_REPORT.md) | [DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md) | [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | [RETROSPECTIVE.md](docs/RETROSPECTIVE.md) | [VIVA_QUESTIONS_AND_ANSWERS.md](docs/VIVA_QUESTIONS_AND_ANSWERS.md) | [EVIDENCE_INDEX.md](docs/EVIDENCE_INDEX.md) | [PHASE_4_FINAL_COMPLETION_REPORT.md](docs/PHASE_4_FINAL_COMPLETION_REPORT.md)
