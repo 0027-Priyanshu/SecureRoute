@@ -52,20 +52,22 @@
 
         <ImageButton
             android:id="@+id/header_profile_button"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/nav_profile"
+            android:padding="12dp"
             android:src="@drawable/ic_person"
             android:visibility="gone"
             app:tint="@color/sr_primary" />
 
         <ImageButton
             android:id="@+id/logout_button"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/logout"
+            android:padding="12dp"
             android:src="@drawable/ic_logout"
             app:tint="@color/sr_text_muted" />
     </LinearLayout>

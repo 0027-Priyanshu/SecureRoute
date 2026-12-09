@@ -77,4 +77,20 @@ public final class StatusStyleHelper {
                 ColorStateList.valueOf(ContextCompat.getColor(ctx, style.bgColorRes))
         );
     }
+
+    public static void applyActivePill(TextView view, boolean active) {
+        if (view == null) {
+            return;
+        }
+        Context ctx = view.getContext();
+        int textColor = active ? R.color.sr_success : R.color.sr_danger;
+        int bgColor = active ? R.color.sr_success_bg : R.color.sr_danger_bg;
+        view.setText(active ? "Active" : "Disabled");
+        view.setTextColor(ContextCompat.getColor(ctx, textColor));
+        view.setBackgroundResource(R.drawable.bg_status_pill);
+        ViewCompat.setBackgroundTintList(
+                view,
+                ColorStateList.valueOf(ContextCompat.getColor(ctx, bgColor))
+        );
+    }
 }

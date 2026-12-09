@@ -14,21 +14,22 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="8dp"
-        android:paddingVertical="10dp">
+        android:paddingVertical="8dp">
 
         <ImageButton
             android:id="@+id/delivery_detail_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
+            android:padding="12dp"
             android:src="@drawable/ic_back"
             app:tint="@color/sr_text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:text="@string/delivery_details"
             android:textColor="@color/sr_text_primary"
@@ -87,14 +88,35 @@
                             android:orientation="vertical"
                             android:padding="16dp">
 
-                            <TextView
-                                android:id="@+id/delivery_detail_tracking"
+                            <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="monospace"
-                                android:textColor="@color/sr_primary"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/delivery_detail_tracking"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="monospace"
+                                    android:textColor="@color/sr_primary"
+                                    android:textIsSelectable="true"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btn_delivery_copy_tracking"
+                                    style="@style/Widget.Material3.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:text="Copy"
+                                    android:textSize="12sp"
+                                    app:icon="@drawable/ic_copy"
+                                    app:iconSize="16dp" />
+                            </LinearLayout>
 
                             <TextView
                                 android:id="@+id/delivery_detail_package"
@@ -130,14 +152,24 @@
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/delivery_detail_outcome"
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/delivery_detail_outcome_card"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:padding="10dp"
-                                android:textSize="13sp"
-                                android:visibility="gone" />
+                                android:layout_marginTop="10dp"
+                                android:visibility="gone"
+                                app:cardCornerRadius="10dp"
+                                app:cardElevation="0dp"
+                                app:strokeWidth="1dp">
+
+                                <TextView
+                                    android:id="@+id/delivery_detail_outcome"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="12dp"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </com.google.android.material.card.MaterialCardView>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -170,7 +202,28 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/delivery_action_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:indeterminate="true"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/delivery_action_readonly_notice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@color/sr_surface_variant"
+                        android:padding="12dp"
+                        android:text="Assigned to another courier. Read-only view."
+                        android:textColor="@color/sr_text_muted"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+
                     <LinearLayout
+                        android:id="@+id/delivery_actions_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
@@ -180,51 +233,101 @@
                             android:id="@+id/btn_delivery_assign"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
-                            android:layout_marginBottom="8dp"
-                            android:text="Assign Agent"
+                            android:text="Assign Delivery Agent"
                             android:visibility="gone"
                             app:cornerRadius="12dp" />
+
+                        <TextView
+                            android:id="@+id/hint_delivery_assign"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginBottom="10dp"
+                            android:text="Assign or transfer this delivery to an available field courier."
+                            android:textColor="@color/sr_text_muted"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_delivery_picked_up"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
-                            android:layout_marginBottom="8dp"
                             android:text="Mark Picked Up"
                             android:visibility="gone"
                             app:cornerRadius="12dp" />
+
+                        <TextView
+                            android:id="@+id/hint_delivery_picked_up"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginBottom="10dp"
+                            android:text="Confirm you have collected the package at the pickup location."
+                            android:textColor="@color/sr_text_muted"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_delivery_in_transit"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
-                            android:layout_marginBottom="8dp"
                             android:text="Mark In Transit"
                             android:visibility="gone"
                             app:cornerRadius="12dp" />
+
+                        <TextView
+                            android:id="@+id/hint_delivery_in_transit"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginBottom="10dp"
+                            android:text="Notify dispatch and customer that you are en route to the recipient."
+                            android:textColor="@color/sr_text_muted"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_delivery_complete"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
-                            android:layout_marginBottom="8dp"
-                            android:text="Complete Delivery"
+                            android:text="Complete Delivery (Proof Required)"
                             android:visibility="gone"
                             app:backgroundTint="@color/sr_success"
                             app:cornerRadius="12dp" />
+
+                        <TextView
+                            android:id="@+id/hint_delivery_complete"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginBottom="10dp"
+                            android:text="Record recipient handoff proof (name, OTP, or verification note)."
+                            android:textColor="@color/sr_text_muted"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_delivery_fail"
                             style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
-                            android:layout_marginBottom="8dp"
                             android:text="Report Failed Delivery"
                             android:textColor="@color/sr_danger"
                             android:visibility="gone"
                             app:cornerRadius="12dp"
                             app:strokeColor="@color/sr_danger" />
+
+                        <TextView
+                            android:id="@+id/hint_delivery_fail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:layout_marginBottom="8dp"
+                            android:text="Log why the delivery attempt could not be completed."
+                            android:textColor="@color/sr_text_muted"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

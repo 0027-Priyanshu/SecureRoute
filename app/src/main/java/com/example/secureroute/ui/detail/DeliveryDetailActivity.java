@@ -2,12 +2,16 @@ package com.example.secureroute.ui.detail;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -28,12 +32,18 @@ import com.example.secureroute.data.remote.ApiService;
 import com.example.secureroute.ui.LoginActivity;
 import com.example.secureroute.ui.common.AgentPickerDialog;
 import com.example.secureroute.ui.common.TimelineRenderer;
+import com.example.secureroute.ui.common.TimelineRenderer.StepState;
 import com.example.secureroute.ui.common.ViewStateHelper;
 import com.example.secureroute.util.ApiErrorParser;
 import com.example.secureroute.util.CallTracker;
+import com.example.secureroute.util.ClipboardHelper;
 import com.example.secureroute.util.StatusStyleHelper;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -47,29 +57,70 @@ public class DeliveryDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_DELIVERY_ID = "extra_delivery_id";
 
+    private static final String[] QUICK_FAILURE_REASONS = {
+            "Recipient unavailable",
+            "Incorrect or incomplete address",
+            "Refused by recipient",
+            "Damaged package",
+            "Access restricted"
+    };
+
     private TokenManager tokenManager;
     private ApiService apiService;
     private final CallTracker callTracker = new CallTracker();
 
     private String deliveryId;
     private DeliveryDto currentDelivery;
+    private boolean isMutationInFlight = false;
+
     private SwipeRefreshLayout swipeRefresh;
     private ViewStateHelper stateHelper;
     private View contentGroup;
     private TextView statusPill;
     private TextView trackingView;
+    private MaterialButton copyTrackingBtn;
     private TextView packageView;
     private TextView routeView;
     private TextView recipientView;
     private TextView agentView;
+    private MaterialCardView outcomeCard;
     private TextView outcomeView;
     private LinearLayout timelineContainer;
+    private LinearProgressIndicator actionProgress;
+    private TextView readonlyNotice;
 
     private MaterialButton assignBtn;
+    private TextView assignHint;
     private MaterialButton pickedUpBtn;
+    private TextView pickedUpHint;
     private MaterialButton inTransitBtn;
+    private TextView inTransitHint;
     private MaterialButton completeBtn;
+    private TextView completeHint;
     private MaterialButton failBtn;
+    private TextView failHint;
+
+    public static boolean isAgentAllowedToAct(DeliveryDto delivery, String role, String callerUserId) {
+        if (delivery == null || role == null) {
+            return false;
+        }
+        if ("ADMIN".equals(role)) {
+            return true;
+        }
+        if ("DELIVERY_AGENT".equals(role)) {
+            return callerUserId != null
+                    && !callerUserId.isEmpty()
+                    && callerUserId.equals(delivery.assignedAgentId);
+        }
+        return false;
+    }
+
+    public static String validateRequiredInput(String raw, String emptyMessage) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return emptyMessage;
+        }
+        return null;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -98,22 +149,39 @@ public class DeliveryDetailActivity extends AppCompatActivity {
         contentGroup = findViewById(R.id.delivery_detail_content);
         statusPill = findViewById(R.id.delivery_detail_status_pill);
         trackingView = findViewById(R.id.delivery_detail_tracking);
+        copyTrackingBtn = findViewById(R.id.btn_delivery_copy_tracking);
         packageView = findViewById(R.id.delivery_detail_package);
         routeView = findViewById(R.id.delivery_detail_route);
         recipientView = findViewById(R.id.delivery_detail_recipient);
         agentView = findViewById(R.id.delivery_detail_agent);
+        outcomeCard = findViewById(R.id.delivery_detail_outcome_card);
         outcomeView = findViewById(R.id.delivery_detail_outcome);
         timelineContainer = findViewById(R.id.delivery_timeline_container);
+        actionProgress = findViewById(R.id.delivery_action_progress);
+        readonlyNotice = findViewById(R.id.delivery_action_readonly_notice);
 
         assignBtn = findViewById(R.id.btn_delivery_assign);
+        assignHint = findViewById(R.id.hint_delivery_assign);
         pickedUpBtn = findViewById(R.id.btn_delivery_picked_up);
+        pickedUpHint = findViewById(R.id.hint_delivery_picked_up);
         inTransitBtn = findViewById(R.id.btn_delivery_in_transit);
+        inTransitHint = findViewById(R.id.hint_delivery_in_transit);
         completeBtn = findViewById(R.id.btn_delivery_complete);
+        completeHint = findViewById(R.id.hint_delivery_complete);
         failBtn = findViewById(R.id.btn_delivery_fail);
+        failHint = findViewById(R.id.hint_delivery_fail);
 
         back.setOnClickListener(v -> finish());
         swipeRefresh.setOnRefreshListener(this::loadDelivery);
         loadDelivery();
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        if (!isMutationInFlight) {
+            loadDelivery();
+        }
     }
 
     private void loadDelivery() {
@@ -156,6 +224,8 @@ public class DeliveryDetailActivity extends AppCompatActivity {
     private void bindDelivery(DeliveryDto d) {
         StatusStyleHelper.applyPill(statusPill, d.status);
         trackingView.setText(d.trackingCode);
+        copyTrackingBtn.setOnClickListener(v ->
+                ClipboardHelper.copyText(this, "Tracking Code", d.trackingCode));
 
         String pkg = d.packageDescription != null ? d.packageDescription : "Logistics Package";
         String wt = d.weightKg != null ? " (" + d.weightKg.stripTrailingZeros().toPlainString() + " kg)" : "";
@@ -173,17 +243,19 @@ public class DeliveryDetailActivity extends AppCompatActivity {
                 : "Assigned Courier: Unassigned");
 
         if (d.proofOfDelivery != null && !d.proofOfDelivery.isEmpty()) {
-            outcomeView.setVisibility(View.VISIBLE);
-            outcomeView.setBackgroundColor(ContextCompat.getColor(this, R.color.sr_success_bg));
+            outcomeCard.setVisibility(View.VISIBLE);
+            outcomeCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.sr_success_bg));
+            outcomeCard.setStrokeColor(ContextCompat.getColor(this, R.color.sr_success));
             outcomeView.setTextColor(ContextCompat.getColor(this, R.color.sr_success));
-            outcomeView.setText("Proof of Delivery: " + d.proofOfDelivery);
+            outcomeView.setText("Delivered — Proof: " + d.proofOfDelivery);
         } else if (d.failureReason != null && !d.failureReason.isEmpty()) {
-            outcomeView.setVisibility(View.VISIBLE);
-            outcomeView.setBackgroundColor(ContextCompat.getColor(this, R.color.sr_danger_bg));
+            outcomeCard.setVisibility(View.VISIBLE);
+            outcomeCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.sr_danger_bg));
+            outcomeCard.setStrokeColor(ContextCompat.getColor(this, R.color.sr_danger));
             outcomeView.setTextColor(ContextCompat.getColor(this, R.color.sr_danger));
-            outcomeView.setText("Failure Reason: " + d.failureReason);
+            outcomeView.setText("Delivery Failed — Reason: " + d.failureReason);
         } else {
-            outcomeView.setVisibility(View.GONE);
+            outcomeCard.setVisibility(View.GONE);
         }
 
         renderTimeline(d);
@@ -192,53 +264,94 @@ public class DeliveryDetailActivity extends AppCompatActivity {
 
     private void renderTimeline(DeliveryDto d) {
         List<TimelineRenderer.Step> steps = new ArrayList<>();
-        steps.add(new TimelineRenderer.Step("Delivery Queued", "Created by dispatcher", d.createdAt, true, false));
+        String status = d.status != null ? d.status : "";
+        boolean isFailed = "FAILED".equals(status);
+        boolean isCancelled = "CANCELLED".equals(status);
+        boolean isDelivered = "DELIVERED".equals(status);
+
         steps.add(new TimelineRenderer.Step(
-                "Courier Assigned",
-                d.assignedAgentName != null ? "Assigned to " + d.assignedAgentName : "Awaiting assignment",
-                d.assignedAt,
-                d.assignedAt != null,
-                false
-        ));
-        steps.add(new TimelineRenderer.Step(
-                "Picked Up",
-                d.pickedUpAt != null ? "Collected at pickup point" : "Not yet picked up",
-                d.pickedUpAt,
-                d.pickedUpAt != null,
-                false
-        ));
-        steps.add(new TimelineRenderer.Step(
-                "In Transit",
-                d.inTransitAt != null ? "On the way to recipient" : "Not yet in transit",
-                d.inTransitAt,
-                d.inTransitAt != null,
-                false
+                "Delivery Queued",
+                "Created by dispatch",
+                d.createdAt,
+                "PENDING_ASSIGNMENT".equals(status) ? StepState.CURRENT : StepState.COMPLETED
         ));
 
-        if ("FAILED".equals(d.status)) {
+        boolean assignedReached = d.assignedAt != null || "ASSIGNED".equals(status)
+                || "PICKED_UP".equals(status) || "IN_TRANSIT".equals(status) || isDelivered;
+        if (assignedReached || (!isFailed && !isCancelled)) {
+            StepState assignedState;
+            if ("ASSIGNED".equals(status)) {
+                assignedState = StepState.CURRENT;
+            } else if (d.assignedAt != null || "PICKED_UP".equals(status) || "IN_TRANSIT".equals(status) || isDelivered) {
+                assignedState = StepState.COMPLETED;
+            } else {
+                assignedState = StepState.UPCOMING;
+            }
+            steps.add(new TimelineRenderer.Step(
+                    "Courier Assigned",
+                    d.assignedAgentName != null ? "Assigned to " + d.assignedAgentName : "Awaiting assignment",
+                    d.assignedAt,
+                    assignedState
+            ));
+        }
+
+        boolean pickedUpReached = d.pickedUpAt != null || "PICKED_UP".equals(status)
+                || "IN_TRANSIT".equals(status) || isDelivered;
+        if (pickedUpReached || (!isFailed && !isCancelled)) {
+            StepState pickedState;
+            if ("PICKED_UP".equals(status)) {
+                pickedState = StepState.CURRENT;
+            } else if (d.pickedUpAt != null || "IN_TRANSIT".equals(status) || isDelivered) {
+                pickedState = StepState.COMPLETED;
+            } else {
+                pickedState = StepState.UPCOMING;
+            }
+            steps.add(new TimelineRenderer.Step(
+                    "Picked Up",
+                    d.pickedUpAt != null ? "Collected at pickup point" : "Not yet picked up",
+                    d.pickedUpAt,
+                    pickedState
+            ));
+        }
+
+        boolean transitReached = d.inTransitAt != null || "IN_TRANSIT".equals(status) || isDelivered;
+        if (transitReached || (!isFailed && !isCancelled)) {
+            StepState transitState;
+            if ("IN_TRANSIT".equals(status)) {
+                transitState = StepState.CURRENT;
+            } else if (d.inTransitAt != null || isDelivered) {
+                transitState = StepState.COMPLETED;
+            } else {
+                transitState = StepState.UPCOMING;
+            }
+            steps.add(new TimelineRenderer.Step(
+                    "In Transit",
+                    d.inTransitAt != null ? "On the way to recipient" : "Not yet in transit",
+                    d.inTransitAt,
+                    transitState
+            ));
+        }
+
+        if (isFailed) {
             steps.add(new TimelineRenderer.Step(
                     "Delivery Failed",
-                    d.failureReason != null ? d.failureReason : "Failure reported",
+                    d.failureReason != null && !d.failureReason.isEmpty() ? d.failureReason : "Failure reported",
                     d.completedAt != null ? d.completedAt : d.updatedAt,
-                    true,
-                    true
+                    StepState.TERMINAL_ERROR
             ));
-        } else if ("CANCELLED".equals(d.status)) {
+        } else if (isCancelled) {
             steps.add(new TimelineRenderer.Step(
                     "Delivery Cancelled",
                     "Order was cancelled",
                     d.updatedAt,
-                    true,
-                    true
+                    StepState.TERMINAL_ERROR
             ));
         } else {
-            boolean done = "DELIVERED".equals(d.status);
             steps.add(new TimelineRenderer.Step(
                     "Delivered",
-                    done && d.proofOfDelivery != null ? "Proof: " + d.proofOfDelivery : "Pending recipient sign-off",
-                    d.completedAt,
-                    done,
-                    false
+                    isDelivered && d.proofOfDelivery != null ? "Proof: " + d.proofOfDelivery : "Pending recipient handoff",
+                    isDelivered ? d.completedAt : null,
+                    isDelivered ? StepState.CURRENT : StepState.UPCOMING
             ));
         }
         TimelineRenderer.render(timelineContainer, steps);
@@ -246,53 +359,102 @@ public class DeliveryDetailActivity extends AppCompatActivity {
 
     private void bindActions(DeliveryDto d) {
         String role = tokenManager.getRole();
+        String callerId = tokenManager.getUserId();
         boolean isDispatcherOrAdmin = "DISPATCHER".equals(role) || "ADMIN".equals(role);
-        boolean isAgentOrAdmin = "DELIVERY_AGENT".equals(role) || "ADMIN".equals(role);
+        boolean isAgentAllowed = isAgentAllowedToAct(d, role, callerId);
+
+        if ("DELIVERY_AGENT".equals(role) && !isAgentAllowed
+                && ("ASSIGNED".equals(d.status) || "PICKED_UP".equals(d.status) || "IN_TRANSIT".equals(d.status))) {
+            readonlyNotice.setVisibility(View.VISIBLE);
+        } else {
+            readonlyNotice.setVisibility(View.GONE);
+        }
 
         boolean canAssign = isDispatcherOrAdmin && "PENDING_ASSIGNMENT".equals(d.status);
         boolean canReassign = isDispatcherOrAdmin && ("ASSIGNED".equals(d.status) || "PICKED_UP".equals(d.status) || "IN_TRANSIT".equals(d.status));
+        int assignVis = (canAssign || canReassign) ? View.VISIBLE : View.GONE;
+        assignBtn.setVisibility(assignVis);
+        assignHint.setVisibility(assignVis);
         if (canAssign || canReassign) {
-            assignBtn.setVisibility(View.VISIBLE);
             assignBtn.setText(canAssign ? "Assign Delivery Agent" : "Reassign Delivery Agent");
             assignBtn.setOnClickListener(v -> showAgentPicker(canAssign));
-        } else {
-            assignBtn.setVisibility(View.GONE);
         }
 
-        boolean showPickedUp = isAgentOrAdmin && "ASSIGNED".equals(d.status);
+        boolean showPickedUp = isAgentAllowed && "ASSIGNED".equals(d.status);
         pickedUpBtn.setVisibility(showPickedUp ? View.VISIBLE : View.GONE);
+        pickedUpHint.setVisibility(showPickedUp ? View.VISIBLE : View.GONE);
         if (showPickedUp) {
-            pickedUpBtn.setOnClickListener(v -> updateStatus("PICKED_UP"));
+            pickedUpBtn.setOnClickListener(v -> confirmStatusTransition(
+                    "Confirm Package Pickup",
+                    "Confirm you have collected " + d.trackingCode + " from:\n" + d.pickupAddress,
+                    "Mark Picked Up",
+                    "PICKED_UP"
+            ));
         }
 
-        boolean showInTransit = isAgentOrAdmin && ("ASSIGNED".equals(d.status) || "PICKED_UP".equals(d.status));
+        boolean showInTransit = isAgentAllowed && ("ASSIGNED".equals(d.status) || "PICKED_UP".equals(d.status));
         inTransitBtn.setVisibility(showInTransit ? View.VISIBLE : View.GONE);
+        inTransitHint.setVisibility(showInTransit ? View.VISIBLE : View.GONE);
         if (showInTransit) {
-            inTransitBtn.setOnClickListener(v -> updateStatus("IN_TRANSIT"));
+            inTransitBtn.setOnClickListener(v -> confirmStatusTransition(
+                    "Confirm Out For Delivery",
+                    "Mark " + d.trackingCode + " as In Transit to:\n" + d.deliveryAddress,
+                    "Mark In Transit",
+                    "IN_TRANSIT"
+            ));
         }
 
-        boolean showTerminal = isAgentOrAdmin && ("PICKED_UP".equals(d.status) || "IN_TRANSIT".equals(d.status));
-        completeBtn.setVisibility(showTerminal ? View.VISIBLE : View.GONE);
-        failBtn.setVisibility(showTerminal ? View.VISIBLE : View.GONE);
+        boolean showTerminal = isAgentAllowed && ("PICKED_UP".equals(d.status) || "IN_TRANSIT".equals(d.status));
+        int termVis = showTerminal ? View.VISIBLE : View.GONE;
+        completeBtn.setVisibility(termVis);
+        completeHint.setVisibility(termVis);
+        failBtn.setVisibility(termVis);
+        failHint.setVisibility(termVis);
         if (showTerminal) {
             completeBtn.setOnClickListener(v -> showProofDialog());
             failBtn.setOnClickListener(v -> showFailureDialog());
         }
     }
 
+    private void confirmStatusTransition(String title, String message, String confirmLabel, String targetStatus) {
+        if (isMutationInFlight) {
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton(confirmLabel, (d, w) -> updateStatus(targetStatus))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
     private void showAgentPicker(boolean initialAssign) {
+        if (isMutationInFlight) {
+            return;
+        }
+        isMutationInFlight = true;
+        setActionsEnabled(false);
         AgentPickerDialog.show(
                 this,
                 apiService,
                 callTracker,
                 initialAssign ? "Assign Agent" : "Reassign Agent",
-                this::redirectUnauthorized,
+                () -> {
+                    isMutationInFlight = false;
+                    setActionsEnabled(true);
+                    redirectUnauthorized();
+                },
                 agent -> {
+                    isMutationInFlight = false;
                     AssignDeliveryRequest req = new AssignDeliveryRequest(agent.id);
                     Call<DeliveryDto> call = initialAssign
                             ? apiService.assignDelivery(deliveryId, req)
                             : apiService.reassignDelivery(deliveryId, req);
                     executeMutation(call, (initialAssign ? "Assigned to " : "Reassigned to ") + agent.fullName);
+                },
+                () -> {
+                    isMutationInFlight = false;
+                    setActionsEnabled(true);
                 }
         );
     }
@@ -305,62 +467,129 @@ public class DeliveryDetailActivity extends AppCompatActivity {
     }
 
     private void showProofDialog() {
-        TextInputLayout layout = new TextInputLayout(this);
-        layout.setHint("Proof of delivery (recipient name / OTP / note) *");
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
-        layout.setPadding(pad, pad / 2, pad, 0);
-        TextInputEditText input = new TextInputEditText(this);
-        layout.addView(input);
+        if (isMutationInFlight) {
+            return;
+        }
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_delivery_input, null);
+        TextView helper = view.findViewById(R.id.dialog_delivery_helper);
+        TextInputLayout layout = view.findViewById(R.id.dialog_delivery_input_layout);
+        TextInputEditText input = view.findViewById(R.id.dialog_delivery_input_edit);
 
-        new MaterialAlertDialogBuilder(this)
+        helper.setText("Enter proof of recipient handoff before marking " + currentDelivery.trackingCode + " as delivered.");
+        layout.setHint("Proof of delivery (recipient name, OTP, or note) *");
+        attachClearErrorWatcher(layout, input);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle("Complete Delivery")
-                .setView(layout)
-                .setPositiveButton("Confirm Delivered", (d, w) -> {
-                    String proof = input.getText() != null ? input.getText().toString().trim() : "";
-                    if (proof.isEmpty()) {
-                        Toast.makeText(this, "Proof of delivery is required", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    executeMutation(
-                            apiService.completeDelivery(deliveryId, new CompleteDeliveryRequest(proof)),
-                            "Delivery completed"
-                    );
-                })
+                .setView(view)
+                .setPositiveButton("Confirm Delivered", null)
                 .setNegativeButton("Cancel", null)
-                .show();
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (isMutationInFlight) {
+                return;
+            }
+            String proof = input.getText() != null ? input.getText().toString().trim() : "";
+            String validationError = validateRequiredInput(proof, "Proof of delivery is required");
+            if (validationError != null) {
+                layout.setError(validationError);
+                input.requestFocus();
+                return;
+            }
+            dialog.dismiss();
+            executeMutation(
+                    apiService.completeDelivery(deliveryId, new CompleteDeliveryRequest(proof)),
+                    "Delivery completed"
+            );
+        }));
+        dialog.show();
     }
 
     private void showFailureDialog() {
-        TextInputLayout layout = new TextInputLayout(this);
-        layout.setHint("Failure reason *");
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
-        layout.setPadding(pad, pad / 2, pad, 0);
-        TextInputEditText input = new TextInputEditText(this);
-        layout.addView(input);
+        if (isMutationInFlight) {
+            return;
+        }
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_delivery_input, null);
+        TextView helper = view.findViewById(R.id.dialog_delivery_helper);
+        TextView chipsLabel = view.findViewById(R.id.dialog_delivery_chips_label);
+        ChipGroup chipGroup = view.findViewById(R.id.dialog_delivery_chip_group);
+        TextInputLayout layout = view.findViewById(R.id.dialog_delivery_input_layout);
+        TextInputEditText input = view.findViewById(R.id.dialog_delivery_input_edit);
 
-        new MaterialAlertDialogBuilder(this)
+        helper.setText("Select a common reason or enter details for why " + currentDelivery.trackingCode + " could not be delivered.");
+        chipsLabel.setVisibility(View.VISIBLE);
+        chipGroup.setVisibility(View.VISIBLE);
+        layout.setHint("Failure reason *");
+        attachClearErrorWatcher(layout, input);
+
+        for (String quickReason : QUICK_FAILURE_REASONS) {
+            Chip chip = new Chip(this);
+            chip.setId(View.generateViewId());
+            chip.setText(quickReason);
+            chip.setCheckable(true);
+            chip.setOnClickListener(v -> {
+                input.setText(quickReason);
+                if (input.getText() != null) {
+                    input.setSelection(input.getText().length());
+                }
+                layout.setError(null);
+            });
+            chipGroup.addView(chip);
+        }
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle("Report Failed Delivery")
-                .setView(layout)
-                .setPositiveButton("Submit Failure", (d, w) -> {
-                    String reason = input.getText() != null ? input.getText().toString().trim() : "";
-                    if (reason.isEmpty()) {
-                        Toast.makeText(this, "Failure reason is required", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    executeMutation(
-                            apiService.failDelivery(deliveryId, new FailDeliveryRequest(reason)),
-                            "Delivery marked as failed"
-                    );
-                })
+                .setView(view)
+                .setPositiveButton("Submit Failure", null)
                 .setNegativeButton("Cancel", null)
-                .show();
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (isMutationInFlight) {
+                return;
+            }
+            String reason = input.getText() != null ? input.getText().toString().trim() : "";
+            String validationError = validateRequiredInput(reason, "Failure reason is required");
+            if (validationError != null) {
+                layout.setError(validationError);
+                input.requestFocus();
+                return;
+            }
+            dialog.dismiss();
+            executeMutation(
+                    apiService.failDelivery(deliveryId, new FailDeliveryRequest(reason)),
+                    "Delivery marked as failed"
+            );
+        }));
+        dialog.show();
+    }
+
+    private static void attachClearErrorWatcher(TextInputLayout layout, TextInputEditText input) {
+        input.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (s != null && !s.toString().trim().isEmpty()) {
+                    layout.setError(null);
+                }
+            }
+        });
     }
 
     private void executeMutation(Call<DeliveryDto> call, String successMessage) {
+        if (isMutationInFlight) {
+            return;
+        }
+        isMutationInFlight = true;
         setActionsEnabled(false);
+        actionProgress.setVisibility(View.VISIBLE);
         callTracker.enqueue(call, new CallTracker.ResultHandler<>() {
             @Override
             public void onResult(Response<DeliveryDto> response) {
+                isMutationInFlight = false;
+                actionProgress.setVisibility(View.GONE);
                 setActionsEnabled(true);
                 if (response.code() == 401) {
                     redirectUnauthorized();
@@ -372,12 +601,15 @@ public class DeliveryDetailActivity extends AppCompatActivity {
                     setResult(RESULT_OK);
                     Toast.makeText(DeliveryDetailActivity.this, successMessage, Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(DeliveryDetailActivity.this, ApiErrorParser.fromResponse(response), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(DeliveryDetailActivity.this, ApiErrorParser.fromResponse(response), Toast.LENGTH_LONG).show();
+                    loadDelivery();
                 }
             }
 
             @Override
             public void onFailure(Throwable t) {
+                isMutationInFlight = false;
+                actionProgress.setVisibility(View.GONE);
                 setActionsEnabled(true);
                 Toast.makeText(DeliveryDetailActivity.this, ApiErrorParser.fromThrowable(t), Toast.LENGTH_SHORT).show();
             }

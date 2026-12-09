@@ -32,6 +32,7 @@ import com.example.secureroute.util.CallTracker;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.Collections;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import retrofit2.Response;
 
@@ -44,13 +45,20 @@ public class AgentDashboardFragment extends Fragment {
     private ViewStateHelper stateHelper;
     private DeliveryAdapter adapter;
     private TextView kpiAssigned;
+    private TextView kpiPickedUp;
     private TextView kpiTransit;
     private TextView kpiDelivered;
     private TextView kpiFailed;
+    private TextView kpiTotal;
+
+    private boolean hasLoadedOnce = false;
+    private boolean reloadOnNextResume = false;
+    private String firstErrorMessage = null;
 
     private final ActivityResultLauncher<Intent> launcher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == Activity.RESULT_OK) {
+                    reloadOnNextResume = false;
                     loadData();
                 }
             });
@@ -78,9 +86,11 @@ public class AgentDashboardFragment extends Fragment {
         stateHelper = new ViewStateHelper(view);
         TextView greeting = view.findViewById(R.id.dash_greeting);
         kpiAssigned = view.findViewById(R.id.kpi_agent_assigned);
+        kpiPickedUp = view.findViewById(R.id.kpi_agent_picked_up);
         kpiTransit = view.findViewById(R.id.kpi_agent_transit);
         kpiDelivered = view.findViewById(R.id.kpi_agent_delivered);
         kpiFailed = view.findViewById(R.id.kpi_agent_failed);
+        kpiTotal = view.findViewById(R.id.kpi_agent_total);
         MaterialButton openQueueBtn = view.findViewById(R.id.btn_view_agent_deliveries);
         RecyclerView recycler = view.findViewById(R.id.dash_recent_recycler);
 
@@ -92,6 +102,7 @@ public class AgentDashboardFragment extends Fragment {
         adapter = new DeliveryAdapter(delivery -> {
             Intent intent = new Intent(requireContext(), DeliveryDetailActivity.class);
             intent.putExtra(DeliveryDetailActivity.EXTRA_DELIVERY_ID, delivery.id);
+            reloadOnNextResume = true;
             launcher.launch(intent);
         });
         recycler.setAdapter(adapter);
@@ -105,12 +116,26 @@ public class AgentDashboardFragment extends Fragment {
         loadData();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (hasLoadedOnce && reloadOnNextResume) {
+            reloadOnNextResume = false;
+            loadData();
+        }
+    }
+
     private void loadData() {
         if (host == null) {
             return;
         }
         swipeRefresh.setRefreshing(true);
-        stateHelper.showLoading("Loading route assignments...");
+        if (!hasLoadedOnce) {
+            stateHelper.showLoading("Loading route assignments...");
+        }
+        firstErrorMessage = null;
+        AtomicInteger remaining = new AtomicInteger(2);
+        AtomicInteger failures = new AtomicInteger(0);
 
         callTracker.enqueue(host.getApiService().getDeliverySummary(), new CallTracker.ResultHandler<>() {
             @Override
@@ -125,14 +150,24 @@ public class AgentDashboardFragment extends Fragment {
                 if (response.isSuccessful() && response.body() != null) {
                     DeliveryDashboardSummary s = response.body();
                     kpiAssigned.setText(String.valueOf(s.assignedCount));
-                    kpiTransit.setText(String.valueOf(s.pickedUpCount + s.inTransitCount));
+                    kpiPickedUp.setText(String.valueOf(s.pickedUpCount));
+                    kpiTransit.setText(String.valueOf(s.inTransitCount));
                     kpiDelivered.setText(String.valueOf(s.deliveredCount));
                     kpiFailed.setText(String.valueOf(s.failedCount));
+                    kpiTotal.setText(String.valueOf(s.totalDeliveries));
+                } else {
+                    recordFailure(failures, ApiErrorParser.fromResponse(response));
                 }
+                onBatchCallDone(remaining, failures);
             }
 
             @Override
             public void onFailure(Throwable t) {
+                if (!isAdded()) {
+                    return;
+                }
+                recordFailure(failures, ApiErrorParser.fromThrowable(t));
+                onBatchCallDone(remaining, failures);
             }
         });
 
@@ -142,7 +177,6 @@ public class AgentDashboardFragment extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
-                swipeRefresh.setRefreshing(false);
                 if (response.code() == 401) {
                     host.handleUnauthorized();
                     return;
@@ -150,14 +184,13 @@ public class AgentDashboardFragment extends Fragment {
                 if (response.isSuccessful() && response.body() != null) {
                     if (response.body().items == null || response.body().items.isEmpty()) {
                         adapter.submitList(Collections.emptyList());
-                        stateHelper.showEmpty("No Assigned Deliveries", "New routes assigned by dispatch will appear here.");
                     } else {
-                        stateHelper.hide();
                         adapter.submitList(response.body().items);
                     }
                 } else {
-                    stateHelper.showError(ApiErrorParser.fromResponse(response), AgentDashboardFragment.this::loadData);
+                    recordFailure(failures, ApiErrorParser.fromResponse(response));
                 }
+                onBatchCallDone(remaining, failures);
             }
 
             @Override
@@ -165,15 +198,37 @@ public class AgentDashboardFragment extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
-                swipeRefresh.setRefreshing(false);
-                String msg = ApiErrorParser.fromThrowable(t);
-                if (adapter.getItemCount() == 0) {
-                    stateHelper.showError(msg, AgentDashboardFragment.this::loadData);
-                } else {
-                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
-                }
+                recordFailure(failures, ApiErrorParser.fromThrowable(t));
+                onBatchCallDone(remaining, failures);
             }
         });
+    }
+
+    private void recordFailure(AtomicInteger failures, String message) {
+        failures.incrementAndGet();
+        if (firstErrorMessage == null && message != null && !message.isEmpty()) {
+            firstErrorMessage = message;
+        }
+    }
+
+    private void onBatchCallDone(AtomicInteger remaining, AtomicInteger failures) {
+        if (remaining.decrementAndGet() > 0) {
+            return;
+        }
+        swipeRefresh.setRefreshing(false);
+        if (failures.get() >= 2 && !hasLoadedOnce) {
+            stateHelper.showError(firstErrorMessage != null ? firstErrorMessage : "Failed to load route summary", this::loadData);
+            return;
+        }
+        hasLoadedOnce = true;
+        if (adapter.getItemCount() == 0 && failures.get() == 0) {
+            stateHelper.showEmpty("No Assigned Deliveries", "New routes assigned by dispatch will appear here.");
+        } else {
+            stateHelper.hide();
+            if (failures.get() > 0 && firstErrorMessage != null) {
+                Toast.makeText(requireContext(), firstErrorMessage, Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     @Override

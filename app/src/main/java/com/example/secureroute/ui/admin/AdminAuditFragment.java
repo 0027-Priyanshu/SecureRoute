@@ -2,13 +2,9 @@ package com.example.secureroute.ui.admin;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -29,7 +25,10 @@ import com.example.secureroute.ui.common.SessionHost;
 import com.example.secureroute.ui.common.ViewStateHelper;
 import com.example.secureroute.util.ApiErrorParser;
 import com.example.secureroute.util.CallTracker;
+import com.example.secureroute.util.ClipboardHelper;
 import com.example.secureroute.util.DateTimeHelper;
+import com.example.secureroute.util.SearchDebounceHelper;
+import com.example.secureroute.util.StatusStyleHelper;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -38,6 +37,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +57,8 @@ public class AdminAuditFragment extends Fragment {
 
     private SessionHost host;
     private final CallTracker callTracker = new CallTracker();
-    private final Gson prettyGson = new GsonBuilder().setPrettyPrinting().create();
+    private SearchDebounceHelper searchDebounceHelper;
+    private final Gson prettyGson = createPrettyAuditGson();
 
     private SwipeRefreshLayout swipeRefresh;
     private ViewStateHelper stateHelper;
@@ -71,6 +72,18 @@ public class AdminAuditFragment extends Fragment {
     private String actionFilter = "";
     private int currentPage = 0;
     private final List<AuditEventDto> accumulated = new ArrayList<>();
+
+    public static Gson createPrettyAuditGson() {
+        return new GsonBuilder().setPrettyPrinting().serializeNulls().create();
+    }
+
+    @Nullable
+    public static String formatSnapshotJson(@Nullable JsonElement element, @NonNull Gson gson) {
+        if (element == null || element.isJsonNull()) {
+            return null;
+        }
+        return gson.toJson(element);
+    }
 
     @Override
     public void onAttach(@NonNull Context context) {
@@ -134,25 +147,9 @@ public class AdminAuditFragment extends Fragment {
             }
         });
 
-        searchInput.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                actionFilter = v.getText() != null ? v.getText().toString().trim() : "";
-                loadEvents(true);
-                return true;
-            }
-            return false;
-        });
-        searchInput.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override
-            public void afterTextChanged(Editable s) {
-                String next = s != null ? s.toString().trim() : "";
-                if (!next.equals(actionFilter)) {
-                    actionFilter = next;
-                    loadEvents(true);
-                }
-            }
+        searchDebounceHelper = SearchDebounceHelper.attach(searchInput, query -> {
+            actionFilter = query;
+            loadEvents(true);
         });
 
         swipeRefresh.setOnRefreshListener(() -> loadEvents(true));
@@ -204,36 +201,113 @@ public class AdminAuditFragment extends Fragment {
     }
 
     private void showAuditDetailDialog(AuditEventDto ev) {
-        String prevStr = ev.previousValue == null || ev.previousValue.isJsonNull()
-                ? "null" : prettyGson.toJson(ev.previousValue);
-        String newStr = ev.newValue == null || ev.newValue.isJsonNull()
-                ? "null" : prettyGson.toJson(ev.newValue);
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_audit_detail, null);
 
-        String body = "Sequence: #" + ev.sequenceNumber
-                + "\nEvent ID: " + ev.eventId
-                + "\nTimestamp: " + DateTimeHelper.formatFull(ev.eventTimestamp)
-                + "\nActor: " + ev.actorRole + " (" + ev.actorId + ")"
-                + "\nEntity: " + ev.entityType + " / " + ev.entityId
-                + "\nAction: " + ev.action
-                + "\nCorrelation ID: " + (ev.correlationId != null ? ev.correlationId : "—")
-                + "\n\nPrevious Value:\n" + prevStr
-                + "\n\nNew Value:\n" + newStr
-                + "\n\nPrev Hash:\n" + ev.prevHash
-                + "\n\nEvent Hash:\n" + ev.eventHash;
+        TextView actionTv = dialogView.findViewById(R.id.audit_detail_action);
+        TextView seqTv = dialogView.findViewById(R.id.audit_detail_seq);
+        TextView timestampTv = dialogView.findViewById(R.id.audit_detail_timestamp);
+        TextView eventIdTv = dialogView.findViewById(R.id.audit_detail_event_id);
+        TextView corrIdTv = dialogView.findViewById(R.id.audit_detail_correlation_id);
 
-        ScrollView scroll = new ScrollView(requireContext());
-        TextView tv = new TextView(requireContext());
-        int pad = (int) (18 * getResources().getDisplayMetrics().density);
-        tv.setPadding(pad, pad / 2, pad, pad / 2);
-        tv.setText(body);
-        tv.setTextSize(12f);
-        tv.setTypeface(android.graphics.Typeface.MONOSPACE);
-        tv.setTextIsSelectable(true);
-        scroll.addView(tv);
+        TextView actorRoleTv = dialogView.findViewById(R.id.audit_detail_actor_role);
+        TextView actorIdTv = dialogView.findViewById(R.id.audit_detail_actor_id);
+        TextView entityTv = dialogView.findViewById(R.id.audit_detail_entity);
+
+        TextView beforeJsonTv = dialogView.findViewById(R.id.audit_detail_before_json);
+        MaterialButton copyBeforeBtn = dialogView.findViewById(R.id.btn_copy_before_json);
+
+        TextView afterJsonTv = dialogView.findViewById(R.id.audit_detail_after_json);
+        MaterialButton copyAfterBtn = dialogView.findViewById(R.id.btn_copy_after_json);
+
+        TextView prevHashTv = dialogView.findViewById(R.id.audit_detail_prev_hash);
+        MaterialButton copyPrevHashBtn = dialogView.findViewById(R.id.btn_copy_prev_hash);
+
+        TextView eventHashTv = dialogView.findViewById(R.id.audit_detail_event_hash);
+        MaterialButton copyEventHashBtn = dialogView.findViewById(R.id.btn_copy_event_hash);
+
+        // 1. Event Info
+        actionTv.setText(ev.action != null ? ev.action : "AUDIT_EVENT");
+        seqTv.setText("#" + ev.sequenceNumber);
+        timestampTv.setText("Recorded: " + DateTimeHelper.formatFull(ev.eventTimestamp));
+        eventIdTv.setText("Event ID: " + (ev.eventId != null ? ev.eventId : "—"));
+        if (ev.correlationId != null && !ev.correlationId.isEmpty()) {
+            corrIdTv.setVisibility(View.VISIBLE);
+            corrIdTv.setText("Correlation ID: " + ev.correlationId);
+        } else {
+            corrIdTv.setVisibility(View.GONE);
+        }
+
+        // 2. Actor & Entity Info
+        StatusStyleHelper.applyPill(actorRoleTv, ev.actorRole);
+        actorIdTv.setText("Actor ID: " + (ev.actorId != null ? ev.actorId : "SYSTEM"));
+        entityTv.setText("Entity: " + (ev.entityType != null ? ev.entityType : "—")
+                + " / " + (ev.entityId != null ? ev.entityId : "—"));
+
+        // 3. Before Snapshot
+        String beforeJson = formatSnapshotJson(ev.previousValue, prettyGson);
+        if (beforeJson == null) {
+            beforeJsonTv.setText("No prior snapshot recorded (null)");
+            beforeJsonTv.setTextColor(ContextCompat.getColor(requireContext(), R.color.sr_text_muted));
+            copyBeforeBtn.setEnabled(false);
+            copyBeforeBtn.setAlpha(0.45f);
+        } else {
+            beforeJsonTv.setText(beforeJson);
+            beforeJsonTv.setTextColor(ContextCompat.getColor(requireContext(), R.color.sr_text_primary));
+            copyBeforeBtn.setEnabled(true);
+            copyBeforeBtn.setAlpha(1f);
+            copyBeforeBtn.setOnClickListener(v ->
+                    ClipboardHelper.copyText(requireContext(), "Before JSON", beforeJson));
+        }
+
+        // 4. After Snapshot
+        String afterJson = formatSnapshotJson(ev.newValue, prettyGson);
+        if (afterJson == null) {
+            afterJsonTv.setText("No after snapshot recorded (null)");
+            afterJsonTv.setTextColor(ContextCompat.getColor(requireContext(), R.color.sr_text_muted));
+            copyAfterBtn.setEnabled(false);
+            copyAfterBtn.setAlpha(0.45f);
+        } else {
+            afterJsonTv.setText(afterJson);
+            afterJsonTv.setTextColor(ContextCompat.getColor(requireContext(), R.color.sr_text_primary));
+            copyAfterBtn.setEnabled(true);
+            copyAfterBtn.setAlpha(1f);
+            copyAfterBtn.setOnClickListener(v ->
+                    ClipboardHelper.copyText(requireContext(), "After JSON", afterJson));
+        }
+
+        // 5. Previous Hash
+        String prevHash = ev.prevHash != null && !ev.prevHash.isEmpty() ? ev.prevHash : null;
+        if (prevHash == null) {
+            prevHashTv.setText("GENESIS (null)");
+            prevHashTv.setTextColor(ContextCompat.getColor(requireContext(), R.color.sr_text_muted));
+            copyPrevHashBtn.setEnabled(false);
+            copyPrevHashBtn.setAlpha(0.45f);
+        } else {
+            prevHashTv.setText(prevHash);
+            prevHashTv.setTextColor(ContextCompat.getColor(requireContext(), R.color.sr_text_primary));
+            copyPrevHashBtn.setEnabled(true);
+            copyPrevHashBtn.setAlpha(1f);
+            copyPrevHashBtn.setOnClickListener(v ->
+                    ClipboardHelper.copyText(requireContext(), "Previous Hash", prevHash));
+        }
+
+        // 6. Event Hash
+        String eventHash = ev.eventHash != null && !ev.eventHash.isEmpty() ? ev.eventHash : null;
+        if (eventHash == null) {
+            eventHashTv.setText("Unavailable");
+            copyEventHashBtn.setEnabled(false);
+            copyEventHashBtn.setAlpha(0.45f);
+        } else {
+            eventHashTv.setText(eventHash);
+            copyEventHashBtn.setEnabled(true);
+            copyEventHashBtn.setAlpha(1f);
+            copyEventHashBtn.setOnClickListener(v ->
+                    ClipboardHelper.copyText(requireContext(), "Event Hash", eventHash));
+        }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Immutable Audit Event #" + ev.sequenceNumber)
-                .setView(scroll)
+                .setTitle("Audit Event #" + ev.sequenceNumber)
+                .setView(dialogView)
                 .setPositiveButton("Close", null)
                 .show();
     }
@@ -313,6 +387,10 @@ public class AdminAuditFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        if (searchDebounceHelper != null) {
+            searchDebounceHelper.cancel();
+            searchDebounceHelper = null;
+        }
         callTracker.dispose();
     }
 }

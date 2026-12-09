@@ -4,12 +4,9 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,6 +32,7 @@ import com.example.secureroute.ui.common.ViewStateHelper;
 import com.example.secureroute.ui.detail.OrderDetailActivity;
 import com.example.secureroute.util.ApiErrorParser;
 import com.example.secureroute.util.CallTracker;
+import com.example.secureroute.util.SearchDebounceHelper;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -50,6 +48,7 @@ public class DispatcherQueueFragment extends Fragment {
 
     private SessionHost host;
     private final CallTracker callTracker = new CallTracker();
+    private SearchDebounceHelper searchDebounceHelper;
 
     private SwipeRefreshLayout swipeRefresh;
     private ViewStateHelper stateHelper;
@@ -59,6 +58,7 @@ public class DispatcherQueueFragment extends Fragment {
     private String currentSearch = "";
     private int currentPage = 0;
     private final List<OrderDto> accumulated = new ArrayList<>();
+    private boolean assignmentInFlight = false;
 
     private final ActivityResultLauncher<Intent> launcher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -110,25 +110,9 @@ public class DispatcherQueueFragment extends Fragment {
         );
         recycler.setAdapter(adapter);
 
-        searchInput.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                currentSearch = v.getText() != null ? v.getText().toString().trim() : "";
-                loadQueue(true);
-                return true;
-            }
-            return false;
-        });
-        searchInput.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override
-            public void afterTextChanged(Editable s) {
-                String next = s != null ? s.toString().trim() : "";
-                if (!next.equals(currentSearch)) {
-                    currentSearch = next;
-                    loadQueue(true);
-                }
-            }
+        searchDebounceHelper = SearchDebounceHelper.attach(searchInput, query -> {
+            currentSearch = query;
+            loadQueue(true);
         });
 
         swipeRefresh.setOnRefreshListener(() -> loadQueue(true));
@@ -137,15 +121,19 @@ public class DispatcherQueueFragment extends Fragment {
     }
 
     private void assignOrderToAgent(OrderDto order) {
-        if (host == null) {
+        if (host == null || assignmentInFlight) {
             return;
         }
+        assignmentInFlight = true;
         AgentPickerDialog.show(
                 requireContext(),
                 host.getApiService(),
                 callTracker,
                 "Assign " + order.trackingCode,
-                host::handleUnauthorized,
+                () -> {
+                    assignmentInFlight = false;
+                    host.handleUnauthorized();
+                },
                 agent -> {
                     swipeRefresh.setRefreshing(true);
                     callTracker.enqueue(
@@ -154,13 +142,16 @@ public class DispatcherQueueFragment extends Fragment {
                                 @Override
                                 public void onResult(Response<DeliveryDto> createResp) {
                                     if (!isAdded()) {
+                                        assignmentInFlight = false;
                                         return;
                                     }
                                     if (createResp.code() == 401) {
+                                        assignmentInFlight = false;
                                         host.handleUnauthorized();
                                         return;
                                     }
                                     if (!createResp.isSuccessful() || createResp.body() == null) {
+                                        assignmentInFlight = false;
                                         swipeRefresh.setRefreshing(false);
                                         Toast.makeText(requireContext(), ApiErrorParser.fromResponse(createResp), Toast.LENGTH_SHORT).show();
                                         return;
@@ -171,10 +162,15 @@ public class DispatcherQueueFragment extends Fragment {
                                             new CallTracker.ResultHandler<>() {
                                                 @Override
                                                 public void onResult(Response<DeliveryDto> assignResp) {
+                                                    assignmentInFlight = false;
                                                     if (!isAdded()) {
                                                         return;
                                                     }
                                                     swipeRefresh.setRefreshing(false);
+                                                    if (assignResp.code() == 401) {
+                                                        host.handleUnauthorized();
+                                                        return;
+                                                    }
                                                     if (assignResp.isSuccessful()) {
                                                         Toast.makeText(requireContext(), "Assigned to " + agent.fullName, Toast.LENGTH_SHORT).show();
                                                         loadQueue(true);
@@ -186,6 +182,7 @@ public class DispatcherQueueFragment extends Fragment {
 
                                                 @Override
                                                 public void onFailure(Throwable t) {
+                                                    assignmentInFlight = false;
                                                     if (!isAdded()) {
                                                         return;
                                                     }
@@ -198,6 +195,7 @@ public class DispatcherQueueFragment extends Fragment {
 
                                 @Override
                                 public void onFailure(Throwable t) {
+                                    assignmentInFlight = false;
                                     if (!isAdded()) {
                                         return;
                                     }
@@ -206,7 +204,8 @@ public class DispatcherQueueFragment extends Fragment {
                                 }
                             }
                     );
-                }
+                },
+                () -> assignmentInFlight = false
         );
     }
 
@@ -285,6 +284,10 @@ public class DispatcherQueueFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        if (searchDebounceHelper != null) {
+            searchDebounceHelper.cancel();
+            searchDebounceHelper = null;
+        }
         callTracker.dispose();
     }
 }

@@ -2,12 +2,9 @@ package com.example.secureroute.ui.admin;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -32,6 +29,7 @@ import com.example.secureroute.ui.common.SessionHost;
 import com.example.secureroute.ui.common.ViewStateHelper;
 import com.example.secureroute.util.ApiErrorParser;
 import com.example.secureroute.util.CallTracker;
+import com.example.secureroute.util.SearchDebounceHelper;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -63,6 +61,7 @@ public class AdminUsersFragment extends Fragment {
 
     private SessionHost host;
     private final CallTracker callTracker = new CallTracker();
+    private SearchDebounceHelper searchDebounceHelper;
 
     private SwipeRefreshLayout swipeRefresh;
     private ViewStateHelper stateHelper;
@@ -130,25 +129,9 @@ public class AdminUsersFragment extends Fragment {
             }
         });
 
-        searchInput.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                currentSearch = v.getText() != null ? v.getText().toString().trim() : "";
-                loadUsers(true);
-                return true;
-            }
-            return false;
-        });
-        searchInput.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override
-            public void afterTextChanged(Editable s) {
-                String next = s != null ? s.toString().trim() : "";
-                if (!next.equals(currentSearch)) {
-                    currentSearch = next;
-                    loadUsers(true);
-                }
-            }
+        searchDebounceHelper = SearchDebounceHelper.attach(searchInput, query -> {
+            currentSearch = query;
+            loadUsers(true);
         });
 
         swipeRefresh.setOnRefreshListener(() -> loadUsers(true));
@@ -420,6 +403,10 @@ public class AdminUsersFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        if (searchDebounceHelper != null) {
+            searchDebounceHelper.cancel();
+            searchDebounceHelper = null;
+        }
         callTracker.dispose();
     }
 }

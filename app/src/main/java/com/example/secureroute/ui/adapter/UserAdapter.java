@@ -1,14 +1,11 @@
 package com.example.secureroute.ui.adapter;
 
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -62,17 +59,7 @@ public class UserAdapter extends ListAdapter<UserDto, UserAdapter.ViewHolder> {
         holder.fullName.setText(user.fullName);
         holder.email.setText(user.email);
         StatusStyleHelper.applyPill(holder.rolePill, user.role);
-
-        int activeText = user.active ? R.color.sr_success : R.color.sr_danger;
-        int activeBg = user.active ? R.color.sr_success_bg : R.color.sr_danger_bg;
-        holder.activePill.setText(user.active ? "Active" : "Disabled");
-        holder.activePill.setTextColor(ContextCompat.getColor(holder.activePill.getContext(), activeText));
-        holder.activePill.setBackgroundResource(R.drawable.bg_status_pill);
-        ViewCompat.setBackgroundTintList(
-                holder.activePill,
-                ColorStateList.valueOf(ContextCompat.getColor(holder.activePill.getContext(), activeBg))
-        );
-
+        StatusStyleHelper.applyActivePill(holder.activePill, user.active);
         holder.createdAt.setText("Joined " + DateTimeHelper.formatShort(user.createdAt));
 
         holder.itemView.setOnClickListener(v -> {

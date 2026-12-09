@@ -33,6 +33,7 @@ import com.example.secureroute.util.CallTracker;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.Collections;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import retrofit2.Response;
 
@@ -49,9 +50,14 @@ public class CustomerDashboardFragment extends Fragment {
     private TextView kpiDelivered;
     private TextView kpiCancelled;
 
+    private boolean hasLoadedOnce = false;
+    private boolean reloadOnNextResume = false;
+    private String firstErrorMessage = null;
+
     private final ActivityResultLauncher<Intent> launcher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == Activity.RESULT_OK) {
+                    reloadOnNextResume = false;
                     loadData();
                 }
             });
@@ -94,11 +100,15 @@ public class CustomerDashboardFragment extends Fragment {
         adapter = new OrderAdapter(order -> {
             Intent intent = new Intent(requireContext(), OrderDetailActivity.class);
             intent.putExtra(OrderDetailActivity.EXTRA_ORDER_ID, order.id);
+            reloadOnNextResume = true;
             launcher.launch(intent);
         });
         recyclerView.setAdapter(adapter);
 
-        createBtn.setOnClickListener(v -> launcher.launch(new Intent(requireContext(), CreateOrderActivity.class)));
+        createBtn.setOnClickListener(v -> {
+            reloadOnNextResume = true;
+            launcher.launch(new Intent(requireContext(), CreateOrderActivity.class));
+        });
         viewAllBtn.setOnClickListener(v -> {
             if (host != null) {
                 host.navigateToTab(R.id.nav_customer_orders);
@@ -109,12 +119,26 @@ public class CustomerDashboardFragment extends Fragment {
         loadData();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (hasLoadedOnce && reloadOnNextResume) {
+            reloadOnNextResume = false;
+            loadData();
+        }
+    }
+
     private void loadData() {
         if (host == null) {
             return;
         }
         swipeRefresh.setRefreshing(true);
-        stateHelper.showLoading("Loading shipment summary...");
+        if (!hasLoadedOnce) {
+            stateHelper.showLoading("Loading shipment summary...");
+        }
+        firstErrorMessage = null;
+        AtomicInteger remaining = new AtomicInteger(2);
+        AtomicInteger failures = new AtomicInteger(0);
 
         callTracker.enqueue(host.getApiService().getOrderSummary(), new CallTracker.ResultHandler<>() {
             @Override
@@ -132,11 +156,19 @@ public class CustomerDashboardFragment extends Fragment {
                     kpiActive.setText(String.valueOf(s.activeDeliveryCount));
                     kpiDelivered.setText(String.valueOf(s.deliveredCount));
                     kpiCancelled.setText(String.valueOf(s.cancelledCount));
+                } else {
+                    recordFailure(failures, ApiErrorParser.fromResponse(response));
                 }
+                onBatchCallDone(remaining, failures);
             }
 
             @Override
             public void onFailure(Throwable t) {
+                if (!isAdded()) {
+                    return;
+                }
+                recordFailure(failures, ApiErrorParser.fromThrowable(t));
+                onBatchCallDone(remaining, failures);
             }
         });
 
@@ -146,7 +178,6 @@ public class CustomerDashboardFragment extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
-                swipeRefresh.setRefreshing(false);
                 if (response.code() == 401) {
                     host.handleUnauthorized();
                     return;
@@ -154,14 +185,13 @@ public class CustomerDashboardFragment extends Fragment {
                 if (response.isSuccessful() && response.body() != null) {
                     if (response.body().items == null || response.body().items.isEmpty()) {
                         adapter.submitList(Collections.emptyList());
-                        stateHelper.showEmpty("No Orders Yet", "Tap New Order to schedule your first delivery.");
                     } else {
-                        stateHelper.hide();
                         adapter.submitList(response.body().items);
                     }
                 } else {
-                    stateHelper.showError(ApiErrorParser.fromResponse(response), CustomerDashboardFragment.this::loadData);
+                    recordFailure(failures, ApiErrorParser.fromResponse(response));
                 }
+                onBatchCallDone(remaining, failures);
             }
 
             @Override
@@ -169,15 +199,37 @@ public class CustomerDashboardFragment extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
-                swipeRefresh.setRefreshing(false);
-                String msg = ApiErrorParser.fromThrowable(t);
-                if (adapter.getItemCount() == 0) {
-                    stateHelper.showError(msg, CustomerDashboardFragment.this::loadData);
-                } else {
-                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
-                }
+                recordFailure(failures, ApiErrorParser.fromThrowable(t));
+                onBatchCallDone(remaining, failures);
             }
         });
+    }
+
+    private void recordFailure(AtomicInteger failures, String message) {
+        failures.incrementAndGet();
+        if (firstErrorMessage == null && message != null && !message.isEmpty()) {
+            firstErrorMessage = message;
+        }
+    }
+
+    private void onBatchCallDone(AtomicInteger remaining, AtomicInteger failures) {
+        if (remaining.decrementAndGet() > 0) {
+            return;
+        }
+        swipeRefresh.setRefreshing(false);
+        if (failures.get() >= 2 && !hasLoadedOnce) {
+            stateHelper.showError(firstErrorMessage != null ? firstErrorMessage : "Failed to load orders", this::loadData);
+            return;
+        }
+        hasLoadedOnce = true;
+        if (adapter.getItemCount() == 0 && failures.get() == 0) {
+            stateHelper.showEmpty("No Orders Yet", "Tap New Order to schedule your first delivery.");
+        } else {
+            stateHelper.hide();
+            if (failures.get() > 0 && firstErrorMessage != null) {
+                Toast.makeText(requireContext(), firstErrorMessage, Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     @Override

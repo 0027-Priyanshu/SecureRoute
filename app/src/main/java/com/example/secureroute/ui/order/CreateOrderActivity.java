@@ -1,5 +1,6 @@
 package com.example.secureroute.ui.order;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -19,6 +20,7 @@ import com.example.secureroute.data.model.OrderModels.OrderDto;
 import com.example.secureroute.data.model.OrderModels.UpdateOrderRequest;
 import com.example.secureroute.data.remote.ApiClient;
 import com.example.secureroute.data.remote.ApiService;
+import com.example.secureroute.ui.LoginActivity;
 import com.example.secureroute.util.ApiErrorParser;
 import com.example.secureroute.util.CallTracker;
 import com.google.android.material.button.MaterialButton;
@@ -41,6 +43,7 @@ public class CreateOrderActivity extends AppCompatActivity {
     public static final String EXTRA_WEIGHT = "extra_weight";
     public static final String EXTRA_NOTES = "extra_notes";
 
+    private TokenManager tokenManager;
     private ApiService apiService;
     private final CallTracker callTracker = new CallTracker();
 
@@ -74,7 +77,7 @@ public class CreateOrderActivity extends AppCompatActivity {
             return insets;
         });
 
-        TokenManager tokenManager = new TokenManager(this);
+        tokenManager = new TokenManager(this);
         apiService = ApiClient.create(tokenManager);
 
         ImageButton back = findViewById(R.id.create_order_back);
@@ -174,7 +177,10 @@ public class CreateOrderActivity extends AppCompatActivity {
                     setResult(RESULT_OK);
                     finish();
                 } else if (response.code() == 401) {
-                    setResult(RESULT_CANCELED);
+                    tokenManager.clear();
+                    Intent intent = new Intent(CreateOrderActivity.this, LoginActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
                     finish();
                 } else {
                     showError(ApiErrorParser.fromResponse(response));

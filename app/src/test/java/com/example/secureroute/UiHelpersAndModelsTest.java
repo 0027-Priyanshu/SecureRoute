@@ -3,23 +3,36 @@ package com.example.secureroute;
 import com.example.secureroute.data.model.AuditModels.AuditPageResponse;
 import com.example.secureroute.data.model.AuditModels.AuditVerificationResponse;
 import com.example.secureroute.data.model.DeliveryModels.AgentOptionDto;
+import com.example.secureroute.data.model.DeliveryModels.DeliveryDto;
+import com.example.secureroute.data.model.OrderModels.DeliverySummaryDto;
 import com.example.secureroute.data.model.OrderModels.OrderDashboardSummary;
 import com.example.secureroute.data.model.OrderModels.OrderDto;
 import com.example.secureroute.data.model.PageResult;
+import com.example.secureroute.ui.admin.AdminAuditFragment;
+import com.example.secureroute.ui.common.AgentPickerDialog;
+import com.example.secureroute.ui.common.TimelineRenderer;
+import com.example.secureroute.ui.common.TimelineRenderer.StepState;
+import com.example.secureroute.ui.detail.DeliveryDetailActivity;
+import com.example.secureroute.ui.detail.OrderDetailActivity;
 import com.example.secureroute.util.ApiErrorParser;
 import com.example.secureroute.util.DateTimeHelper;
+import com.example.secureroute.util.SearchDebounceHelper;
 import com.example.secureroute.util.StatusStyleHelper;
 import com.google.gson.Gson;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 
 import org.junit.Test;
 
 import java.lang.reflect.Type;
 import java.net.SocketTimeoutException;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class UiHelpersAndModelsTest {
@@ -91,5 +104,80 @@ public class UiHelpersAndModelsTest {
         );
         assertTrue(verify.valid);
         assertEquals(12L, verify.totalEvents);
+    }
+
+    @Test
+    public void auditSnapshotFormatterHandlesNullAndPreservesExactJsonFields() {
+        Gson pretty = AdminAuditFragment.createPrettyAuditGson();
+        assertNull(AdminAuditFragment.formatSnapshotJson(null, pretty));
+        assertNull(AdminAuditFragment.formatSnapshotJson(JsonNull.INSTANCE, pretty));
+
+        String raw = "{\"status\":\"IN_TRANSIT\",\"assignedAgentId\":\"u1\",\"failureReason\":null}";
+        String formatted = AdminAuditFragment.formatSnapshotJson(JsonParser.parseString(raw), pretty);
+        assertNotNull(formatted);
+        assertTrue(formatted.contains("\n"));
+        assertTrue(formatted.contains("\"status\": \"IN_TRANSIT\""));
+        assertTrue(formatted.contains("\"failureReason\": null"));
+    }
+
+    @Test
+    public void orderTimelineStepsDistinguishCompletedCurrentUpcomingAndCancelled() {
+        OrderDto inTransitOrder = new OrderDto();
+        inTransitOrder.status = "IN_DELIVERY";
+        inTransitOrder.customerEmail = "customer@secureroute.local";
+        inTransitOrder.createdAt = "2026-12-09T08:00:00Z";
+        inTransitOrder.delivery = new DeliverySummaryDto();
+        inTransitOrder.delivery.status = "IN_TRANSIT";
+        inTransitOrder.delivery.createdAt = "2026-12-09T08:05:00Z";
+        inTransitOrder.delivery.assignedAt = "2026-12-09T08:06:00Z";
+        inTransitOrder.delivery.assignedAgentName = "Ravi Kumar";
+        inTransitOrder.delivery.pickedUpAt = "2026-12-09T08:20:00Z";
+        inTransitOrder.delivery.inTransitAt = "2026-12-09T08:30:00Z";
+
+        List<TimelineRenderer.Step> transitSteps = OrderDetailActivity.buildTimelineSteps(inTransitOrder);
+        assertEquals(6, transitSteps.size());
+        assertEquals(StepState.COMPLETED, transitSteps.get(0).state);
+        assertEquals(StepState.COMPLETED, transitSteps.get(1).state);
+        assertEquals(StepState.COMPLETED, transitSteps.get(2).state);
+        assertEquals(StepState.COMPLETED, transitSteps.get(3).state);
+        assertEquals(StepState.CURRENT, transitSteps.get(4).state);
+        assertEquals(StepState.UPCOMING, transitSteps.get(5).state);
+        assertNull(transitSteps.get(5).timestamp);
+
+        OrderDto cancelledOrder = new OrderDto();
+        cancelledOrder.status = "CANCELLED";
+        cancelledOrder.customerEmail = "customer@secureroute.local";
+        cancelledOrder.notes = "Customer rescheduled";
+        cancelledOrder.createdAt = "2026-12-09T08:00:00Z";
+        cancelledOrder.updatedAt = "2026-12-09T08:10:00Z";
+
+        List<TimelineRenderer.Step> cancelledSteps = OrderDetailActivity.buildTimelineSteps(cancelledOrder);
+        assertEquals(2, cancelledSteps.size());
+        assertEquals(StepState.COMPLETED, cancelledSteps.get(0).state);
+        assertEquals(StepState.TERMINAL_ERROR, cancelledSteps.get(1).state);
+        assertEquals("Order Cancelled", cancelledSteps.get(1).title);
+    }
+
+    @Test
+    public void deliveryOwnershipValidationAndQueryNormalizationWorkSafely() {
+        DeliveryDto delivery = new DeliveryDto();
+        delivery.assignedAgentId = "agent-1";
+
+        assertTrue(DeliveryDetailActivity.isAgentAllowedToAct(delivery, "DELIVERY_AGENT", "agent-1"));
+        assertFalse(DeliveryDetailActivity.isAgentAllowedToAct(delivery, "DELIVERY_AGENT", "agent-2"));
+        assertFalse(DeliveryDetailActivity.isAgentAllowedToAct(delivery, "DISPATCHER", "disp-1"));
+        assertTrue(DeliveryDetailActivity.isAgentAllowedToAct(delivery, "ADMIN", "admin-1"));
+
+        assertNotNull(DeliveryDetailActivity.validateRequiredInput("   ", "Required"));
+        assertNull(DeliveryDetailActivity.validateRequiredInput("Signed by Priya", "Required"));
+
+        assertEquals("", SearchDebounceHelper.normalizeQuery(null));
+        assertEquals("SR-100", SearchDebounceHelper.normalizeQuery("  SR-100  "));
+
+        AgentOptionDto opt = new AgentOptionDto();
+        opt.fullName = "Ravi Kumar";
+        opt.email = "agent1@secureroute.local";
+        opt.activeDeliveryCount = 1;
+        assertTrue(AgentPickerDialog.formatAgentLabel(opt).contains("1 active delivery"));
     }
 }

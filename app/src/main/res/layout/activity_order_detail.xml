@@ -14,21 +14,22 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="8dp"
-        android:paddingVertical="10dp">
+        android:paddingVertical="8dp">
 
         <ImageButton
             android:id="@+id/order_detail_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
+            android:padding="12dp"
             android:src="@drawable/ic_back"
             app:tint="@color/sr_text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:text="@string/order_details"
             android:textColor="@color/sr_text_primary"
@@ -76,6 +77,39 @@
                     android:orientation="vertical"
                     android:visibility="gone">
 
+                    <!-- Current Stage / Outcome Highlight Banner -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/order_detail_stage_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:id="@+id/order_detail_stage_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/order_detail_stage_subtitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Order Summary Card -->
                     <com.google.android.material.card.MaterialCardView
                         style="@style/Widget.SecureRoute.Card"
                         android:layout_width="match_parent"
@@ -87,14 +121,35 @@
                             android:orientation="vertical"
                             android:padding="16dp">
 
-                            <TextView
-                                android:id="@+id/order_detail_tracking"
+                            <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="monospace"
-                                android:textColor="@color/sr_primary"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/order_detail_tracking"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="monospace"
+                                    android:textColor="@color/sr_primary"
+                                    android:textIsSelectable="true"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btn_order_copy_tracking"
+                                    style="@style/Widget.Material3.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:text="Copy"
+                                    android:textSize="12sp"
+                                    app:icon="@drawable/ic_copy"
+                                    app:iconSize="16dp" />
+                            </LinearLayout>
 
                             <TextView
                                 android:id="@+id/order_detail_package"
@@ -123,6 +178,7 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
+                    <!-- Route, Recipient & Courier Card -->
                     <com.google.android.material.card.MaterialCardView
                         style="@style/Widget.SecureRoute.Card"
                         android:layout_width="match_parent"
@@ -138,7 +194,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Route &amp; Recipient"
+                                android:text="Route, Recipient &amp; Courier"
                                 android:textColor="@color/sr_text_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
@@ -158,9 +214,20 @@
                                 android:layout_marginTop="8dp"
                                 android:textColor="@color/sr_text_muted"
                                 android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/order_detail_courier"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:textColor="@color/sr_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
+                    <!-- Delivery Timeline Card -->
                     <com.google.android.material.card.MaterialCardView
                         style="@style/Widget.SecureRoute.Card"
                         android:layout_width="match_parent"
