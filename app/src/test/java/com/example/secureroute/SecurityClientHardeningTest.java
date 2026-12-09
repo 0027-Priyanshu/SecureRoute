@@ -77,4 +77,24 @@ public class SecurityClientHardeningTest {
         assertFalse(MainActivity.isSessionExpiredStatus(403));
         assertFalse(MainActivity.isSessionExpiredStatus(500));
     }
+
+    @Test
+    public void apiBaseUrlResolvesForEmulatorPhysicalUsbAndReleaseBuilds() {
+        assertEquals(
+                "http://10.0.2.2:8080/",
+                ApiClient.resolveBaseUrl("http://10.0.2.2:8080/", true, true)
+        );
+        assertEquals(
+                "http://127.0.0.1:8080/",
+                ApiClient.resolveBaseUrl("http://10.0.2.2:8080/", true, false)
+        );
+        assertEquals(
+                "http://192.168.1.50:8080/",
+                ApiClient.resolveBaseUrl("http://192.168.1.50:8080/", true, false)
+        );
+        assertEquals(
+                "https://api.secureroute.example/",
+                ApiClient.resolveBaseUrl("https://api.secureroute.example/", false, false)
+        );
+    }
 }

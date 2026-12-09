@@ -51,9 +51,24 @@
 
 ---
 
-## 4. Local Setup & Running
+## 4. Local Setup & One-Click Run (Android Studio ▶)
 
-### A. Database Setup (PostgreSQL 16)
+### A. One-Click Android Studio Launch (Recommended)
+Clicking **Run ▶** on the shared `app` run configuration (`.idea/runConfigurations/app.xml`) executes `:startSecureRouteLocalBackend` before installing and launching `:app`:
+1. **PostgreSQL 16 Check / Auto-Start:** Checks `127.0.0.1:5433` with `pg_isready`; if stopped, automatically runs `brew services start postgresql@16` (or `pg_ctl` fallback) and creates database `secureroute` if missing. If already healthy, leaves PostgreSQL untouched.
+2. **Backend Startup & Idempotency:** Builds `:backend:bootJar` if needed, prevents duplicate backend processes via `.secureroute/backend.pid` and port `8080` inspection, and launches `backend-0.1.0-SNAPSHOT.jar` detached under `SPRING_PROFILES_ACTIVE=dev`.
+3. **Readiness & Migrations:** Polls `http://127.0.0.1:8080/actuator/health` for `{"status":"UP"}` (with early-exit crash detection) and verifies Flyway migrations in `flyway_schema_history`.
+4. **Device Connectivity:**
+   - **Android Emulator:** Debug builds target `http://10.0.2.2:8080/` via `app/src/debug/res/xml/network_security_config.xml`.
+   - **Physical USB Device (`adb`):** `infra/local/start-local-stack.sh` automatically configures `adb reverse tcp:8080 tcp:8080`, and `ApiClient` maps the default emulator URL to `http://127.0.0.1:8080/` on non-emulator debug devices. To target a LAN host IP instead, pass `-PsecurerouteDebugApiUrl=http://<HOST_IP>:8080/`.
+5. **Logs & Stopping:** Backend logs stream to `.secureroute/logs/backend.log`. Stop the detached backend anytime with:
+   ```bash
+   ./gradlew stopSecureRouteLocalBackend
+   ```
+
+> **Troubleshooting One-Click Run:** If port `8080` is occupied by another process, `startSecureRouteLocalBackend` fails fast with the conflicting PID and recovery instructions. For backend startup errors, inspect `.secureroute/logs/backend.log`. If PostgreSQL 16 is not installed via Homebrew on `127.0.0.1:5433`, override `SECUREROUTE_DB_HOST`, `SECUREROUTE_DB_PORT`, `SECUREROUTE_DB_NAME`, or `SECUREROUTE_DB_USERNAME` before starting Android Studio.
+
+### B. Manual Setup (CLI Alternative)
 Create the local development and test databases (default port `5433` in `application-dev.yml` and `application-test.yml`):
 
 ```bash
@@ -63,20 +78,15 @@ createdb -h 127.0.0.1 -p 5433 secureroute_test
 
 *(Override `SECUREROUTE_DB_URL`, `SECUREROUTE_DB_USERNAME`, `SECUREROUTE_DB_PASSWORD`, or `SECUREROUTE_TEST_DB_*` if your PostgreSQL runs on port `5432` or requires credentials.)*
 
-### B. Backend Startup (`dev` Profile)
+Start the backend manually (`dev` profile, `http://127.0.0.1:8080`, applies Flyway `V1` & `V2`, and runs `DevDataSeeder` with sample accounts `admin@secureroute.local`, `dispatcher@secureroute.local`, `agent1@secureroute.local`, `agent2@secureroute.local`, `customer@secureroute.local`):
 ```bash
 ./gradlew :backend:bootRun
 ```
-- Runs on `http://127.0.0.1:8080`.
-- Applies Flyway `V1__initial_schema.sql` and `V2__audit_and_hardening.sql`.
-- `DevDataSeeder` (enabled only in `dev`) seeds sample accounts (`admin@secureroute.local`, `dispatcher@secureroute.local`, `agent1@secureroute.local`, `agent2@secureroute.local`, `customer@secureroute.local`).
 
-### C. Android Startup
-1. Open the project in Android Studio or build via Gradle:
-   ```bash
-   ./gradlew :app:assembleDebug
-   ```
-2. Launch on an Android emulator (`API 24+`). Debug builds automatically target `http://10.0.2.2:8080/` via `app/src/debug/res/xml/network_security_config.xml`.
+Or build/install the Android debug app manually:
+```bash
+./gradlew startSecureRouteLocalBackend :app:installDebug
+```
 
 ---
 
@@ -122,4 +132,4 @@ osv-scanner scan source -L gradle.lockfile:/tmp/app-runtime-gradle.lockfile --fo
 
 - **Phase 1 & 2 Security:** [PHASE_1_REVIEW.md](docs/PHASE_1_REVIEW.md) | [SECURITY_FINDINGS.md](security/SECURITY_FINDINGS.md) | [SECURITY_REMEDIATION.md](security/SECURITY_REMEDIATION.md) | [OWASP_ASSESSMENT.md](security/OWASP_ASSESSMENT.md) | [AUDIT_LOG_DESIGN.md](docs/AUDIT_LOG_DESIGN.md) | [PHASE_2_FINAL_VERIFICATION.md](docs/PHASE_2_FINAL_VERIFICATION.md)
 - **Phase 3 Productionisation:** [PRODUCTION_ARCHITECTURE.md](docs/PRODUCTION_ARCHITECTURE.md) | [CI_CD_DESIGN.md](docs/CI_CD_DESIGN.md) | [ENVIRONMENT_AND_SECRETS.md](docs/ENVIRONMENT_AND_SECRETS.md) | [PRODUCTION_DATABASE.md](docs/PRODUCTION_DATABASE.md) | [BACKEND_DEPLOYMENT.md](docs/BACKEND_DEPLOYMENT.md) | [ANDROID_RELEASE_CONFIGURATION.md](docs/ANDROID_RELEASE_CONFIGURATION.md) | [MONITORING_AND_LOGGING.md](docs/MONITORING_AND_LOGGING.md) | [BACKUP_AND_RECOVERY.md](docs/BACKUP_AND_RECOVERY.md) | [ROLLBACK_PLAN.md](docs/ROLLBACK_PLAN.md)
-- **Phase 4 Final Delivery:** [FINAL_REPOSITORY_AUDIT.md](docs/FINAL_REPOSITORY_AUDIT.md) | [FINAL_VERIFICATION_REPORT.md](docs/FINAL_VERIFICATION_REPORT.md) | [DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md) | [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | [RETROSPECTIVE.md](docs/RETROSPECTIVE.md) | [VIVA_QUESTIONS_AND_ANSWERS.md](docs/VIVA_QUESTIONS_AND_ANSWERS.md) | [EVIDENCE_INDEX.md](docs/EVIDENCE_INDEX.md) | [PHASE_4_FINAL_COMPLETION_REPORT.md](docs/PHASE_4_FINAL_COMPLETION_REPORT.md)
+- **Phase 4 Final Delivery:** [FINAL_REPOSITORY_AUDIT.md](docs/FINAL_REPOSITORY_AUDIT.md) | [FINAL_VERIFICATION_REPORT.md](docs/FINAL_VERIFICATION_REPORT.md) | [DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md) | [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | [RETROSPECTIVE.md](docs/RETROSPECTIVE.md) | [VIVA_QUESTIONS_AND_ANSWERS.md](docs/VIVA_QUESTIONS_AND_ANSWERS.md) | [EVIDENCE_INDEX.md](docs/EVIDENCE_INDEX.md) | [PHASE_4_FINAL_COMPLETION_REPORT.md](docs/PHASE_4_FINAL_COMPLETION_REPORT.md) | [ONE_CLICK_RUN_REPORT.md](ONE_CLICK_RUN_REPORT.md)

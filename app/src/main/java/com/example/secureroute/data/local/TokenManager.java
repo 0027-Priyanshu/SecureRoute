@@ -7,7 +7,6 @@ import android.security.keystore.KeyProperties;
 
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
-import java.security.SecureRandom;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -30,8 +29,6 @@ public class TokenManager {
     private static final String KEY_EMAIL = "user_email";
     private static final String KEY_ROLE = "user_role";
     private static final String KEY_FULL_NAME = "user_full_name";
-
-    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private final SharedPreferences prefs;
     private final SecretKey secretKey;
@@ -121,10 +118,13 @@ public class TokenManager {
             return null;
         }
         try {
-            byte[] iv = new byte[GCM_IV_LENGTH];
-            SECURE_RANDOM.nextBytes(iv);
             Cipher cipher = Cipher.getInstance(TRANSFORMATION);
-            cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(GCM_TAG_BITS, iv));
+            // AndroidKeyStore requires Keystore-generated IVs when randomized encryption is enabled.
+            cipher.init(Cipher.ENCRYPT_MODE, key);
+            byte[] iv = cipher.getIV();
+            if (iv == null || iv.length != GCM_IV_LENGTH) {
+                throw new IllegalStateException("Unexpected GCM IV length");
+            }
             byte[] ciphertext = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));
             byte[] combined = new byte[iv.length + ciphertext.length];
             System.arraycopy(iv, 0, combined, 0, iv.length);
