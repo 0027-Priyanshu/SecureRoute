@@ -87,7 +87,7 @@ verify_flyway_and_db() {
     local applied_count
     applied_count="$("${pg_bin}/psql" -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -tAc \
         "SELECT COUNT(*) FROM flyway_schema_history WHERE success = true;" 2>/dev/null || echo "0")"
-    if [[ "${applied_count:-0}" -lt 2 ]]; then
+    if [[ "${applied_count:-0}" -lt 3 ]]; then
         echo "[SecureRoute] ERROR: Flyway migrations are incomplete in database '${DB_NAME}' (applied=${applied_count})." >&2
         echo "[SecureRoute] Inspect backend log: ${LOG_FILE}" >&2
         return 1

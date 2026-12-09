@@ -49,10 +49,10 @@ Stored in `.idea/runConfigurations/app.xml`:
    - Reuses an already-healthy tracked/adopted SecureRoute backend without spawning duplicates.
    - Fails fast with exit code `1` and diagnostic PID/command info if an unrelated process owns port `8080`.
 4. Launches `java -jar backend/build/libs/backend-0.1.0-SNAPSHOT.jar` detached (`nohup ... < /dev/null >> .secureroute/logs/backend.log 2>&1 &`) with `SPRING_PROFILES_ACTIVE=dev`, `PORT=8080`, and PostgreSQL `127.0.0.1:5433/secureroute`.
-5. Polls `http://127.0.0.1:8080/actuator/health` up to 45s for `"status":"UP"` (failing immediately and printing the last 40 lines of `.secureroute/logs/backend.log` if the process exits prematurely).
-6. Verifies `flyway_schema_history` has `>= 2` successful migrations via `psql`.
-7. Runs `adb reverse tcp:8080 tcp:8080` for any connected physical USB device (`serial !~ /^emulator-/`).
-8. Android Studio builds/installs `:app` and launches `LoginActivity`. On emulators, `ApiClient` uses `http://10.0.2.2:8080/`; on physical USB devices, it routes via `http://127.0.0.1:8080/` over `adb reverse`.
+5. Polls `http://127.0.0.1:${SECUREROUTE_BACKEND_PORT:-8080}/actuator/health` up to 45s for `"status":"UP"` (failing immediately and printing the last 40 lines of `.secureroute/logs/backend.log` if the process exits prematurely).
+6. Verifies `flyway_schema_history` has `>= 3` successful migrations (`V1`, `V2`, `V3`) via `psql`.
+7. Runs `adb reverse tcp:${SECUREROUTE_BACKEND_PORT:-8080} tcp:${SECUREROUTE_BACKEND_PORT:-8080}` for any connected physical USB device (`serial !~ /^emulator-/`).
+8. Android Studio builds/installs `:app` and launches `LoginActivity`. On emulators, `ApiClient` uses `http://10.0.2.2:8080/` (or `-PsecurerouteDebugApiUrl=http://10.0.2.2:8081/` when `SECUREROUTE_BACKEND_PORT=8081` is used to avoid a local port conflict); on physical USB devices, it routes via `http://127.0.0.1:8080/` over `adb reverse`.
 
 ---
 

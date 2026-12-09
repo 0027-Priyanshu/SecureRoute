@@ -1,6 +1,8 @@
 package com.secureroute.backend.controller;
 
+import com.secureroute.backend.domain.OrderStatus;
 import com.secureroute.backend.dto.OrderDtos.*;
+import com.secureroute.backend.dto.PageResult;
 import com.secureroute.backend.security.UserPrincipal;
 import com.secureroute.backend.service.OrderService;
 import jakarta.validation.Valid;
@@ -40,6 +42,25 @@ public class OrderController {
             @RequestParam(defaultValue = "20") int size
     ) {
         return orderService.listOrders(principal, page, size);
+    }
+
+    @GetMapping("/paged")
+    @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','ADMIN')")
+    public PageResult<OrderResponse> listOrdersPaged(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @RequestParam(required = false) OrderStatus status,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "false") boolean unassignedOnly,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return orderService.listOrdersPaged(principal, status, search, unassignedOnly, page, size);
+    }
+
+    @GetMapping("/summary")
+    @PreAuthorize("hasAnyRole('CUSTOMER','DISPATCHER','ADMIN')")
+    public OrderDashboardSummary getOrderSummary(@AuthenticationPrincipal UserPrincipal principal) {
+        return orderService.getDashboardSummary(principal);
     }
 
     @GetMapping("/{id}")

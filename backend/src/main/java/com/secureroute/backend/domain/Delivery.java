@@ -36,6 +36,12 @@ public class Delivery {
     @Column(name = "assigned_at")
     private Instant assignedAt;
 
+    @Column(name = "picked_up_at")
+    private Instant pickedUpAt;
+
+    @Column(name = "in_transit_at")
+    private Instant inTransitAt;
+
     @Column(name = "completed_at")
     private Instant completedAt;
 
@@ -87,6 +93,12 @@ public class Delivery {
 
     public Instant getAssignedAt() { return assignedAt; }
     public void setAssignedAt(Instant assignedAt) { this.assignedAt = assignedAt; }
+
+    public Instant getPickedUpAt() { return pickedUpAt; }
+    public void setPickedUpAt(Instant pickedUpAt) { this.pickedUpAt = pickedUpAt; }
+
+    public Instant getInTransitAt() { return inTransitAt; }
+    public void setInTransitAt(Instant inTransitAt) { this.inTransitAt = inTransitAt; }
 
     public Instant getCompletedAt() { return completedAt; }
     public void setCompletedAt(Instant completedAt) { this.completedAt = completedAt; }

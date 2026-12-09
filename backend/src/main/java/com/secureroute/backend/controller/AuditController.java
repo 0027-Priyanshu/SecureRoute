@@ -25,12 +25,13 @@ public class AuditController {
             @RequestParam(required = false) String entityType,
             @RequestParam(required = false) String entityId,
             @RequestParam(required = false) UUID actorId,
+            @RequestParam(required = false) String action,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant to,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
-        return auditService.queryEvents(entityType, entityId, actorId, from, to, page, size);
+        return auditService.queryEvents(entityType, entityId, actorId, action, from, to, page, size);
     }
 
     @GetMapping("/verify")

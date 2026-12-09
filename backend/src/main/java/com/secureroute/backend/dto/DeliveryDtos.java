@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -47,8 +48,32 @@ public final class DeliveryDtos {
             String failureReason,
             String proofOfDelivery,
             Instant assignedAt,
+            Instant pickedUpAt,
+            Instant inTransitAt,
             Instant completedAt,
             Instant createdAt,
-            Instant updatedAt
+            Instant updatedAt,
+            String packageDescription,
+            BigDecimal weightKg,
+            String notes,
+            String customerEmail
+    ) {}
+
+    public record AgentOptionResponse(
+            UUID id,
+            String fullName,
+            String email,
+            long activeDeliveryCount
+    ) {}
+
+    public record DeliveryDashboardSummary(
+            long totalDeliveries,
+            long pendingAssignmentCount,
+            long assignedCount,
+            long pickedUpCount,
+            long inTransitCount,
+            long deliveredCount,
+            long failedCount,
+            long cancelledCount
     ) {}
 }

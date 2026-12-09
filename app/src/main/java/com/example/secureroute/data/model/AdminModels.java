@@ -32,4 +32,16 @@ public final class AdminModels {
             this.role = role;
         }
     }
+
+    public static class AdminDashboardSummary {
+        public long totalUsers;
+        public long activeUsers;
+        public long customerCount;
+        public long dispatcherCount;
+        public long agentCount;
+        public long adminCount;
+        public long totalOrders;
+        public long totalDeliveries;
+        public long totalAuditEvents;
+    }
 }

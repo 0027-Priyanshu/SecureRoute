@@ -3,14 +3,22 @@ package com.secureroute.backend.service;
 import com.secureroute.backend.audit.AuditService;
 import com.secureroute.backend.domain.*;
 import com.secureroute.backend.dto.DeliveryDtos.*;
+import com.secureroute.backend.dto.PageResult;
 import com.secureroute.backend.repository.DeliveryRepository;
 import com.secureroute.backend.repository.OrderRepository;
 import com.secureroute.backend.repository.UserRepository;
 import com.secureroute.backend.security.UserPrincipal;
+import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -37,17 +45,20 @@ public class DeliveryService {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
     private final AuditService auditService;
+    private final NamedParameterJdbcTemplate jdbc;
 
     public DeliveryService(
             DeliveryRepository deliveryRepository,
             OrderRepository orderRepository,
             UserRepository userRepository,
-            AuditService auditService
+            AuditService auditService,
+            NamedParameterJdbcTemplate jdbc
     ) {
         this.deliveryRepository = deliveryRepository;
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.auditService = auditService;
+        this.jdbc = jdbc;
     }
 
     @Transactional
@@ -98,6 +109,95 @@ public class DeliveryService {
                 : deliveryRepository.findAllByOrderByCreatedAtDesc(pageable);
         return result.getContent().stream()
                 .map(DeliveryService::toResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public PageResult<DeliveryResponse> listDeliveriesPaged(
+            UserPrincipal principal,
+            DeliveryStatus status,
+            String search,
+            int page,
+            int size
+    ) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(Math.max(1, size), MAX_PAGE_SIZE);
+        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.DESC, "createdAt"));
+
+        Specification<Delivery> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (principal.getRole() == Role.DELIVERY_AGENT) {
+                predicates.add(cb.equal(root.get("assignedAgent").get("id"), principal.getId()));
+            }
+            if (status != null) {
+                predicates.add(cb.equal(root.get("status"), status));
+            }
+            if (search != null && !search.isBlank()) {
+                String pattern = "%" + search.trim().toLowerCase(Locale.ROOT) + "%";
+                Join<Delivery, Order> orderJoin = root.join("order", JoinType.INNER);
+                Join<Delivery, User> agentJoin = root.join("assignedAgent", JoinType.LEFT);
+                predicates.add(cb.or(
+                        cb.like(cb.lower(orderJoin.get("trackingCode")), pattern),
+                        cb.like(cb.lower(orderJoin.get("recipientName")), pattern),
+                        cb.like(cb.lower(orderJoin.get("deliveryAddress")), pattern),
+                        cb.like(cb.lower(agentJoin.get("fullName")), pattern)
+                ));
+            }
+            return cb.and(predicates.toArray(Predicate[]::new));
+        };
+
+        Page<Delivery> result = deliveryRepository.findAll(spec, pageable);
+        List<DeliveryResponse> items = result.getContent().stream()
+                .map(DeliveryService::toResponse)
+                .toList();
+        return new PageResult<>(items, safePage, safeSize, result.getTotalElements(), result.getTotalPages());
+    }
+
+    @Transactional(readOnly = true)
+    public DeliveryDashboardSummary getDashboardSummary(UserPrincipal principal) {
+        boolean isAgent = principal.getRole() == Role.DELIVERY_AGENT;
+        String whereClause = isAgent ? " WHERE assigned_agent_id = :agentId" : "";
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        if (isAgent) {
+            params.addValue("agentId", principal.getId());
+        }
+
+        return jdbc.queryForObject(
+                """
+                SELECT
+                    COUNT(*) AS total_deliveries,
+                    COUNT(*) FILTER (WHERE status = 'PENDING_ASSIGNMENT') AS pending_assignment_count,
+                    COUNT(*) FILTER (WHERE status = 'ASSIGNED') AS assigned_count,
+                    COUNT(*) FILTER (WHERE status = 'PICKED_UP') AS picked_up_count,
+                    COUNT(*) FILTER (WHERE status = 'IN_TRANSIT') AS in_transit_count,
+                    COUNT(*) FILTER (WHERE status = 'DELIVERED') AS delivered_count,
+                    COUNT(*) FILTER (WHERE status = 'FAILED') AS failed_count,
+                    COUNT(*) FILTER (WHERE status = 'CANCELLED') AS cancelled_count
+                FROM deliveries
+                """ + whereClause,
+                params,
+                (rs, rowNum) -> new DeliveryDashboardSummary(
+                        rs.getLong("total_deliveries"),
+                        rs.getLong("pending_assignment_count"),
+                        rs.getLong("assigned_count"),
+                        rs.getLong("picked_up_count"),
+                        rs.getLong("in_transit_count"),
+                        rs.getLong("delivered_count"),
+                        rs.getLong("failed_count"),
+                        rs.getLong("cancelled_count")
+                )
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<AgentOptionResponse> listAvailableAgents() {
+        return userRepository.findActiveAgentsWithWorkload().stream()
+                .map(row -> new AgentOptionResponse(
+                        (UUID) row[0],
+                        (String) row[1],
+                        (String) row[2],
+                        ((Number) row[3]).longValue()
+                ))
                 .toList();
     }
 
@@ -195,6 +295,12 @@ public class DeliveryService {
 
         Map<String, Object> prevDelivery = snapshot(delivery);
         delivery.setStatus(target);
+        Instant now = Instant.now();
+        if (target == DeliveryStatus.PICKED_UP && delivery.getPickedUpAt() == null) {
+            delivery.setPickedUpAt(now);
+        } else if (target == DeliveryStatus.IN_TRANSIT && delivery.getInTransitAt() == null) {
+            delivery.setInTransitAt(now);
+        }
         delivery.getOrder().setStatus(OrderStatus.IN_DELIVERY);
         orderRepository.save(delivery.getOrder());
         delivery = deliveryRepository.save(delivery);
@@ -253,6 +359,7 @@ public class DeliveryService {
         Map<String, Object> prevDelivery = snapshot(delivery);
         delivery.setStatus(DeliveryStatus.FAILED);
         delivery.setFailureReason(request.failureReason().trim());
+        delivery.setCompletedAt(Instant.now());
         delivery = deliveryRepository.save(delivery);
 
         auditService.recordAuthenticated(
@@ -341,9 +448,15 @@ public class DeliveryService {
                 delivery.getFailureReason(),
                 delivery.getProofOfDelivery(),
                 delivery.getAssignedAt(),
+                delivery.getPickedUpAt(),
+                delivery.getInTransitAt(),
                 delivery.getCompletedAt(),
                 delivery.getCreatedAt(),
-                delivery.getUpdatedAt()
+                delivery.getUpdatedAt(),
+                order.getPackageDescription(),
+                order.getWeightKg(),
+                order.getNotes(),
+                order.getCustomer().getEmail()
         );
     }
 }

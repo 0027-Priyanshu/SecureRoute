@@ -1,5 +1,7 @@
 package com.example.secureroute.data.model;
 
+import java.math.BigDecimal;
+
 public final class DeliveryModels {
     private DeliveryModels() {}
 
@@ -58,8 +60,32 @@ public final class DeliveryModels {
         public String failureReason;
         public String proofOfDelivery;
         public String assignedAt;
+        public String pickedUpAt;
+        public String inTransitAt;
         public String completedAt;
         public String createdAt;
         public String updatedAt;
+        public String packageDescription;
+        public BigDecimal weightKg;
+        public String notes;
+        public String customerEmail;
+    }
+
+    public static class AgentOptionDto {
+        public String id;
+        public String fullName;
+        public String email;
+        public long activeDeliveryCount;
+    }
+
+    public static class DeliveryDashboardSummary {
+        public long totalDeliveries;
+        public long pendingAssignmentCount;
+        public long assignedCount;
+        public long pickedUpCount;
+        public long inTransitCount;
+        public long deliveredCount;
+        public long failedCount;
+        public long cancelledCount;
     }
 }

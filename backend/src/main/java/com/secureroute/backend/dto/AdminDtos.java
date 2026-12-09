@@ -30,4 +30,16 @@ public final class AdminDtos {
     public record UpdateUserRoleRequest(
             @NotNull Role role
     ) {}
+
+    public record AdminDashboardSummary(
+            long totalUsers,
+            long activeUsers,
+            long customerCount,
+            long dispatcherCount,
+            long agentCount,
+            long adminCount,
+            long totalOrders,
+            long totalDeliveries,
+            long totalAuditEvents
+    ) {}
 }

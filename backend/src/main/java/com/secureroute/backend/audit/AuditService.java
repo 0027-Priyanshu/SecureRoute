@@ -186,6 +186,20 @@ public class AuditService {
             int page,
             int size
     ) {
+        return queryEvents(entityType, entityId, actorId, null, from, to, page, size);
+    }
+
+    @Transactional(readOnly = true)
+    public AuditPageResponse queryEvents(
+            String entityType,
+            String entityId,
+            UUID actorId,
+            String action,
+            Instant from,
+            Instant to,
+            int page,
+            int size
+    ) {
         int safePage = Math.max(0, page);
         int safeSize = Math.min(Math.max(1, size), 100);
 
@@ -194,7 +208,7 @@ public class AuditService {
 
         if (entityType != null && !entityType.isBlank()) {
             where.append(" AND entity_type = :entityType");
-            params.addValue("entityType", entityType.trim().toUpperCase());
+            params.addValue("entityType", entityType.trim().toUpperCase(Locale.ROOT));
         }
         if (entityId != null && !entityId.isBlank()) {
             where.append(" AND entity_id = :entityId");
@@ -203,6 +217,10 @@ public class AuditService {
         if (actorId != null) {
             where.append(" AND actor_id = :actorId");
             params.addValue("actorId", actorId);
+        }
+        if (action != null && !action.isBlank()) {
+            where.append(" AND action = :action");
+            params.addValue("action", action.trim().toUpperCase(Locale.ROOT));
         }
         if (from != null) {
             where.append(" AND event_timestamp >= :fromTs");
@@ -235,7 +253,7 @@ public class AuditService {
 
     @Transactional(readOnly = true)
     public AuditVerificationResponse verifyChain() {
-        List<AuditEventResponse> events = jdbc.getJdbcOperations().query(
+        return jdbc.getJdbcOperations().query(
                 """
                 SELECT sequence_number, event_id, actor_id, actor_role, event_timestamp,
                        entity_type, entity_id, action,
@@ -245,27 +263,30 @@ public class AuditService {
                 FROM audit_events
                 ORDER BY sequence_number ASC
                 """,
-                (rs, rowNum) -> mapRow(rs)
+                rs -> {
+                    String expectedPrev = GENESIS_HASH;
+                    long count = 0;
+                    while (rs.next()) {
+                        count++;
+                        AuditEventResponse ev = mapRow(rs);
+                        if (!expectedPrev.equals(ev.prevHash())) {
+                            return new AuditVerificationResponse(false, count, ev.sequenceNumber(), "Broken prev_hash linkage");
+                        }
+                        String prevJson = toCanonicalJson(ev.previousValue());
+                        String newJson = toCanonicalJson(ev.newValue());
+                        String recomputed = computeHash(
+                                ev.eventId(), ev.actorId(), ev.actorRole(), ev.eventTimestamp(),
+                                ev.entityType(), ev.entityId(), ev.action(),
+                                prevJson, newJson, ev.correlationId(), ev.prevHash()
+                        );
+                        if (!recomputed.equals(ev.eventHash())) {
+                            return new AuditVerificationResponse(false, count, ev.sequenceNumber(), "Hash mismatch detected");
+                        }
+                        expectedPrev = ev.eventHash();
+                    }
+                    return new AuditVerificationResponse(true, count, null, "All audit events verified");
+                }
         );
-
-        String expectedPrev = GENESIS_HASH;
-        for (AuditEventResponse ev : events) {
-            if (!expectedPrev.equals(ev.prevHash())) {
-                return new AuditVerificationResponse(false, events.size(), ev.sequenceNumber(), "Broken prev_hash linkage");
-            }
-            String prevJson = toCanonicalJson(ev.previousValue());
-            String newJson = toCanonicalJson(ev.newValue());
-            String recomputed = computeHash(
-                    ev.eventId(), ev.actorId(), ev.actorRole(), ev.eventTimestamp(),
-                    ev.entityType(), ev.entityId(), ev.action(),
-                    prevJson, newJson, ev.correlationId(), ev.prevHash()
-            );
-            if (!recomputed.equals(ev.eventHash())) {
-                return new AuditVerificationResponse(false, events.size(), ev.sequenceNumber(), "Hash mismatch detected");
-            }
-            expectedPrev = ev.eventHash();
-        }
-        return new AuditVerificationResponse(true, events.size(), null, "All audit events verified");
     }
 
     private AuditEventResponse mapRow(ResultSet rs) throws SQLException {

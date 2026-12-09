@@ -3,47 +3,53 @@ package com.example.secureroute;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.LinearLayout;
+import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.fragment.app.Fragment;
 
 import com.example.secureroute.data.local.TokenManager;
-import com.example.secureroute.data.model.AuthModels.UserDto;
-import com.example.secureroute.data.model.DeliveryModels.*;
-import com.example.secureroute.data.model.OrderModels.*;
 import com.example.secureroute.data.remote.ApiClient;
 import com.example.secureroute.data.remote.ApiService;
 import com.example.secureroute.ui.LoginActivity;
-import com.example.secureroute.ui.LogisticsItemAdapter;
+import com.example.secureroute.ui.admin.AdminAuditFragment;
+import com.example.secureroute.ui.admin.AdminDashboardFragment;
+import com.example.secureroute.ui.admin.AdminOperationsFragment;
+import com.example.secureroute.ui.admin.AdminUsersFragment;
+import com.example.secureroute.ui.agent.AgentDashboardFragment;
+import com.example.secureroute.ui.agent.AgentDeliveriesFragment;
+import com.example.secureroute.ui.common.ProfileFragment;
+import com.example.secureroute.ui.common.SessionHost;
+import com.example.secureroute.ui.customer.CustomerDashboardFragment;
+import com.example.secureroute.ui.customer.CustomerOrdersFragment;
+import com.example.secureroute.ui.dispatcher.DispatcherDashboardFragment;
+import com.example.secureroute.ui.dispatcher.DispatcherDeliveriesFragment;
+import com.example.secureroute.ui.dispatcher.DispatcherQueueFragment;
+import com.example.secureroute.util.CallTracker;
+import com.example.secureroute.util.StatusStyleHelper;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-
-import retrofit2.Call;
-import retrofit2.Callback;
 import retrofit2.Response;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements SessionHost {
+
+    private static final String STATE_SELECTED_TAB = "state_selected_tab";
 
     private TokenManager tokenManager;
     private ApiService apiService;
-    private LogisticsItemAdapter adapter;
-    private SwipeRefreshLayout swipeRefresh;
-    private TextView statusBanner;
-    private Button primaryActionButton;
+    private final CallTracker callTracker = new CallTracker();
+
+    private String role;
+    private TextView headerTitle;
+    private BottomNavigationView bottomNav;
+    private int selectedTabId = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,11 +58,11 @@ public class MainActivity extends AppCompatActivity {
 
         tokenManager = new TokenManager(this);
         if (!tokenManager.isLoggedIn()) {
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
+            redirectToLogin();
             return;
         }
         apiService = ApiClient.create(tokenManager);
+        role = tokenManager.getRole() != null ? tokenManager.getRole() : "CUSTOMER";
 
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -65,39 +71,167 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        headerTitle = findViewById(R.id.header_title);
         TextView userBadge = findViewById(R.id.user_badge);
-        String role = tokenManager.getRole() != null ? tokenManager.getRole() : "CUSTOMER";
-        userBadge.setText(tokenManager.getFullName() + " • " + role);
+        TextView rolePill = findViewById(R.id.role_pill);
+        ImageButton profileButton = findViewById(R.id.header_profile_button);
+        ImageButton logoutButton = findViewById(R.id.logout_button);
+        bottomNav = findViewById(R.id.bottom_navigation);
 
-        statusBanner = findViewById(R.id.status_banner);
-        primaryActionButton = findViewById(R.id.primary_action_button);
-        Button refreshButton = findViewById(R.id.refresh_button);
-        Button logoutButton = findViewById(R.id.logout_button);
-        swipeRefresh = findViewById(R.id.swipe_refresh);
+        String name = tokenManager.getFullName() != null ? tokenManager.getFullName() : tokenManager.getEmail();
+        userBadge.setText(name);
+        StatusStyleHelper.applyPill(rolePill, role);
 
-        RecyclerView recyclerView = findViewById(R.id.items_recycler);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new LogisticsItemAdapter();
-        recyclerView.setAdapter(adapter);
+        if ("ADMIN".equals(role)) {
+            profileButton.setVisibility(View.VISIBLE);
+            profileButton.setOnClickListener(v -> showFragment(new ProfileFragment(), "Profile", 0));
+        }
 
-        configureRoleActions(role);
+        logoutButton.setOnClickListener(v -> requestLogoutConfirmation());
 
-        refreshButton.setOnClickListener(v -> loadRoleDashboard(role));
-        swipeRefresh.setOnRefreshListener(() -> loadRoleDashboard(role));
-        logoutButton.setOnClickListener(v -> performLogout());
+        configureNavigationMenu();
 
-        loadRoleDashboard(role);
+        if (savedInstanceState != null) {
+            selectedTabId = savedInstanceState.getInt(STATE_SELECTED_TAB, defaultTabForRole(role));
+        } else {
+            selectedTabId = defaultTabForRole(role);
+        }
+
+        if (selectedTabId != 0) {
+            bottomNav.setSelectedItemId(selectedTabId);
+        } else {
+            showFragment(new ProfileFragment(), "Profile", 0);
+        }
+    }
+
+    private void configureNavigationMenu() {
+        bottomNav.getMenu().clear();
+        switch (role) {
+            case "DISPATCHER":
+                bottomNav.inflateMenu(R.menu.nav_dispatcher);
+                break;
+            case "DELIVERY_AGENT":
+                bottomNav.inflateMenu(R.menu.nav_agent);
+                break;
+            case "ADMIN":
+                bottomNav.inflateMenu(R.menu.nav_admin);
+                break;
+            default:
+                bottomNav.inflateMenu(R.menu.nav_customer);
+                break;
+        }
+
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            selectedTabId = id;
+            Fragment target = createFragmentForTab(id);
+            String title = item.getTitle() != null ? item.getTitle().toString() : getString(R.string.app_name);
+            if (target != null) {
+                showFragment(target, title, id);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private int defaultTabForRole(String currentRole) {
+        switch (currentRole) {
+            case "DISPATCHER":
+                return R.id.nav_dispatcher_dashboard;
+            case "DELIVERY_AGENT":
+                return R.id.nav_agent_dashboard;
+            case "ADMIN":
+                return R.id.nav_admin_dashboard;
+            default:
+                return R.id.nav_customer_dashboard;
+        }
+    }
+
+    private Fragment createFragmentForTab(int menuId) {
+        if (menuId == R.id.nav_customer_dashboard) {
+            return new CustomerDashboardFragment();
+        } else if (menuId == R.id.nav_customer_orders) {
+            return new CustomerOrdersFragment();
+        } else if (menuId == R.id.nav_dispatcher_dashboard) {
+            return new DispatcherDashboardFragment();
+        } else if (menuId == R.id.nav_dispatcher_queue) {
+            return new DispatcherQueueFragment();
+        } else if (menuId == R.id.nav_dispatcher_deliveries) {
+            return new DispatcherDeliveriesFragment();
+        } else if (menuId == R.id.nav_agent_dashboard) {
+            return new AgentDashboardFragment();
+        } else if (menuId == R.id.nav_agent_deliveries) {
+            return new AgentDeliveriesFragment();
+        } else if (menuId == R.id.nav_admin_dashboard) {
+            return new AdminDashboardFragment();
+        } else if (menuId == R.id.nav_admin_users) {
+            return new AdminUsersFragment();
+        } else if (menuId == R.id.nav_admin_operations) {
+            return new AdminOperationsFragment();
+        } else if (menuId == R.id.nav_admin_audit) {
+            return new AdminAuditFragment();
+        } else if (menuId == R.id.nav_profile) {
+            return new ProfileFragment();
+        }
+        return null;
+    }
+
+    private void showFragment(Fragment fragment, String title, int tabId) {
+        selectedTabId = tabId;
+        headerTitle.setText(title);
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_SELECTED_TAB, selectedTabId);
+    }
+
+    @Override
+    public ApiService getApiService() {
+        return apiService;
+    }
+
+    @Override
+    public TokenManager getTokenManager() {
+        return tokenManager;
+    }
+
+    @Override
+    public void handleUnauthorized() {
+        finishLogout();
+    }
+
+    @Override
+    public void navigateToTab(int menuItemId) {
+        if (bottomNav != null && bottomNav.getMenu().findItem(menuItemId) != null) {
+            bottomNav.setSelectedItemId(menuItemId);
+        }
+    }
+
+    @Override
+    public void requestLogoutConfirmation() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Sign Out")
+                .setMessage("Sign out of SecureRoute and revoke your current JWT session?")
+                .setPositiveButton("Sign Out", (d, w) -> performLogout())
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void performLogout() {
-        apiService.logout().enqueue(new Callback<Void>() {
+        callTracker.enqueue(apiService.logout(), new CallTracker.ResultHandler<>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
+            public void onResult(Response<Void> response) {
                 finishLogout();
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
+            public void onFailure(Throwable t) {
                 finishLogout();
             }
         });
@@ -105,298 +239,23 @@ public class MainActivity extends AppCompatActivity {
 
     private void finishLogout() {
         tokenManager.clear();
-        startActivity(new Intent(this, LoginActivity.class));
+        redirectToLogin();
+    }
+
+    private void redirectToLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
         finish();
-    }
-
-    private void configureRoleActions(String role) {
-        if ("CUSTOMER".equals(role)) {
-            primaryActionButton.setVisibility(View.VISIBLE);
-            primaryActionButton.setText("New Order");
-            primaryActionButton.setOnClickListener(v -> showCreateOrderDialog());
-        } else if ("DISPATCHER".equals(role)) {
-            primaryActionButton.setVisibility(View.VISIBLE);
-            primaryActionButton.setText("Create Delivery");
-            primaryActionButton.setOnClickListener(v -> showCreateDeliveryDialog());
-        } else {
-            primaryActionButton.setVisibility(View.GONE);
-        }
-    }
-
-    private void loadRoleDashboard(String role) {
-        swipeRefresh.setRefreshing(true);
-        if ("CUSTOMER".equals(role)) {
-            statusBanner.setText("Customer Orders");
-            apiService.listOrders().enqueue(new Callback<List<OrderDto>>() {
-                @Override
-                public void onResponse(Call<List<OrderDto>> call, Response<List<OrderDto>> response) {
-                    swipeRefresh.setRefreshing(false);
-                    if (response.isSuccessful() && response.body() != null) {
-                        List<LogisticsItemAdapter.CardItem> cards = new ArrayList<>();
-                        for (OrderDto o : response.body()) {
-                            String actionLabel = ("CREATED".equals(o.status) || "CONFIRMED".equals(o.status)) ? "Cancel Order" : null;
-                            cards.add(new LogisticsItemAdapter.CardItem(
-                                    o.id,
-                                    o.trackingCode + " • " + o.status,
-                                    o.packageDescription + "\nTo: " + o.deliveryAddress + " (" + o.recipientName + ")",
-                                    actionLabel,
-                                    actionLabel == null ? null : () -> cancelOrder(o.id)
-                            ));
-                        }
-                        adapter.submitList(cards);
-                    } else if (response.code() == 401) {
-                        finishLogout();
-                    } else {
-                        showToast("Failed to load orders: " + response.code());
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<List<OrderDto>> call, Throwable t) {
-                    swipeRefresh.setRefreshing(false);
-                    showToast("Network error: " + t.getMessage());
-                }
-            });
-        } else if ("ADMIN".equals(role)) {
-            statusBanner.setText("Admin — Users");
-            apiService.listUsers().enqueue(new Callback<List<UserDto>>() {
-                @Override
-                public void onResponse(Call<List<UserDto>> call, Response<List<UserDto>> response) {
-                    swipeRefresh.setRefreshing(false);
-                    if (response.isSuccessful() && response.body() != null) {
-                        List<LogisticsItemAdapter.CardItem> cards = new ArrayList<>();
-                        for (UserDto u : response.body()) {
-                            cards.add(new LogisticsItemAdapter.CardItem(
-                                    u.id,
-                                    u.fullName + " • " + u.role,
-                                    u.email + " • Active: " + u.active,
-                                    null,
-                                    null
-                            ));
-                        }
-                        adapter.submitList(cards);
-                    } else {
-                        handleHttpError(response.code(), "Failed to load users: ");
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<List<UserDto>> call, Throwable t) {
-                    swipeRefresh.setRefreshing(false);
-                    showToast("Network error: " + t.getMessage());
-                }
-            });
-        } else {
-            statusBanner.setText("DISPATCHER".equals(role) ? "Dispatch Queue" : "Assigned Deliveries");
-            apiService.listDeliveries().enqueue(new Callback<List<DeliveryDto>>() {
-                @Override
-                public void onResponse(Call<List<DeliveryDto>> call, Response<List<DeliveryDto>> response) {
-                    swipeRefresh.setRefreshing(false);
-                    if (response.isSuccessful() && response.body() != null) {
-                        List<LogisticsItemAdapter.CardItem> cards = new ArrayList<>();
-                        for (DeliveryDto d : response.body()) {
-                            String subtitle = "To: " + d.deliveryAddress
-                                    + "\nRecipient: " + d.recipientName
-                                    + (d.assignedAgentName != null ? "\nAgent: " + d.assignedAgentName : "");
-                            String actionLabel = "DELIVERY_AGENT".equals(role) && "ASSIGNED".equals(d.status)
-                                    ? "Mark In Transit"
-                                    : ("DELIVERY_AGENT".equals(role) && "IN_TRANSIT".equals(d.status) ? "Complete" : null);
-                            Runnable action = null;
-                            if ("Mark In Transit".equals(actionLabel)) {
-                                action = () -> markInTransit(d.id);
-                            } else if ("Complete".equals(actionLabel)) {
-                                action = () -> completeDelivery(d.id);
-                            }
-                            cards.add(new LogisticsItemAdapter.CardItem(
-                                    d.id,
-                                    d.trackingCode + " • " + d.status,
-                                    subtitle,
-                                    actionLabel,
-                                    action
-                            ));
-                        }
-                        adapter.submitList(cards);
-                    } else {
-                        handleHttpError(response.code(), "Failed to load deliveries: ");
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<List<DeliveryDto>> call, Throwable t) {
-                    swipeRefresh.setRefreshing(false);
-                    showToast("Network error: " + t.getMessage());
-                }
-            });
-        }
-    }
-
-    private void showCreateOrderDialog() {
-        LinearLayout container = new LinearLayout(this);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(48, 24, 48, 8);
-
-        EditText pickup = new EditText(this);
-        pickup.setHint("Pickup address");
-        EditText delivery = new EditText(this);
-        delivery.setHint("Delivery address");
-        EditText recipient = new EditText(this);
-        recipient.setHint("Recipient name");
-        EditText phone = new EditText(this);
-        phone.setHint("Recipient phone");
-        EditText desc = new EditText(this);
-        desc.setHint("Package description");
-        EditText weight = new EditText(this);
-        weight.setHint("Weight (kg)");
-        weight.setText("1.5");
-
-        container.addView(pickup);
-        container.addView(delivery);
-        container.addView(recipient);
-        container.addView(phone);
-        container.addView(desc);
-        container.addView(weight);
-
-        new AlertDialog.Builder(this)
-                .setTitle("Create Delivery Order")
-                .setView(container)
-                .setPositiveButton("Submit", (dialog, which) -> {
-                    BigDecimal w;
-                    try {
-                        w = new BigDecimal(weight.getText().toString().trim());
-                    } catch (Exception e) {
-                        w = BigDecimal.ONE;
-                    }
-                    CreateOrderRequest req = new CreateOrderRequest(
-                            pickup.getText().toString().trim(),
-                            delivery.getText().toString().trim(),
-                            recipient.getText().toString().trim(),
-                            phone.getText().toString().trim(),
-                            desc.getText().toString().trim(),
-                            w,
-                            null
-                    );
-                    apiService.createOrder(req).enqueue(new Callback<OrderDto>() {
-                        @Override
-                        public void onResponse(Call<OrderDto> call, Response<OrderDto> response) {
-                            if (response.isSuccessful()) {
-                                showToast("Order created");
-                                loadRoleDashboard("CUSTOMER");
-                            } else {
-                                handleHttpError(response.code(), "Create failed: ");
-                            }
-                        }
-
-                        @Override
-                        public void onFailure(Call<OrderDto> call, Throwable t) {
-                            showToast("Error: " + t.getMessage());
-                        }
-                    });
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
-    }
-
-    private void showCreateDeliveryDialog() {
-        EditText orderIdInput = new EditText(this);
-        orderIdInput.setHint("Order UUID");
-        new AlertDialog.Builder(this)
-                .setTitle("Create Delivery for Order")
-                .setView(orderIdInput)
-                .setPositiveButton("Create", (d, w) -> apiService.createDelivery(
-                        new CreateDeliveryRequest(orderIdInput.getText().toString().trim())
-                ).enqueue(new Callback<DeliveryDto>() {
-                    @Override
-                    public void onResponse(Call<DeliveryDto> call, Response<DeliveryDto> response) {
-                        if (response.isSuccessful()) {
-                            showToast("Delivery created");
-                            loadRoleDashboard("DISPATCHER");
-                        } else {
-                            handleHttpError(response.code(), "Failed: ");
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<DeliveryDto> call, Throwable t) {
-                        showToast("Error: " + t.getMessage());
-                    }
-                }))
-                .setNegativeButton("Cancel", null)
-                .show();
-    }
-
-    private void cancelOrder(String orderId) {
-        apiService.cancelOrder(orderId, new CancelOrderRequest("Cancelled by user"))
-                .enqueue(new Callback<OrderDto>() {
-                    @Override
-                    public void onResponse(Call<OrderDto> call, Response<OrderDto> response) {
-                        if (response.isSuccessful()) {
-                            showToast("Order cancelled");
-                            loadRoleDashboard(tokenManager.getRole());
-                        } else {
-                            handleHttpError(response.code(), "Cancel failed: ");
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<OrderDto> call, Throwable t) {
-                        showToast("Error: " + t.getMessage());
-                    }
-                });
-    }
-
-    private void markInTransit(String deliveryId) {
-        apiService.updateDeliveryStatus(deliveryId, new UpdateDeliveryStatusRequest("IN_TRANSIT"))
-                .enqueue(new Callback<DeliveryDto>() {
-                    @Override
-                    public void onResponse(Call<DeliveryDto> call, Response<DeliveryDto> response) {
-                        if (response.isSuccessful()) {
-                            showToast("Marked IN_TRANSIT");
-                            loadRoleDashboard(tokenManager.getRole());
-                        } else {
-                            handleHttpError(response.code(), "Update failed: ");
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<DeliveryDto> call, Throwable t) {
-                        showToast("Error: " + t.getMessage());
-                    }
-                });
-    }
-
-    private void completeDelivery(String deliveryId) {
-        apiService.completeDelivery(deliveryId, new CompleteDeliveryRequest("Delivered to recipient"))
-                .enqueue(new Callback<DeliveryDto>() {
-                    @Override
-                    public void onResponse(Call<DeliveryDto> call, Response<DeliveryDto> response) {
-                        if (response.isSuccessful()) {
-                            showToast("Delivery completed");
-                            loadRoleDashboard(tokenManager.getRole());
-                        } else {
-                            handleHttpError(response.code(), "Complete failed: ");
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<DeliveryDto> call, Throwable t) {
-                        showToast("Error: " + t.getMessage());
-                    }
-                });
-    }
-
-    private void handleHttpError(int statusCode, String prefix) {
-        if (isSessionExpiredStatus(statusCode)) {
-            finishLogout();
-        } else {
-            showToast(prefix + statusCode);
-        }
     }
 
     public static boolean isSessionExpiredStatus(int statusCode) {
         return statusCode == 401;
     }
 
-    private void showToast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        callTracker.dispose();
     }
 }

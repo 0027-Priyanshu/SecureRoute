@@ -2,10 +2,33 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="sr_primary">#FF0F5257</color>
-    <color name="sr_secondary">#FF1B7A78</color>
-    <color name="sr_background">#FFF6F7F4</color>
+
+    <!-- Brand & Surface Palette -->
+    <color name="sr_primary">#FF0B4F54</color>
+    <color name="sr_primary_dark">#FF07363A</color>
+    <color name="sr_primary_container">#FFD2E8E9</color>
+    <color name="sr_on_primary_container">#FF062C2F</color>
+    <color name="sr_secondary">#FF176B6E</color>
+    <color name="sr_secondary_container">#FFDCF0F0</color>
+
+    <color name="sr_background">#FFF4F6F8</color>
     <color name="sr_surface">#FFFFFFFF</color>
-    <color name="sr_text_muted">#FF5F6B6D</color>
+    <color name="sr_surface_variant">#FFEBF0F3</color>
+    <color name="sr_outline">#FFD5DEE4</color>
+    <color name="sr_text_primary">#FF101E24</color>
+    <color name="sr_text_muted">#FF5B6C75</color>
+
+    <!-- Semantic Status Colors -->
+    <color name="sr_success">#FF166534</color>
+    <color name="sr_success_bg">#FFDCFCE7</color>
+    <color name="sr_info">#FF0369A1</color>
+    <color name="sr_info_bg">#FFE0F2FE</color>
+    <color name="sr_warning">#FFB45309</color>
+    <color name="sr_warning_bg">#FFFEF3C7</color>
+    <color name="sr_purple">#FF6D28D9</color>
+    <color name="sr_purple_bg">#FFEDE9FE</color>
     <color name="sr_danger">#FFB3261E</color>
+    <color name="sr_danger_bg">#FFFEE2E2</color>
+    <color name="sr_neutral">#FF475569</color>
+    <color name="sr_neutral_bg">#FFE2E8F0</color>
 </resources>

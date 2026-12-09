@@ -1,7 +1,9 @@
 package com.secureroute.backend.controller;
 
+import com.secureroute.backend.domain.Role;
 import com.secureroute.backend.dto.AdminDtos.*;
 import com.secureroute.backend.dto.AuthDtos.UserResponse;
+import com.secureroute.backend.dto.PageResult;
 import com.secureroute.backend.service.UserAdminService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -28,6 +30,17 @@ public class AdminUserController {
             @RequestParam(defaultValue = "20") int size
     ) {
         return userAdminService.listUsers(page, size);
+    }
+
+    @GetMapping("/paged")
+    public PageResult<UserResponse> listUsersPaged(
+            @RequestParam(required = false) Role role,
+            @RequestParam(required = false) Boolean active,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return userAdminService.listUsersPaged(role, active, search, page, size);
     }
 
     @PostMapping

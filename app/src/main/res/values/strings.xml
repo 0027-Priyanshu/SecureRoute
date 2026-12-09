@@ -1,10 +1,27 @@
 <resources>
     <string name="app_name">SecureRoute</string>
-    <string name="login_subtitle">Last-Mile Logistics &amp; Delivery Platform</string>
+    <string name="login_subtitle">Enterprise Last-Mile Logistics &amp; Verified Delivery</string>
     <string name="email_hint">Email address</string>
     <string name="password_hint">Password</string>
     <string name="full_name_hint">Full name</string>
     <string name="sign_in">Sign In</string>
-    <string name="register">Create Account</string>
+    <string name="register">Create Customer Account</string>
+    <string name="switch_to_login">Already have an account? Sign In</string>
+    <string name="switch_to_register">New customer? Create an account</string>
+    <string name="password_policy_helper">10+ characters with uppercase, lowercase, number, and symbol</string>
     <string name="logout">Sign Out</string>
+    <string name="retry">Retry</string>
+    <string name="load_more">Load More</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_deliveries">Deliveries</string>
+    <string name="nav_users">Users</string>
+    <string name="nav_operations">Operations</string>
+    <string name="nav_audit">Audit Log</string>
+    <string name="nav_profile">Profile</string>
+    <string name="create_order">New Order</string>
+    <string name="edit_order">Edit Order</string>
+    <string name="order_details">Order Details</string>
+    <string name="delivery_details">Delivery Details</string>
 </resources>

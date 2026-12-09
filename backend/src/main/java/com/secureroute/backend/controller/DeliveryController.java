@@ -1,6 +1,8 @@
 package com.secureroute.backend.controller;
 
+import com.secureroute.backend.domain.DeliveryStatus;
 import com.secureroute.backend.dto.DeliveryDtos.*;
+import com.secureroute.backend.dto.PageResult;
 import com.secureroute.backend.security.UserPrincipal;
 import com.secureroute.backend.service.DeliveryService;
 import jakarta.validation.Valid;
@@ -40,6 +42,30 @@ public class DeliveryController {
             @RequestParam(defaultValue = "20") int size
     ) {
         return deliveryService.listDeliveries(principal, page, size);
+    }
+
+    @GetMapping("/paged")
+    @PreAuthorize("hasAnyRole('DISPATCHER','DELIVERY_AGENT','ADMIN')")
+    public PageResult<DeliveryResponse> listDeliveriesPaged(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @RequestParam(required = false) DeliveryStatus status,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return deliveryService.listDeliveriesPaged(principal, status, search, page, size);
+    }
+
+    @GetMapping("/summary")
+    @PreAuthorize("hasAnyRole('DISPATCHER','DELIVERY_AGENT','ADMIN')")
+    public DeliveryDashboardSummary getDeliverySummary(@AuthenticationPrincipal UserPrincipal principal) {
+        return deliveryService.getDashboardSummary(principal);
+    }
+
+    @GetMapping("/agents")
+    @PreAuthorize("hasAnyRole('DISPATCHER','ADMIN')")
+    public List<AgentOptionResponse> listAvailableAgents() {
+        return deliveryService.listAvailableAgents();
     }
 
     @GetMapping("/{id}")

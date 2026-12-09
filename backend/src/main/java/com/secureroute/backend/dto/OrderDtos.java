@@ -1,5 +1,6 @@
 package com.secureroute.backend.dto;
 
+import com.secureroute.backend.domain.DeliveryStatus;
 import com.secureroute.backend.domain.OrderStatus;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
@@ -39,6 +40,21 @@ public final class OrderDtos {
             @Size(max = 500) String reason
     ) {}
 
+    public record DeliverySummary(
+            UUID id,
+            DeliveryStatus status,
+            UUID assignedAgentId,
+            String assignedAgentName,
+            String failureReason,
+            String proofOfDelivery,
+            Instant assignedAt,
+            Instant pickedUpAt,
+            Instant inTransitAt,
+            Instant completedAt,
+            Instant createdAt,
+            Instant updatedAt
+    ) {}
+
     public record OrderResponse(
             UUID id,
             String trackingCode,
@@ -53,6 +69,23 @@ public final class OrderDtos {
             OrderStatus status,
             String notes,
             Instant createdAt,
-            Instant updatedAt
+            Instant updatedAt,
+            DeliverySummary delivery
+    ) {}
+
+    public record OrderDashboardSummary(
+            long totalOrders,
+            long createdCount,
+            long confirmedCount,
+            long inDeliveryCount,
+            long deliveredCount,
+            long cancelledCount,
+            long activeDeliveryCount,
+            long unassignedCount,
+            long pendingAssignmentCount,
+            long assignedCount,
+            long pickedUpCount,
+            long inTransitCount,
+            long failedDeliveryCount
     ) {}
 }

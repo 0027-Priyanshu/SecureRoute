@@ -1,7 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SecureRoute" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Base.Theme.SecureRoute" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sr_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/sr_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sr_on_primary_container</item>
+        <item name="colorSecondary">@color/sr_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/sr_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sr_on_primary_container</item>
+        <item name="android:colorBackground">@color/sr_background</item>
+        <item name="colorSurface">@color/sr_surface</item>
+        <item name="colorOnSurface">@color/sr_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sr_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/sr_text_muted</item>
+        <item name="colorOutline">@color/sr_outline</item>
+        <item name="colorError">@color/sr_danger</item>
+        <item name="android:statusBarColor">@color/sr_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>
