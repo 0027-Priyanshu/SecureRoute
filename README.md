@@ -192,7 +192,7 @@ PostgreSQL 16 is managed with Flyway (`spring.jpa.hibernate.ddl-auto=validate`) 
 ### 1. Clone and Configure Environment
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/0027-Priyanshu/SecureRoute.git
 cd SecureRoute
 ```
 
@@ -284,15 +284,16 @@ Three GitHub Actions workflows are defined in `.github/workflows/` with commit-S
 - **[`android-ci.yml`](.github/workflows/android-ci.yml):** Triggered on `main` pushes/PRs affecting `app/**` or Gradle files. Verifies no keystore/private-key files are tracked, sets up JDK 21 and the Android SDK, runs `:app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease`, scans non-lint Android dependencies with `osv-scanner` `2.7.1`, and uploads lint/test reports and APKs.
 - **[`cd-deploy.yml`](.github/workflows/cd-deploy.yml):** Manual `workflow_dispatch` workflow. Runs `pre-deploy-verify` (`:backend:test` + zero-CVE OSV gate) before `deploy-production` deploys the [`Dockerfile`](Dockerfile) container to Railway and verifies `${PRODUCTION_API_URL}/actuator/health`.
 
-*Note: No GitHub remote or Railway environment is connected in this local workspace, so no remote CI/CD workflow run has been executed.*
+*Note: The public GitHub repository ([0027-Priyanshu/SecureRoute](https://github.com/0027-Priyanshu/SecureRoute)) is connected and GitHub Actions workflows are configured, but remote workflow execution has not yet been verified.*
 
 ---
 
 ## 13. Deployment and Release Status
 
 - **Local Development:** Ready — one-click Android Studio launch, PostgreSQL 16 + Flyway `V1`–`V3`, 45 backend tests, 14 Android unit tests, Android lint, debug APK, and release APK builds all pass locally.
+- **GitHub Repository & CI/CD:** Connected and published to the public GitHub repository ([0027-Priyanshu/SecureRoute](https://github.com/0027-Priyanshu/SecureRoute)). GitHub Actions workflows are configured, though remote workflow execution has not yet been verified.
 - **Production Configuration:** Implemented in code ([`application-prod.yml`](backend/src/main/resources/application-prod.yml), [`Dockerfile`](Dockerfile), [`entrypoint.sh`](infra/docker/entrypoint.sh), [`railway.toml`](railway.toml), [`ProductionSafetyValidator`](backend/src/main/java/com/secureroute/backend/config/ProductionSafetyValidator.java), [`init-least-privilege-role.sql`](infra/db/init-least-privilege-role.sql), and release HTTPS enforcement).
-- **Cloud Deployment:** **Not yet deployed** — no GitHub remote, Railway project/token, or live HTTPS domain is provisioned.
+- **Cloud Deployment (Railway):** **Not provisioned** — no Railway project, `RAILWAY_TOKEN`, or live HTTPS domain is provisioned.
 - **Android Release Signing & Endpoint:** In [`app/build.gradle.kts`](app/build.gradle.kts), release `API_BASE_URL` defaults to **`https://api.secureroute.example/`**, which is a **placeholder URL (not a live endpoint)** until overridden via `-PsecurerouteApiUrl` or `SECUREROUTE_API_URL`. Running `:app:assembleRelease` produces an **unsigned** APK unless `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD` are supplied externally.
 
 ---
